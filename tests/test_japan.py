@@ -108,3 +108,42 @@ def test_chart_labels_and_navaids() -> None:
     # a radio navigation aid: VOR CHE 116.9MHz H24 424159.65N/ 1414110.20E
     lat, lon = waypoints["CHE"]
     assert abs(lat - (42 + 41 / 60 + 59.65 / 3600)) < 1e-6
+
+
+def names(case: str) -> list[tuple[str, str, str]]:
+    return [
+        (p["page"].split("-", 1)[1], p["name"], p["legs"][0]["fix"] or "")
+        for p in parse(CASES[case], case[:4])["procedures"]
+    ]
+
+
+def test_star_page_without_name_alone() -> None:
+    # RJGG: the STAR tables follow the last SID page with no name alone on
+    # a line: CARDS SOUTH ARRIVAL / CHESS SOUTH ARRIVAL, not the name of the
+    # last SID (TOYOTA THREE DEPARTURE)
+    assert names("RJGG") == [
+        ("STAR-4", "CARDS SOUTH ARRIVAL", "CARDS"),
+        ("STAR-4", "CHESS SOUTH ARRIVAL", "CHESS"),
+    ]
+
+
+def test_name_on_the_page_first() -> None:
+    # RJFK: SIMAZ EAST, NORTH and SOUTH ARRIVAL, each on its own page
+    assert [name for _, name, _ in names("RJFK")] == [
+        "SIMAZ EAST ARRIVAL",
+        "SIMAZ NORTH ARRIVAL",
+        "SIMAZ SOUTH ARRIVAL",
+    ]
+
+
+def test_only_name_on_the_page() -> None:
+    # RJTT: OSHIMA NIGHT ARRIVAL, from XAC (the navaid of OSHIMA)
+    assert names("RJTT-NIGHT") == [("STAR-152", "OSHIMA NIGHT ARRIVAL", "XAC")]
+
+
+def test_table_continued_on_the_next_page() -> None:
+    # RJAA: TETRA EIGHT DEPARTURE, RWY16 on SID-13 and RWY34 on SID-14
+    assert {(page, name) for page, name, _ in names("RJAA-CONTINUED")} == {
+        ("SID-13", "TETRA EIGHT DEPARTURE"),
+        ("SID-14", "TETRA EIGHT DEPARTURE"),
+    }

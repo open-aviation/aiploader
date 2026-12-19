@@ -23,10 +23,13 @@ described on the charts, and are not read.
 
 from __future__ import annotations
 
+import logging
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 from typing import Any, TypedDict
+
+_log = logging.getLogger(__name__)
 
 
 class Word(TypedDict):
@@ -78,6 +81,16 @@ NAME = re.compile(
     r"(?: (ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|\d)([A-Z])?)?"
     r"(?: ([A-Z]))? (DEPARTURE|ARRIVAL)"
 )
+# the names printed anywhere on a page, maybe several on a line or followed
+# by other words: CARDS SOUTH ARRIVAL / CHESS SOUTH ARRIVAL, KINKOH ARRIVAL
+# RNAV 1 (the pages of coding tables do not always have the name alone on a
+# line)
+NAMES = re.compile(
+    r"\b([A-Z]+)"
+    r"(?: (?:NORTH|SOUTH|EAST|WEST|NIGHT))?"
+    r"(?: (?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|\d)[A-Z]?)?"
+    r"(?: [A-Z])? (?:DEPARTURE|ARRIVAL)\b"
+)
 # words of the headers of other tables, ending a coding table
 STOP = {"Serial", "Identifier", "Direction", "Coordinates"}
 # a transition of a procedure, alone on its line above its coding table
@@ -85,6 +98,9 @@ TRANSITION = re.compile(r"([A-Z][A-Z0-9]+) TRANSITION")
 RUNWAY = re.compile(r"RWY ?\d{2}[LRC]?(?: ?/ ?(?:RWY ?)?\d{2}[LRC]?)*")
 KIND = re.compile(r"RNAV (SID|STAR)")
 PAGE = re.compile(r"\b([A-Z]{4}) AD ?2\.24-(SID|STAR)-(\d+)")
+# the pages of the other charts (approaches IAC, ...), with coding tables
+# too
+OTHER_PAGE = re.compile(r"\b[A-Z]{4} AD ?2\.24-(?!SID|STAR)[A-Z]+-\d+")
 EFFECTIVE = re.compile(r"\(EFF:(\d{1,2} [A-Z]{3} \d{4})\)")
 SERIAL = re.compile(r"\d{3}")
 DASHES = {"–", "-", "—"}
@@ -289,24 +305,98 @@ def legs(rows: list[list[Word]], header: list[Word]) -> list[Leg]:
     return result
 
 
+def named(
+    name: None | str,
+    here: bool,
+    candidates: list[str],
+    kind: None | str,
+    transition: None | str,
+    fixes: list[str],
+    known: dict[str, set[str]],
+) -> None | str:
+    """The name of a coding table, given the last name alone on its line
+    (maybe on a previous page), the names printed on its page and the fixes
+    of the tables already named:
+
+    - the last name alone on its line, if on the same page;
+    - else the name printed on the page with the first fix of a STAR or the
+      last fix of a SID, else one with any of its fixes;
+    - else the last name, if its point is a fix of the table;
+    - else the only name printed on the page (OSHIMA NIGHT ARRIVAL from
+      XAC, TOI ONE DEPARTURE: a navaid names the procedure);
+    - else the last name, or the latest procedure, that the table joins (a
+      table continued on the next page, transitions on their own page):
+      the last fix of a SID or the first of its transitions, the first fix
+      of a STAR or the last of its transitions, among their fixes.
+    """
+
+    def point(name: str) -> str:
+        return name.split(" ")[0]
+
+    if name is not None and here:
+        return name
+    if fixes:
+        end = fixes[0] if kind == "STAR" else fixes[-1]
+        for candidate in candidates:
+            if point(candidate) == end:
+                return candidate
+    for candidate in candidates:
+        if point(candidate) in fixes:
+            return candidate
+    if name is not None and point(name) in fixes:
+        return name
+    if len(set(candidates)) == 1:
+        return candidates[0]
+    if fixes:
+        joins = (kind == "STAR") == (transition is None)
+        anchor = fixes[0] if joins else fixes[-1]
+        # the last name first, then the latest procedures
+        for previous in ([name] if name else []) + list(reversed(known)):
+            same_kind = previous.endswith("ARRIVAL") == (kind == "STAR")
+            if same_kind and anchor in known.get(previous, set()):
+                return previous
+    return None
+
+
 def coding_tables(pages: Iterable[list[Word]]) -> Iterator[Procedure]:
-    """The coding tables of the RNAV procedures, in the order of the pages."""
+    """The coding tables of the RNAV procedures, in the order of the pages.
+
+    A table takes the last name alone on its line, on its page or the
+    previous ones, unless that name is on another page and none of its
+    fixes: then the name printed elsewhere on its page with its fixes
+    (some pages have no name alone on a line, and the last one is that of
+    another procedure). A table with no name is left out."""
     name, kind, page, effective, runway = None, None, None, None, None
     transition: None | str = None
+    here = False  # the name is on the current page
+    candidates: list[str] = []
+    known: dict[str, set[str]] = {}  # the fixes of the procedures so far
     for words in pages:
         page_lines = lines(words)
+        here = False
+        candidates = [
+            m.group()
+            for line in page_lines
+            for m in NAMES.finditer(text(line))
+            if m[1] != "STANDARD"  # STANDARD ARRIVAL CHART
+        ]
         i = 0
         while i < len(page_lines):
             line = page_lines[i]
             content = text(line)
+            if OTHER_PAGE.search(content):
+                name, kind, page = None, None, None
+                break
             if match := PAGE.search(content):
+                if kind is not None and match[2] != kind:
+                    name = None  # from SID to STAR pages
                 page, kind = match.group(), match[2]
             if match := EFFECTIVE.search(content):
                 effective = match[1]
             if match := KIND.search(content):
                 kind = match[1]
             if NAME.fullmatch(content):
-                name, transition = content, None
+                name, transition, here = content, None, True
             # runways alone on their line (maybe with a note), or after
             # RNAV SID/STAR
             if (match := RUNWAY.search(content)) and (
@@ -316,7 +406,7 @@ def coding_tables(pages: Iterable[list[Word]]) -> Iterator[Procedure]:
             if match := TRANSITION.fullmatch(content):
                 runway, transition = None, match[1]
             header = line
-            if len(header_columns(line)) < 8 or name is None:
+            if len(header_columns(line)) < 8 or page is None:
                 i += 1
                 continue
             # the rows of the table: after the two lines of the header,
@@ -349,6 +439,26 @@ def coding_tables(pages: Iterable[list[Word]]) -> Iterator[Procedure]:
                 rows.append(row)
                 last = row[0]["top"]
                 i += 1
+            table = legs(rows, header)
+            fixes = [leg.fix for leg in table if leg.fix]
+            found = named(
+                name,
+                here,
+                [
+                    c
+                    for c in candidates
+                    if c.endswith("ARRIVAL") == (kind == "STAR")
+                ],
+                kind,
+                transition,
+                fixes,
+                known,
+            )
+            if found is None:
+                _log.warning(f"{page}: no name for the table of {fixes}")
+                continue
+            if found != name:  # for the tables continued on the next page
+                name, here = found, False
             procedure = Procedure(
                 designator=designator(name),
                 name=name,
@@ -357,9 +467,10 @@ def coding_tables(pages: Iterable[list[Word]]) -> Iterator[Procedure]:
                 transition=transition,
                 page=page,
                 effective=effective,
-                legs=legs(rows, header),
+                legs=table,
             )
             if procedure.legs:
+                known[name] = known.pop(name, set()) | set(fixes)
                 yield procedure
 
 
