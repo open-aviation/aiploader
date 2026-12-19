@@ -1,0 +1,180 @@
+# Japan
+
+## Source
+
+The AIS Japan (Civil Aviation Bureau) published the AIP of Japan as an eAIP
+at https://aisjapan.mlit.go.jp, for registered users. This site no longer
+exists (its domain no longer resolves, December 2026): the AIP has moved to
+the SWIM portal of the Civil Aviation Bureau, https://top.swim.mlit.go.jp/swim/
+(in Japanese; NOTAMs moved there on 4 March 2026). The en-route part (ENR 3,
+ATS routes; ENR 4, navaids and points) is only there.
+
+### SWIM portal
+
+An account is created at https://top.swim.mlit.go.jp/swim/signup (e-mail
+address, then personal details), free. Once logged in
+(https://web.swim.mlit.go.jp/service/portal), each service of the list
+(`サービス`) has a page (`/service/servicedetails/details/<number>`) and
+must be started (`サービス利用開始`) before use; some need a review
+(`サービス利用審査`):
+
+| Service | Number | Access | Review |
+| --- | --- | --- | --- |
+| AIP file download (AIPファイルダウンロードサービス): the PDF files of the AIP | S2002 | browser | no |
+| AIP browsing (AIP閲覧サービス) | | browser | |
+| AIP data delivery, first time (AIPデータ配信サービス（初回）): AIP and obstacle data in AIXM (XML), all the data when the service starts | M2001 | message delivery (machine to machine) | yes |
+| AIP data delivery, updates (AIPデータ配信サービス（更新）) | P2005 | message delivery | |
+| Airspace profile (空域プロファイルサービス) | | browser | |
+
+The AIXM data set (product specification version 1.3.0) would give the
+en-route network of Japan as for China and EUROCONTROL, with nothing to
+extract; it is delivered by messages to a system, after a review.
+
+### AIP file download (S2002)
+
+Once the service is started (personal details asked, then log out and in
+again), it opens a file share (Nextcloud,
+`https://web.swim.mlit.go.jp/f2afds/AIP.php/s/<token>`), with the edition in
+effect and the next one only (20261126 and 20261224 in December 2026):
+
+- `1_AIP(PDF)/<edition>/`: `ENR_<edition>.pdf` (the whole ENR, 776 pages),
+  `GEN`, `AD1`, `SUP`, `AIC`, the charts `ENRC/`, and the aerodromes:
+  `AD2_Combine/<ICAO>__<date>.pdf`, one PDF per aerodrome (134), the date
+  being its last change; `AD2_Separate/`, the same split by page;
+- `3_AIP(Shapefile, KML)/<edition>/`: shapefiles and KML (WGS 84), among
+  which `RNAV_ROUTES` (1368 segments) and `ATS_ROUTES` (480), segments
+  between two points with their designator, MEA, navigation specification,
+  tracks and distance; `REP_WPT` (1292 points), `RADIO_NAVIGATION_AIDS`
+  (135, with identifier, type, frequency), `AERODROME_REFERENCE_POINT`
+  (127, ICAO and IATA codes), `Oceanic_Transition_routes`, `Direct_routes`,
+  airspaces; `Documents/`, their description;
+- `Initial data for AIP Data Distribution Service` (AIXM): for the users of
+  the AIP data delivery service only.
+
+The segments of the routes have no point names, but each end has exactly the
+coordinates of a point, a navaid or an aerodrome of the same edition (all
+the 2736 ends of RNAV_ROUTES and the 960 ends of ATS_ROUTES of 20261126,
+never ambiguous): the routes are rebuilt from them (Y88: 13 segments from
+KCC to SUGAL).
+
+The PDF of an aerodrome in `AD2_Combine` gives the same content as the
+mirror used before, https://nagodede.github.io/aip/japan/ (not updated since
+1 March 2026): `RJTT__20261126.pdf` gives the same 131 procedures and 193
+waypoints as its last version. SWIM replaces it; the editions before
+November 2026 are not kept.
+
+The files are downloaded by hand from a browser (the share needs the session
+of the portal), into a folder per edition:
+
+```text
+$AIPLOADER_DATA/japan/swim/20261126/shapefile_kml_20261126.zip
+$AIPLOADER_DATA/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
+$AIPLOADER_DATA/japan/swim/20261126/ENR_20261126.pdf  (not read)
+```
+
+`AD2_Combine` may hold two PDF of an aerodrome (seven aerodromes on
+20261126, with an amendment of 1 December): the latest one dated at or
+before the edition is read, else the earliest.
+
+`aiploader japan build` writes one archive per edition folder (see
+[format.md](format.md)): points, navaids and aerodromes of the shapefiles,
+the routes rebuilt from their segments, the procedures of each PDF in
+`AD2_Combine`. A waypoint of a procedure is the point of the shapefiles with
+the same identifier within 0.01°, or a new point. With the shapefiles, the
+fixes of the procedures missing in the PDF of their aerodrome (en-route
+points, see below) are all found: the 131 procedures of RJTT have no fix
+left without coordinates.
+
+## Extraction
+
+The words of each page are extracted with their position (pdfplumber,
+`extract_words`). `pdftotext -layout` was tried first: it compresses the
+spaces of each line differently, and the headers of the tables (narrower
+than their columns) no longer match the values.
+
+### Coding tables
+
+The RNAV procedures (AD 2.24, pages `RJTT AD2.24-SID-n` and
+`RJTT AD2.24-STAR-n`) have a coding table per runway (or group of runways):
+
+```text
+RJTT/TOKYO INTL                                         RNAV SID
+VAMOS FOUR DEPARTURE
+RWY16R
+Serial  Path       Waypoint   Fly  Course  Magnetic  Distance Turn      Altitude Speed  Vertical Navigation
+Number  Descriptor Identifier Over °M(°T)  Variation (NM)     Direction (FT)     (KIAS) Angle    Specification
+001                                158                                  +500
+        VA         –          –    (150.0) -7.9      –        –                  –      –        RNAV1
+002     DF         T6R11      –    –       -7.9      –        –         –        –      –        RNAV1
+003                                207                                  +9000
+        TF         VAMOS      –    (199.5) -7.9      14.5     –                  –      –        RNAV1
+```
+
+- the name of the procedure is alone on its line (names also appear in the
+  labels of the charts, on other lines); the designator of the flight plans
+  is built from it: `VAMOS FOUR DEPARTURE` → `VAMOS4`, `TIARA TWO A
+  DEPARTURE` → `TIARA2A`; when the name of the point has more than five
+  letters, the coded designator of ICAO (Annex 11, Appendix 3) takes the
+  identifier of its first fix (STAR) or last fix (SID): `OSHIMA 1A
+  ARRIVAL` → `XAC1A`, as filed in flight plans;
+- the runways are on a line `RWY16R`, `RWY34L/RWY34R`, or after `RNAV STAR`
+  (`RNAV STAR RWY34R/34L`); a table on the next page keeps the name of the
+  procedure;
+- a value belongs to the column whose header is the closest horizontally
+  (values are centered under their header), and to the leg whose serial
+  number is the closest vertically: the values of a leg are printed on one,
+  two or three lines, above or below its serial number;
+- an empty cell is a dash (`–`, or a glyph without a character on some
+  pages, `(cid:20959)`);
+- the course is the magnetic course and the true course in parentheses
+  (`158 (150.0)`); altitudes are constraints (`+500`: at or above, `-7000`: at
+  or below, `13000`: at); speeds in knots (`230`, `-250`: at or below);
+- a procedure may have transitions, each with its own table under a line
+  `MIYAKO TRANSITION`: the table has a `transition` and no runway;
+- some header words are printed with glyphs and glued to the next one
+  (`MagneticDistance`): the word is split in proportion to its characters;
+- a table ends at a note (`CHANGE`, `Note`, a word starting with `*` such as
+  `RWY16R *MUST be used for database coding.`), at a holding table (`Hold`,
+  `Inbound`), at the title or header of the next table (`RWY..`,
+  `.. TRANSITION`, `Serial`, `Coordinates`), or after a vertical gap of 40
+  points.
+
+### Glyphs
+
+Some pages are printed with fonts without a character map: pdfplumber gives
+the glyph numbers (`(cid:20)(cid:23)(cid:19)`). In these fonts, glyph n is
+the character n + 29 (3 is a space, 20 is `1`, 36 is `A`) and glyph 219 is
+the degree sign: `(cid:20)(cid:23)(cid:19)(cid:21)(cid:26)(cid:23)(cid:27)(cid:17)(cid:23)(cid:40)`
+is `1402748.4E`. Other glyphs are kept (20959 is a dash). The words are
+decoded before parsing; the cached words are not changed.
+
+Conventional procedures have no coding table: they are not read.
+
+### Waypoints
+
+A latitude (`352108.8N`) is read with its longitude (`1394542.2E`) in three
+layouts, by order of priority:
+
+1. the waypoint tables (`Waypoint Identifier, Coordinates`): the longitude
+   is on the right of the latitude (the slash between them is drawn), and
+   the identifier is the closest word on its left, up to 4 points above or
+   below;
+2. the radio navigation aids (AD 2.19): the longitude is on the next line
+   (`VOR CHE 116.9MHz H24 424159.65N/`, then `1414110.20E`), and the
+   identifier further on the left (operating hours such as `H24` are not
+   identifiers);
+3. the labels of the charts: a stack of identifier, latitude and longitude.
+
+### Results, edition of 26 November 2026
+
+127 aerodromes, all with their PDF; 80 with RNAV coding tables (the others
+only have conventional procedures): 1000 procedures (632 SID, 368 STAR).
+RJTT: 131 procedures; RJBB: 78; RJAA: 48. The archive also has 3723 points
+and navaids and 391 routes.
+
+Limits:
+
+- conventional procedures are not read (no coding table);
+- some tables have neither runway nor transition: their procedure has a
+  generic name (`TOYAMA ARRIVAL` at RJNT, `SHINO` at RJNA, `TOSAR` at RJOS)
+  and the tables are told apart on the charts only.

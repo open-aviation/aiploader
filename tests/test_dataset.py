@@ -1,0 +1,65 @@
+from pathlib import Path
+
+from aiploader.countries.asia.japan.swim import chains
+from aiploader.dataset import Edition, at, editions, read
+
+
+def test_identifiers(tmp_path: Path) -> None:
+    e = Edition(country="test", effective="2026-11-26")
+    a = e.point("CUN", "VOR/DME", 36.6, 128.3)
+    b = e.point("CUN", "waypoint", 10.0, 10.0)
+    c = e.point("ABC", "waypoint", 1.0, 1.0)
+    d = e.point("ABC", "waypoint", 2.0, 2.0)
+    assert e.point("CUN", "VOR/DME", 36.6, 128.3) == a  # added once
+    e.routes.append({"designator": "Y1", "points": [a, b, c, d]})
+    path = e.write(tmp_path)
+    content = read(path)
+    assert content["manifest"]["tables"] == {"points": 4, "routes": 1}
+    assert content["routes"][0]["points"] == [
+        "CUN@VOR/DME",
+        "CUN@waypoint",
+        "ABC@waypoint#1",
+        "ABC@waypoint#2",
+    ]
+    assert {p["id"] for p in content["points"]} == set(
+        content["routes"][0]["points"]
+    )
+
+
+def test_at(tmp_path: Path) -> None:
+    old = Edition(country="test", effective="2026-01-22")
+    p = old.point("AAA", "waypoint", 1.0, 1.0)
+    old.procedures.append({"airport": "XXXX", "legs": [{"fix": p}]})
+    old.write(tmp_path)
+    new = Edition(country="test", effective="2026-11-26")
+    q = new.point("BBB", "waypoint", 2.0, 2.0)
+    new.routes.append({"designator": "Y1", "points": [q, q]})
+    new.write(tmp_path)
+    (tmp_path / "test" / "notes.txt").write_text("ignored")
+
+    assert [d for d, _ in editions(tmp_path)["test"]] == [
+        "2026-01-22",
+        "2026-11-26",
+    ]
+    found = {
+        effective: sorted(tables)
+        for _, effective, tables in at(tmp_path, "2026-12-01")
+    }
+    # the procedures of the older edition, with its points
+    assert found == {
+        "2026-01-22": ["points", "procedures"],
+        "2026-11-26": ["points", "routes"],
+    }
+    # before the first edition: the earliest one having each table
+    found = {
+        effective: sorted(tables)
+        for _, effective, tables in at(tmp_path, "2025-01-01")
+    }
+    assert found == found | {"2026-01-22": ["points", "procedures"]}
+
+
+def test_chains() -> None:
+    # segments in any order and direction
+    parts = [("B", "C", {}), ("D", "C", {}), ("A", "B", {}), ("X", "Y", {})]
+    result = [[p for p, _ in chain] for chain in chains(parts)]
+    assert sorted(result) == [["A", "B", "C", "D"], ["X", "Y"]]
