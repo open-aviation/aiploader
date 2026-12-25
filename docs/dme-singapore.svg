@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="442" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="#fff"/>
+<clipPath id="cSJ"><rect x="16" y="16" width="330" height="330"/></clipPath>
+<g clip-path="url(#cSJ)">
+<path d="M199.6,232.7L132.3,211.0L133.7,200.6L137.0,185.7L141.6,171.1L147.4,157.0L154.4,143.5L162.6,130.6L171.9,118.5L176.2,113.9L222.7,146.3L254.3,168.1L229.6,212.8L199.6,232.7Z" fill="#b6d5f8" stroke="#fff" stroke-width="2"/>
+<path d="M132.3,211.0L84.0,195.4L84.4,191.9L88.7,172.8L94.6,154.0L102.1,135.9L111.1,118.5L121.7,101.9L133.6,86.4L134.9,85.0L136.9,86.4L176.2,113.9L171.9,118.5L162.6,130.6L154.4,143.5L147.4,157.0L141.6,171.1L137.0,185.7L133.7,200.6L132.3,211.0Z" fill="#6aabf1" stroke="#fff" stroke-width="2"/>
+<path d="M84.0,195.4L60.1,187.7L64.9,166.5L71.5,145.8L79.9,125.8L90.0,106.5L101.7,88.3L114.9,71.1L134.9,85.0L133.6,86.4L121.7,101.9L111.1,118.5L102.1,135.9L94.6,154.0L88.7,172.8L84.4,191.9L84.0,195.4Z" fill="#2370cd" stroke="#fff" stroke-width="2"/>
+<circle cx="306.0" cy="231.0" r="175.0" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<circle cx="306.0" cy="231.0" r="225.0" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<circle cx="306.0" cy="231.0" r="250.0" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M199.6,232.7L60.1,187.7L64.9,166.5L71.5,145.8L79.9,125.8L90.0,106.5L101.7,88.3L114.9,71.1L136.9,86.4L222.7,146.3L254.3,168.1L229.6,212.8L199.6,232.7Z" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+</g>
+<line x1="306.0" y1="231.0" x2="60.1" y2="187.7" stroke="#1f1f1f" stroke-width="0.8" stroke-dasharray="6 3"/>
+<text x="56.1" y="181.7" fill="#1f1f1f" text-anchor="end">280°T</text>
+<line x1="306.0" y1="231.0" x2="114.9" y2="71.1" stroke="#1f1f1f" stroke-width="0.8" stroke-dasharray="6 3"/>
+<text x="110.9" y="65.1" fill="#1f1f1f" text-anchor="end">310°T</text>
+<text x="147.4" y="309.0" fill="#6b6b6b" text-anchor="middle">35 NM</text>
+<text x="102.1" y="330.1" fill="#6b6b6b" text-anchor="middle">45 NM</text>
+<text x="79.4" y="340.7" fill="#6b6b6b" text-anchor="middle">50 NM</text>
+<circle cx="306.0" cy="231.0" r="4" fill="#1f1f1f" stroke="#fff" stroke-width="2"/>
+<text x="313.0" y="245.0" fill="#1f1f1f" font-weight="600">SJ</text>
+<text x="193.9" y="182.4" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">B</text>
+<text x="20" y="360" fill="#1f1f1f">B: 0–35 DME SJ, 3000 ft – FL 245</text>
+<text x="124.2" y="152.8" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">D</text>
+<text x="20" y="374" fill="#1f1f1f">D: 35–45 DME SJ, 5500 ft – FL 245</text>
+<text x="91.2" y="134.8" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">F</text>
+<text x="20" y="388" fill="#1f1f1f">F: 45–50 DME SJ, 9500 ft – FL 245</text>
+<clipPath id="cPU"><rect x="362" y="16" width="330" height="330"/></clipPath>
+<g clip-path="url(#cPU)">
+<path d="M477.5,259.7L473.9,202.5L470.4,194.8L480.8,193.4L492.0,192.9L503.2,193.4L514.2,194.8L525.2,197.3L535.8,200.6L546.1,204.9L556.1,210.1L565.5,216.1L574.3,222.9L577.6,225.9L552.2,302.8L551.2,299.5L549.1,294.4L546.6,289.5L543.6,284.9L540.3,280.5L536.5,276.5L532.5,272.7L528.1,269.4L523.5,266.4L518.6,263.9L513.5,261.8L508.3,260.1L502.9,259.0L497.5,258.2L492.0,258.0L486.5,258.2L481.1,259.0L477.5,259.7Z" fill="#fcd2bb" stroke="#fff" stroke-width="2"/>
+<path d="M470.4,194.8L445.1,138.8L466.1,134.7L466.1,134.0L475.5,132.7L492.0,132.0L508.5,132.7L524.8,134.9L540.9,138.4L556.6,143.4L569.9,148.9L595.0,173.4L577.6,225.9L574.3,222.9L565.5,216.1L556.1,210.1L546.1,204.9L535.8,200.6L525.2,197.3L514.2,194.8L503.2,193.4L492.0,192.9L480.8,193.4L470.4,194.8Z" fill="#f8a57a" stroke="#fff" stroke-width="2"/>
+<path d="M466.1,134.7L481.4,133.2L496.7,132.9L512.0,133.9L527.2,136.1L542.2,139.6L556.8,144.2L571.1,150.0L461.9,43.1L466.1,134.7Z" fill="#e76624" stroke="#fff" stroke-width="2"/>
+<circle cx="492.0" cy="321.0" r="63.0" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<circle cx="492.0" cy="321.0" r="128.1" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<circle cx="492.0" cy="321.0" r="189.0" fill="none" stroke="#6b6b6b" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M480.5,307.0L473.9,202.5L445.1,138.8L466.1,134.7L461.9,43.1L595.0,173.4L542.5,332.3L511.9,332.3L460.3,319.7L447.0,310.6L463.8,308.3L480.5,307.0Z" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+</g>
+<text x="549.1" y="298.4" fill="#6b6b6b" text-anchor="middle">30 NM</text>
+<text x="608.1" y="270.9" fill="#6b6b6b" text-anchor="middle">61 NM</text>
+<text x="663.3" y="245.1" fill="#6b6b6b" text-anchor="middle">90 NM</text>
+<circle cx="492.0" cy="321.0" r="4" fill="#1f1f1f" stroke="#fff" stroke-width="2"/>
+<text x="499.0" y="335.0" fill="#1f1f1f" font-weight="600">PU</text>
+<text x="524.4" y="246.0" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">C</text>
+<text x="366" y="360" fill="#1f1f1f">C: 30–61 DME PU, 5500 ft – FL 300</text>
+<text x="528.5" y="187.2" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">E</text>
+<text x="366" y="374" fill="#1f1f1f">E: 61–90 DME PU, FL 120 – FL 360</text>
+<text x="485.8" y="92.0" fill="#1f1f1f" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="3">H</text>
+<text x="366" y="388" fill="#1f1f1f">H: beyond 90 DME PU, FL 145 – FL 360</text>
+<text x="16" y="414" fill="#1f1f1f">Sector 1 (left, around SJ) and Sector 2 (right, around PU) of Singapore ACC: outline as published (black), DME rings (dotted),</text>
+<text x="16" y="428" fill="#1f1f1f">areas computed by aiploader (filled). Area A of Sector 2 (0–30 DME PU, “excluding the northern portion of Changi CTR”) is not read.</text>
+</svg>

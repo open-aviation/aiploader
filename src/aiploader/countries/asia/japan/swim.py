@@ -25,8 +25,9 @@ from typing import Any
 
 import shapefile  # pyshp
 
-from aiploader.dataset import Edition, sha256
+from aiploader.dataset import Edition, chains, sha256
 
+from .airspaces import airspaces
 from .extract import words
 from .parse import parse
 
@@ -41,6 +42,8 @@ def layer(archive: zipfile.ZipFile, name: str) -> list[dict[str, Any]]:
         for n in archive.namelist()
         if "/Shapefile_" in n and Path(n).stem.startswith(f"{name}_EFF")
     }
+    if ".shp" not in members:
+        return []
     reader = shapefile.Reader(
         shp=io.BytesIO(archive.read(members[".shp"])),
         dbf=io.BytesIO(archive.read(members[".dbf"])),
@@ -48,7 +51,7 @@ def layer(archive: zipfile.ZipFile, name: str) -> list[dict[str, Any]]:
         encoding="utf-8",
     )
     return [
-        {**record.as_dict(), "points": shape.points}
+        {**record.as_dict(), "points": shape.points, "parts": list(shape.parts)}
         for shape, record in zip(reader.shapes(), reader.records())
     ]
 
@@ -60,53 +63,25 @@ def clean(value: Any) -> Any:
     return value
 
 
-def chains(segments: list[tuple[Any, Any, dict]]) -> list[list[tuple]]:
-    """The segments of a route put end to end: a list of (point, segment
-    attributes from the previous point) per continuous part."""
-    neighbours: dict[Any, list[tuple[Any, dict]]] = defaultdict(list)
-    for a, b, attributes in segments:
-        neighbours[a].append((b, {**attributes, "reverse": False}))
-        neighbours[b].append((a, {**attributes, "reverse": True}))
-    seen: set[frozenset] = set()
-    result = []
-    # start from the ends (one neighbour), then from what is left (loops)
-    starts = sorted(neighbours, key=lambda p: (len(neighbours[p]) != 1, p))
-    for start in starts:
-        if all(frozenset((start, n)) in seen for n, _ in neighbours[start]):
-            continue
-        chain: list[tuple] = [(start, None)]
-        current = start
-        while True:
-            options = [
-                (n, a)
-                for n, a in neighbours[current]
-                if frozenset((current, n)) not in seen
-            ]
-            if not options:
-                break
-            following, attributes = options[0]
-            seen.add(frozenset((current, following)))
-            chain.append((following, attributes))
-            current = following
-        if len(chain) > 1:
-            result.append(chain)
-    return result
-
-
-def coded(procedure: dict[str, Any]) -> str:
-    """The designator filed in flight plans: with a point of more than five
-    letters (OSHIMA 1A ARRIVAL, OSHIMA1A), the identifier of its navaid,
-    the first fix of a STAR or the last of a SID (XAC1A), as the coded
-    designators of ICAO Annex 11, Appendix 3."""
+def coded(procedure: dict[str, Any], navaids: dict[str, str]) -> str:
+    """The coded designator, of the navigation databases and of the flight
+    plans, for a procedure named after a navaid of more than five letters
+    (OSHIMA 1A ARRIVAL, OSHIMA1A): the identifier of the navaid (XAC1A),
+    as the coded designators of ICAO Annex 11, Appendix 3 (`navaids`: the
+    identifiers by name). Else the designator itself: a name of five
+    letters or less (VAMOS4), a name which is not a navaid (KURUME FIVE
+    DEPARTURE, KURUME5, ends at OMUTA, SGE or YAMEK), a name which is not
+    a point with a number or a letter (OSHIMA NIGHT ARRIVAL)."""
     designator = procedure["designator"]
     point = (procedure.get("name") or "").split(" ")[0]
-    if len(point) <= 5 or not designator.startswith(point):
+    ident = navaids.get(point)
+    if (
+        len(point) <= 5
+        or ident is None
+        or not designator.startswith(point)
+        or not designator.isalnum()
+    ):
         return designator
-    fixes = [leg["fix"] for leg in procedure["legs"] if leg.get("fix")]
-    if not fixes:
-        return designator
-    fix = fixes[0] if procedure["kind"] == "STAR" else fixes[-1]
-    ident = fix if isinstance(fix, str) else fix[0]
     return ident + designator[len(point) :]
 
 
@@ -124,6 +99,9 @@ def edition(folder: Path, cache: Path) -> Edition:
     )
     at: dict[tuple[float, float], tuple] = {}  # position -> key
     by_ident: dict[str, list[tuple]] = defaultdict(list)
+    # the identifiers of the navaids by name (OSHIMA: XAC), a VOR before a
+    # TACAN of the same name (CHITOSE: CHE, not ZYT)
+    named: dict[str, list[tuple[bool, str]]] = defaultdict(list)
 
     def add(ident: str, kind: str, lon: float, lat: float, **extra) -> tuple:
         key = result.point(ident, kind, lat, lon, **extra)
@@ -137,6 +115,8 @@ def edition(folder: Path, cache: Path) -> Edition:
             {"file": archive_path.name, "sha256": sha256(archive_path)}
         )
         with zipfile.ZipFile(archive_path) as archive:
+            found, _ = airspaces(archive, layer)
+            result.airspaces.extend(found)
             for r in layer(archive, "REP_WPT"):
                 ((lon, lat),) = r["points"]
                 add(r["NAME_CODE"], "waypoint", lon, lat, type=r["TYPE"])
@@ -144,6 +124,8 @@ def edition(folder: Path, cache: Path) -> Edition:
                 ((lon, lat),) = r["points"]
                 match = NAVAID.match(r["TYPE"])
                 kind = match[1] if match else r["TYPE"]
+                if (name := clean(r["NAME"])) is not None:
+                    named[name.upper()].append((kind == "TACAN", r["ID"]))
                 add(
                     r["ID"],
                     kind,
@@ -208,6 +190,7 @@ def edition(folder: Path, cache: Path) -> Edition:
             ]
             result.routes.append(entry)
 
+    navaids = {name: min(found)[1] for name, found in named.items()}
     # one PDF per aerodrome (AD2_Combine/RJTT__20261126.pdf): the latest in
     # effect at the edition, else the earliest
     latest: dict[str, Path] = {}
@@ -239,11 +222,18 @@ def edition(folder: Path, cache: Path) -> Edition:
                     leg["fix"] = keys.get(fix) or next(
                         iter(by_ident.get(fix, [])), fix
                     )
+            # the designator as published (OSHIMA1A), and the coded one
+            # (XAC1A) when it differs
+            short = coded(procedure, navaids)
             result.procedures.append(
                 {
                     "airport": airport,
                     **procedure,
-                    "designator": coded(procedure),
+                    **(
+                        {"database_designator": short}
+                        if short != procedure["designator"]
+                        else {}
+                    ),
                 }
             )
     return result

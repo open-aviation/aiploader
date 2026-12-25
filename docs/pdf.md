@@ -30,3 +30,11 @@ printed on the pages read. `aiploader uzbekistan routes` writes
 The routes of a state end at its borders: a route published in parts by two
 states (`N147`, from Uzbekistan to `BORIS`, then in Kazakhstan) is joined by
 thrust where the parts share a point.
+
+## Airspaces
+
+ENR 2.1 and ENR 5.1 (`enr21_*`, `enr51_*` for Uzbekistan, `enr2/enr2-1.pdf`,
+`enr5/enr5-1.pdf` for Turkmenistan) are read by
+`aiploader.formats.pdfairspaces`: the columns of the text of the PDF, the
+English lines of the lateral limits, the upper limit above the lower one.
+See [uzbekistan.md](uzbekistan.md) and [turkmenistan.md](turkmenistan.md).

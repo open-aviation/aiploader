@@ -1,0 +1,1154 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AIXM-Snapshot version="4.5" origin="Sia-France" effective="2026-11-26T00:00:00.000+01:00">
+ <Ase>
+  <AseUid mid="1560649">
+   <codeType>TMA</codeType>
+   <codeId>LFBO</codeId>
+  </AseUid>
+  <txtName>TOULOUSE</txtName>
+ </Ase>
+ <Ase>
+  <AseUid mid="7162803">
+   <codeType>TMA</codeType>
+   <codeId>LFBO1.1</codeId>
+  </AseUid>
+  <txtName>TOULOUSE 1.1</txtName>
+  <codeClass>D</codeClass>
+  <codeDistVerUpper>ALT</codeDistVerUpper>
+  <valDistVerUpper>3000</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>ALT</codeDistVerLower>
+  <valDistVerLower>2000</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>H24</codeWorkHr>
+   <txtRmkWorkHr>H24</txtRmkWorkHr>
+  </Att>
+  <txtRmk>Except for a part of the LF-R 112 FONSORBES when active.</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="1561391">
+   <codeType>TMA</codeType>
+   <codeId>LFBO1.2</codeId>
+  </AseUid>
+  <txtName>TOULOUSE 1.2</txtName>
+  <codeClass>D</codeClass>
+  <codeDistVerUpper>ALT</codeDistVerUpper>
+  <valDistVerUpper>4000</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>ALT</codeDistVerLower>
+  <valDistVerLower>3000</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>H24</codeWorkHr>
+   <txtRmkWorkHr>H24</txtRmkWorkHr>
+  </Att>
+ </Ase>
+ <Ase>
+  <AseUid mid="44504233">
+   <codeType>SECTOR</codeType>
+   <codeId>LFBOAE1</codeId>
+  </AseUid>
+  <txtLocalType>APP</txtLocalType>
+  <txtName>AE 1</txtName>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerUpper>145</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>0</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>HX</codeWorkHr>
+  </Att>
+ </Ase>
+ <Ase>
+  <AseUid mid="1563927">
+   <codeType>R</codeType>
+   <codeId>LFR45N3</codeId>
+  </AseUid>
+  <txtName>45 N3</txtName>
+  <codeDistVerUpper>HEI</codeDistVerUpper>
+  <valDistVerUpper>2700</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>800</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>NOTAM</codeWorkHr>
+   <txtRmkWorkHr>Activation by NOTAM#Except public HOL.#MON :#0830-1100 and 1230-1600#TUE, THU : 0830-1100 and 1230-2359#WED#0000-SR-30, 0830-1100 and SS+30 -2359.#FRI : 0000-SR-30 and 0830 - 1100.SUM -1HR.</txtRmkWorkHr>
+  </Att>
+  <txtRmk>Administrator : CDPGE Athis-Mons.#Maximum upper limit 4200ft AMSL.#
+When active this area coexists with LF-P39 CATTENOM area.#
+Entry in LF-P39 CATTENOM area approved for ACFT in OAT circulation within LF-R45 N3 Luxembourg area limits, acoording to CDPGE established program.#Avoidance mandatory during activation hours.#
+Activation timetable available on :#
+- Internet :#
+https://www.sia.aviation-civile.gouv.fr#
+(section Preflight briefing/AZBA charts),#
+SOFIA Briefing#
+https://sofia-briefing.aviation-civile.gouv.fr#
+(AZBA charts section).#
+Actual activity provided by :#- PARIS FIC#
+- STRASBOURG FIS#
+- SAINT-DIZIER and ETAIN AD.#</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="1563677">
+   <codeType>TMA</codeType>
+   <codeId>LFBZ6</codeId>
+  </AseUid>
+  <txtName>BIARRITZ 6</txtName>
+  <codeClass>D</codeClass>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerUpper>115</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerLower>STD</codeDistVerLower>
+  <valDistVerLower>065</valDistVerLower>
+  <uomDistVerLower>FL</uomDistVerLower>
+  <Att>
+   <codeWorkHr>H24</codeWorkHr>
+   <txtRmkWorkHr>H24</txtRmkWorkHr>
+  </Att>
+  <txtRmk>PYRENEES APP outside BIARRITZ APP SKED.</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="1563681">
+   <codeType>TMA</codeType>
+   <codeId>LFBZ6.20</codeId>
+  </AseUid>
+  <txtName>BIARRITZ 6.20</txtName>
+  <codeClass>E</codeClass>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerUpper>065</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerLower>ALT</codeDistVerLower>
+  <valDistVerLower>4500</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>H24</codeWorkHr>
+   <txtRmkWorkHr>H24</txtRmkWorkHr>
+  </Att>
+  <txtRmk>PYRENEES APP outside BIARRITZ APP SKED.</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="7118771">
+   <codeType>CTR</codeType>
+   <codeId>LFBO</codeId>
+  </AseUid>
+  <txtName>BLAGNAC</txtName>
+  <codeClass>D</codeClass>
+  <codeDistVerUpper>ALT</codeDistVerUpper>
+  <valDistVerUpper>2000</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>0</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>HX</codeWorkHr>
+   <txtRmkWorkHr>HOR ATC : voir/see AD 2 LFBO.AD 2.3</txtRmkWorkHr>
+  </Att>
+  <txtRmk>except for LF-R 23 TOULOUSE FRANCAZAL and LF-R 112 FONSORBES when they are active.</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="1561227">
+   <codeType>TMA</codeType>
+   <codeId>LFLN1.3</codeId>
+  </AseUid>
+  <txtName>SAINT-YAN 1.3</txtName>
+  <codeClass>D</codeClass>
+  <codeDistVerUpper>ALT</codeDistVerUpper>
+  <valDistVerUpper>5000</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>2000</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>HO</codeWorkHr>
+   <txtRmkWorkHr>Activable#LUN-VEN sauf JF:#ETE: 0600-2200#HIV: 0700-2100#MON-FRI except HOL :#SUM : 0600-2200#WIN : 0700-2100</txtRmkWorkHr>
+  </Att>
+  <txtRmk>Downgrading To class G following protocol announced on ATIS ST-YAN.
+MOULINS TA: 5000ft.</txtRmk>
+ </Ase>
+ <Ase>
+  <AseUid mid="1561145">
+   <codeType>D-OTHER</codeType>
+   <codeId>LF9880</codeId>
+  </AseUid>
+  <txtLocalType>AER</txtLocalType>
+  <txtName>9880</txtName>
+  <codeDistVerUpper>HEI</codeDistVerUpper>
+  <valDistVerUpper>500</valDistVerUpper>
+  <uomDistVerUpper>FT</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>0</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>HX</codeWorkHr>
+   <txtRmkWorkHr>HJ - Specific conditions during hunting season.</txtRmkWorkHr>
+  </Att>
+  <txtRmk>Radio controlled model flying CAT A.</txtRmk>
+ </Ase>
+ <Gbr>
+  <GbrUid mid="1545042">
+   <txtName>FRANCE_LUXEMBOURG</txtName>
+  </GbrUid>
+  <codeType>ST</codeType>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492722.10N</geoLat>
+   <geoLong>0055909.04E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492723.53N</geoLat>
+   <geoLong>0055853.94E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492713.66N</geoLat>
+   <geoLong>0055844.08E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492703.84N</geoLat>
+   <geoLong>0055855.37E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492723.53N</geoLat>
+   <geoLong>0055951.17E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492722.51N</geoLat>
+   <geoLong>0060004.93E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492707.88N</geoLat>
+   <geoLong>0060030.41E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492711.06N</geoLat>
+   <geoLong>0060043.64E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492719.51N</geoLat>
+   <geoLong>0060144.34E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492707.32N</geoLat>
+   <geoLong>0060137.29E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492655.34N</geoLat>
+   <geoLong>0060137.57E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492657.61N</geoLat>
+   <geoLong>0060158.49E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492652.09N</geoLat>
+   <geoLong>0060231.76E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492751.08N</geoLat>
+   <geoLong>0060309.86E</geoLong>
+  </Gbv>
+  <Gbv>
+   <codeType>GRC</codeType>
+   <geoLat>492757.84N</geoLat>
+   <geoLong>0060330.56E</geoLong>
+  </Gbv>
+ </Gbr>
+ <Abd>
+  <AbdUid mid="1568338">
+   <AseUid mid="1561145">
+    <codeType>D-OTHER</codeType>
+    <codeId>LF9880</codeId>
+   </AseUid>
+  </AbdUid>
+  <Circle>
+   <geoLatCen>434210.00N</geoLatCen>
+   <geoLongCen>0052347.00E</geoLongCen>
+   <valRadius>300</valRadius>
+   <uomRadius>M</uomRadius>
+  </Circle>
+ </Abd>
+ <Abd>
+  <AbdUid mid="1568454">
+   <AseUid mid="1561227">
+    <codeType>TMA</codeType>
+    <codeId>LFLN1.3</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>463847.00N</geoLat>
+   <geoLong>0031723.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>CWA</codeType>
+   <geoLat>463801.00N</geoLat>
+   <geoLong>0032623.00E</geoLong>
+   <geoLatArc>463204.00N</geoLatArc>
+   <geoLongArc>0032518.00E</geoLongArc>
+   <valRadiusArc>6</valRadiusArc>
+   <uomRadiusArc>NM</uomRadiusArc>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>462607.00N</geoLat>
+   <geoLong>0032412.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>462657.00N</geoLat>
+   <geoLong>0031433.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>463000.00N</geoLat>
+   <geoLong>0031500.00E</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="1571410">
+   <AseUid mid="1563677">
+    <codeType>TMA</codeType>
+    <codeId>LFBZ6</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435635.00N</geoLat>
+   <geoLong>0011702.00W</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434730.00N</geoLat>
+   <geoLong>0010057.00W</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435231.00N</geoLat>
+   <geoLong>0005521.00W</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>440140.00N</geoLat>
+   <geoLong>0011132.00W</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="7118774">
+   <AseUid mid="7118771">
+    <codeType>CTR</codeType>
+    <codeId>LFBO</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435010N</geoLat>
+   <geoLong>0011806E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434700N</geoLat>
+   <geoLong>0012100E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434213N</geoLat>
+   <geoLong>0013225E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433806N</geoLat>
+   <geoLong>0012840E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433605N</geoLat>
+   <geoLong>0012724E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433329N</geoLat>
+   <geoLong>0012938E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433243N</geoLat>
+   <geoLong>0013055E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432959N</geoLat>
+   <geoLong>0013756E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432541N</geoLat>
+   <geoLong>0012428E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432658N</geoLat>
+   <geoLong>0012030E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433016N</geoLat>
+   <geoLong>0011020E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434657N</geoLat>
+   <geoLong>0010404E</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="1570766">
+   <AseUid mid="1561391">
+    <codeType>TMA</codeType>
+    <codeId>LFBO1.2</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435910.00N</geoLat>
+   <geoLong>0012508.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433610.00N</geoLat>
+   <geoLong>0013850.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433014.00N</geoLat>
+   <geoLong>0015509.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>431607.00N</geoLat>
+   <geoLong>0013705.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>431710.00N</geoLat>
+   <geoLong>0011929.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432303.00N</geoLat>
+   <geoLong>0010139.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434600.00N</geoLat>
+   <geoLong>0005222.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435553.00N</geoLat>
+   <geoLong>0010527.00E</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="7162806">
+   <AseUid mid="7162803">
+    <codeType>TMA</codeType>
+    <codeId>LFBO1.1</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435910N</geoLat>
+   <geoLong>0012508E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434414N</geoLat>
+   <geoLong>0013403E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434213N</geoLat>
+   <geoLong>0013225E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433806N</geoLat>
+   <geoLong>0012840E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433605N</geoLat>
+   <geoLong>0012724E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433329N</geoLat>
+   <geoLong>0012938E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433243N</geoLat>
+   <geoLong>0013055E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432959N</geoLat>
+   <geoLong>0013756E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432721N</geoLat>
+   <geoLong>0014439E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432030N</geoLat>
+   <geoLong>0014000E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432022N</geoLat>
+   <geoLong>0011949E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>432658N</geoLat>
+   <geoLong>0012030E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433016N</geoLat>
+   <geoLong>0011020E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433441N</geoLat>
+   <geoLong>0005658E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434600N</geoLat>
+   <geoLong>0005222E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435553N</geoLat>
+   <geoLong>0010527E</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="1571912">
+   <AseUid mid="1563927">
+    <codeType>R</codeType>
+    <codeId>LFR45N3</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>493000.00N</geoLat>
+   <geoLong>0061300.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492718.00N</geoLat>
+   <geoLong>0062200.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492720.00N</geoLat>
+   <geoLong>0062849.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492245.00N</geoLat>
+   <geoLong>0063107.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492221.00N</geoLat>
+   <geoLong>0062329.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492500.00N</geoLat>
+   <geoLong>0061300.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492216.00N</geoLat>
+   <geoLong>0060600.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492210.00N</geoLat>
+   <geoLong>0051200.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492210.00N</geoLat>
+   <geoLong>0050530.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492950.00N</geoLat>
+   <geoLong>0051342.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>RHL</codeType>
+   <geoLat>492710.00N</geoLat>
+   <geoLong>0053200.00E</geoLong>
+  </Avx>
+  <Avx>
+   <GbrUid mid="1545042">
+    <txtName>FRANCE_LUXEMBOURG</txtName>
+   </GbrUid>
+   <codeType>FNT</codeType>
+   <geoLat>492710.00N</geoLat>
+   <geoLong>0055848.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>RHL</codeType>
+   <geoLat>492710.00N</geoLat>
+   <geoLong>0060244.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>492710.00N</geoLat>
+   <geoLong>0060603.00E</geoLong>
+  </Avx>
+ </Abd>
+ <Abd>
+  <AbdUid mid="44504235">
+   <AseUid mid="44504233">
+    <codeType>SECTOR</codeType>
+    <codeId>LFBOAE1</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>440650.00N</geoLat>
+   <geoLong>0011814.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>440732.00N</geoLat>
+   <geoLong>0012103.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>440530.00N</geoLat>
+   <geoLong>0013220.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>440502.00N</geoLat>
+   <geoLong>0013718.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>435400.00N</geoLat>
+   <geoLong>0014331.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433428.00N</geoLat>
+   <geoLong>0014331.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>433014.00N</geoLat>
+   <geoLong>0015509.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>431901.00N</geoLat>
+   <geoLong>0014046.00E</geoLong>
+  </Avx>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>434051.00N</geoLat>
+   <geoLong>0011835.00E</geoLong>
+  </Avx>
+ </Abd>
+ <Adg>
+  <AdgUid mid="1566723">
+   <AseUid mid="1563681">
+    <codeType>TMA</codeType>
+    <codeId>LFBZ6.20</codeId>
+   </AseUid>
+  </AdgUid>
+  <AseUidSameExtent mid="1563677">
+   <codeType>TMA</codeType>
+   <codeId>LFBZ6</codeId>
+  </AseUidSameExtent>
+ </Adg>
+ <Adg>
+  <AdgUid>
+   <AseUid mid="1560649">
+    <codeType>TMA</codeType>
+    <codeId>LFBO</codeId>
+   </AseUid>
+  </AdgUid>
+  <AseUidBase mid="7162803">
+   <codeType>TMA</codeType>
+   <codeId>LFBO1.1</codeId>
+  </AseUidBase>
+  <codeOpr>UNION</codeOpr>
+  <AseUidComponent mid="1561391">
+   <codeType>TMA</codeType>
+   <codeId>LFBO1.2</codeId>
+  </AseUidComponent>
+ </Adg>
+  <Ahp>
+  <AhpUid mid="1521020">
+    <codeId>LFBO</codeId>
+  </AhpUid>
+  <OrgUid mid="1520800">
+    <txtName>FRANCE</txtName>
+  </OrgUid>
+  <txtName>TOULOUSE BLAGNAC</txtName>
+  <codeIcao>LFBO</codeIcao>
+  <codeIata>TLS</codeIata>
+  <codeType>AD</codeType>
+  <geoLat>433806.46N</geoLat>
+  <geoLong>0012204.28E</geoLong>
+  <valElev>499</valElev>
+  <valGeoidUndulation>160</valGeoidUndulation>
+  <uomDistVer>FT</uomDistVer>
+  <txtNameCitySer>TOULOUSE</txtNameCitySer>
+  <valMagVar>1.6594</valMagVar>
+  <dateMagVar>2025</dateMagVar>
+  <valMagVarChg>0.1206</valMagVarChg>
+  <valRefT>27</valRefT>
+  <uomRefT>C</uomRefT>
+  <txtNameAdmin>ATB</txtNameAdmin>
+  <valTransitionAlt>5000</valTransitionAlt>
+  <uomTransitionAlt>FT</uomTransitionAlt>
+  <Aht>
+    <codeWorkHr>H24</codeWorkHr>
+    <txtRmkWorkHr>H24</txtRmkWorkHr>
+  </Aht>
+</Ahp>
+  <Ndb>
+  <NdbUid mid="8357463">
+    <codeId>TLF</codeId>
+    <geoLat>433549.9N</geoLat>
+    <geoLong>0011240.60E</geoLong>
+  </NdbUid>
+  <OrgUid mid="1520800">
+    <txtName>FRANCE</txtName>
+  </OrgUid>
+  <txtName>TOULOUSE FRANCAZAL</txtName>
+  <valFreq>332</valFreq>
+  <uomFreq>KHZ</uomFreq>
+  <codeClass>B</codeClass>
+  <valElev>650</valElev>
+  <uomDistVer>FT</uomDistVer>
+  <Ntt>
+    <codeWorkHr>HO</codeWorkHr>
+  </Ntt>
+</Ndb>
+  <Vor>
+  <VorUid mid="1526976">
+    <codeId>TOU</codeId>
+    <geoLat>434051.00N</geoLat>
+    <geoLong>0011835.28E</geoLong>
+  </VorUid>
+  <OrgUid mid="1520800">
+    <txtName>FRANCE</txtName>
+  </OrgUid>
+  <txtName>TOULOUSE</txtName>
+  <codeType>VOR</codeType>
+  <valFreq>117.7</valFreq>
+  <uomFreq>MHZ</uomFreq>
+  <codeTypeNorth>MAG</codeTypeNorth>
+  <valElev>574</valElev>
+  <uomDistVer>FT</uomDistVer>
+  <Vtt>
+    <codeWorkHr>H24</codeWorkHr>
+  </Vtt>
+</Vor>
+  <Vor>
+  <VorUid mid="1527105">
+    <codeId>ELB</codeId>
+    <geoLat>424348.00N</geoLat>
+    <geoLong>0102346.00E</geoLong>
+  </VorUid>
+  <OrgUid mid="1520794">
+    <txtName>ITALIE</txtName>
+  </OrgUid>
+  <txtName>ELB</txtName>
+  <codeType>VOR</codeType>
+  <valFreq>114.7</valFreq>
+  <uomFreq>MHZ</uomFreq>
+  <codeTypeNorth>MAG</codeTypeNorth>
+  <Vtt>
+    <codeWorkHr>HO</codeWorkHr>
+  </Vtt>
+</Vor>
+  <Tcn>
+  <TcnUid mid="1527231">
+    <codeId>LDV</codeId>
+    <geoLat>483141.79N</geoLat>
+    <geoLong>0040922.70W</geoLong>
+  </TcnUid>
+  <OrgUid mid="1520800">
+    <txtName>FRANCE</txtName>
+  </OrgUid>
+  <txtName>LANDIVISIAU</txtName>
+  <codeChannel>98Y</codeChannel>
+  <Ttt>
+    <codeWorkHr>H24</codeWorkHr>
+  </Ttt>
+</Tcn>
+  <Tcn>
+  <TcnUid mid="1527240">
+    <codeId>ELB</codeId>
+    <geoLat>424348.00N</geoLat>
+    <geoLong>0102346.00E</geoLong>
+  </TcnUid>
+  <OrgUid mid="1520794">
+    <txtName>ITALIE</txtName>
+  </OrgUid>
+  <VorUid mid="1527105">
+    <codeId>ELB</codeId>
+    <geoLat>424348.00N</geoLat>
+    <geoLong>0102346.00E</geoLong>
+  </VorUid>
+  <txtName>ELB</txtName>
+  <codeChannel>94X</codeChannel>
+  <Ttt>
+    <codeWorkHr>HO</codeWorkHr>
+  </Ttt>
+</Tcn>
+  <Dme>
+  <DmeUid mid="1527501">
+    <codeId>TOU</codeId>
+    <geoLat>434051.00N</geoLat>
+    <geoLong>0011835.28E</geoLong>
+  </DmeUid>
+  <OrgUid mid="1520800">
+    <txtName>FRANCE</txtName>
+  </OrgUid>
+  <VorUid mid="1526976">
+    <codeId>TOU</codeId>
+    <geoLat>434051.00N</geoLat>
+    <geoLong>0011835.28E</geoLong>
+  </VorUid>
+  <txtName>TOULOUSE</txtName>
+  <codeChannel>124X</codeChannel>
+  <valGhostFreq>117.7</valGhostFreq>
+  <uomGhostFreq>MHZ</uomGhostFreq>
+  <valElev>574</valElev>
+  <uomDistVer>FT</uomDistVer>
+  <Dtt>
+    <codeWorkHr>H24</codeWorkHr>
+  </Dtt>
+</Dme>
+  <Dpn>
+  <DpnUid mid="1537054">
+    <codeId>LACOU</codeId>
+    <geoLat>441748.40N</geoLat>
+    <geoLong>0005415.80E</geoLong>
+  </DpnUid>
+  <codeType>ICAO</codeType>
+  <txtName>LACOU</txtName>
+</Dpn>
+  <Dpn>
+  <DpnUid mid="1610984">
+    <codeId>DEGUK</codeId>
+    <geoLat>440630.00N</geoLat>
+    <geoLong>0004351.00E</geoLong>
+  </DpnUid>
+  <codeType>ICAO</codeType>
+  <txtName>DEGUK</txtName>
+</Dpn>
+  <Dpn>
+  <DpnUid mid="1610990">
+    <codeId>USAKU</codeId>
+    <geoLat>433727.00N</geoLat>
+    <geoLong>0002820.00E</geoLong>
+  </DpnUid>
+  <codeType>ICAO</codeType>
+  <txtName>USAKU</txtName>
+</Dpn>
+  <Dpn>
+  <DpnUid mid="1610987">
+    <codeId>RARAK</codeId>
+    <geoLat>440144.00N</geoLat>
+    <geoLong>0004133.00E</geoLong>
+  </DpnUid>
+  <codeType>ICAO</codeType>
+  <txtName>RARAK</txtName>
+</Dpn>
+  <Rte>
+  <RteUid mid="1611036">
+    <txtDesig>T258</txtDesig>
+    <txtLocDesig>LF-LF</txtLocDesig>
+  </RteUid>
+</Rte>
+  <Rsg>
+  <RsgUid mid="1611080">
+    <RteUid mid="1611036">
+      <txtDesig>T258</txtDesig>
+      <txtLocDesig>LF-LF</txtLocDesig>
+    </RteUid>
+    <DpnUidSta mid="1610990">
+      <codeId>USAKU</codeId>
+      <geoLat>433727.00N</geoLat>
+      <geoLong>0002820.00E</geoLong>
+    </DpnUidSta>
+    <DpnUidEnd mid="1610987">
+      <codeId>RARAK</codeId>
+      <geoLat>440144.00N</geoLat>
+      <geoLong>0004133.00E</geoLong>
+    </DpnUidEnd>
+  </RsgUid>
+  <codeType>RNAV</codeType>
+  <codeRnp>5</codeRnp>
+  <codeLvl>L</codeLvl>
+  <valDistVerUpper>195</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerLower>115</valDistVerLower>
+  <uomDistVerLower>FL</uomDistVerLower>
+  <codeDistVerLower>STD</codeDistVerLower>
+  <codeRepAtcStart>R</codeRepAtcStart>
+  <codeRepAtcEnd>R</codeRepAtcEnd>
+  <valTrueTrack>022</valTrueTrack>
+  <valMagTrack>020</valMagTrack>
+  <valReversTrueTrack>202</valReversTrueTrack>
+  <valReversMagTrack>200</valReversMagTrack>
+  <valLen>26.1</valLen>
+  <uomDist>NM</uomDist>
+</Rsg>
+  <Rsg>
+  <RsgUid mid="1611082">
+    <RteUid mid="1611036">
+      <txtDesig>T258</txtDesig>
+      <txtLocDesig>LF-LF</txtLocDesig>
+    </RteUid>
+    <DpnUidSta mid="1610987">
+      <codeId>RARAK</codeId>
+      <geoLat>440144.00N</geoLat>
+      <geoLong>0004133.00E</geoLong>
+    </DpnUidSta>
+    <DpnUidEnd mid="1610984">
+      <codeId>DEGUK</codeId>
+      <geoLat>440630.00N</geoLat>
+      <geoLong>0004351.00E</geoLong>
+    </DpnUidEnd>
+  </RsgUid>
+  <codeType>RNAV</codeType>
+  <codeRnp>5</codeRnp>
+  <codeLvl>L</codeLvl>
+  <valDistVerUpper>195</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerLower>115</valDistVerLower>
+  <uomDistVerLower>FL</uomDistVerLower>
+  <codeDistVerLower>STD</codeDistVerLower>
+  <codeRepAtcStart>R</codeRepAtcStart>
+  <codeRepAtcEnd>R</codeRepAtcEnd>
+  <valTrueTrack>019</valTrueTrack>
+  <valMagTrack>018</valMagTrack>
+  <valReversTrueTrack>199</valReversTrueTrack>
+  <valReversMagTrack>198</valReversMagTrack>
+  <valLen>5</valLen>
+  <uomDist>NM</uomDist>
+</Rsg>
+  <Rsg>
+  <RsgUid mid="1611084">
+    <RteUid mid="1611036">
+      <txtDesig>T258</txtDesig>
+      <txtLocDesig>LF-LF</txtLocDesig>
+    </RteUid>
+    <DpnUidSta mid="1610984">
+      <codeId>DEGUK</codeId>
+      <geoLat>440630.00N</geoLat>
+      <geoLong>0004351.00E</geoLong>
+    </DpnUidSta>
+    <DpnUidEnd mid="1537054">
+      <codeId>LACOU</codeId>
+      <geoLat>441748.40N</geoLat>
+      <geoLong>0005415.80E</geoLong>
+    </DpnUidEnd>
+  </RsgUid>
+  <codeType>RNAV</codeType>
+  <codeRnp>5</codeRnp>
+  <codeLvl>L</codeLvl>
+  <valDistVerUpper>195</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerLower>115</valDistVerLower>
+  <uomDistVerLower>FL</uomDistVerLower>
+  <codeDistVerLower>STD</codeDistVerLower>
+  <codeRepAtcStart>R</codeRepAtcStart>
+  <codeRepAtcEnd>R</codeRepAtcEnd>
+  <valTrueTrack>034</valTrueTrack>
+  <valMagTrack>032</valMagTrack>
+  <valReversTrueTrack>214</valReversTrueTrack>
+  <valReversMagTrack>212</valReversMagTrack>
+  <valLen>13.6</valLen>
+  <uomDist>NM</uomDist>
+</Rsg>
+  <Rsu>
+  <RsuUid mid="1611104">
+    <RsgUid mid="1611084">
+      <RteUid mid="1611036">
+        <txtDesig>T258</txtDesig>
+        <txtLocDesig>LF-LF</txtLocDesig>
+      </RteUid>
+      <DpnUidSta mid="1610984">
+        <codeId>DEGUK</codeId>
+        <geoLat>440630.00N</geoLat>
+        <geoLong>0004351.00E</geoLong>
+      </DpnUidSta>
+      <DpnUidEnd mid="1537054">
+        <codeId>LACOU</codeId>
+        <geoLat>441748.40N</geoLat>
+        <geoLong>0005415.80E</geoLong>
+      </DpnUidEnd>
+    </RsgUid>
+    <codeRteAvbl>NONFUA</codeRteAvbl>
+    <noSeq>10</noSeq>
+    <codeDir>F</codeDir>
+  </RsuUid>
+  <Rul>
+    <PlcUid mid="1549860">
+      <PlbUid mid="1549852">
+        <codeId>I</codeId>
+      </PlbUid>
+      <codeId>W</codeId>
+    </PlcUid>
+    <valDistVerLower>115</valDistVerLower>
+    <uomDistVerLower>FL</uomDistVerLower>
+    <codeDistVerLower>STD</codeDistVerLower>
+    <valDistVerUpper>195</valDistVerUpper>
+    <uomDistVerUpper>FL</uomDistVerUpper>
+    <codeDistVerUpper>STD</codeDistVerUpper>
+  </Rul>
+</Rsu>
+  <Rsu>
+  <RsuUid mid="1611152">
+    <RsgUid mid="1611080">
+      <RteUid mid="1611036">
+        <txtDesig>T258</txtDesig>
+        <txtLocDesig>LF-LF</txtLocDesig>
+      </RteUid>
+      <DpnUidSta mid="1610990">
+        <codeId>USAKU</codeId>
+        <geoLat>433727.00N</geoLat>
+        <geoLong>0002820.00E</geoLong>
+      </DpnUidSta>
+      <DpnUidEnd mid="1610987">
+        <codeId>RARAK</codeId>
+        <geoLat>440144.00N</geoLat>
+        <geoLong>0004133.00E</geoLong>
+      </DpnUidEnd>
+    </RsgUid>
+    <codeRteAvbl>NONFUA</codeRteAvbl>
+    <noSeq>10</noSeq>
+    <codeDir>F</codeDir>
+  </RsuUid>
+  <Rul>
+    <PlcUid mid="1549860">
+      <PlbUid mid="1549852">
+        <codeId>I</codeId>
+      </PlbUid>
+      <codeId>W</codeId>
+    </PlcUid>
+    <valDistVerLower>115</valDistVerLower>
+    <uomDistVerLower>FL</uomDistVerLower>
+    <codeDistVerLower>STD</codeDistVerLower>
+    <valDistVerUpper>195</valDistVerUpper>
+    <uomDistVerUpper>FL</uomDistVerUpper>
+    <codeDistVerUpper>STD</codeDistVerUpper>
+  </Rul>
+</Rsu>
+  <Rsu>
+  <RsuUid mid="1611227">
+    <RsgUid mid="1611082">
+      <RteUid mid="1611036">
+        <txtDesig>T258</txtDesig>
+        <txtLocDesig>LF-LF</txtLocDesig>
+      </RteUid>
+      <DpnUidSta mid="1610987">
+        <codeId>RARAK</codeId>
+        <geoLat>440144.00N</geoLat>
+        <geoLong>0004133.00E</geoLong>
+      </DpnUidSta>
+      <DpnUidEnd mid="1610984">
+        <codeId>DEGUK</codeId>
+        <geoLat>440630.00N</geoLat>
+        <geoLong>0004351.00E</geoLong>
+      </DpnUidEnd>
+    </RsgUid>
+    <codeRteAvbl>NONFUA</codeRteAvbl>
+    <noSeq>10</noSeq>
+    <codeDir>F</codeDir>
+  </RsuUid>
+  <Rul>
+    <PlcUid mid="1549860">
+      <PlbUid mid="1549852">
+        <codeId>I</codeId>
+      </PlbUid>
+      <codeId>W</codeId>
+    </PlcUid>
+    <valDistVerLower>115</valDistVerLower>
+    <uomDistVerLower>FL</uomDistVerLower>
+    <codeDistVerLower>STD</codeDistVerLower>
+    <valDistVerUpper>195</valDistVerUpper>
+    <uomDistVerUpper>FL</uomDistVerUpper>
+    <codeDistVerUpper>STD</codeDistVerUpper>
+  </Rul>
+</Rsu>
+ <Ase>
+  <AseUid mid="10833895">
+   <codeType>D-OTHER</codeType>
+   <codeId>LF378</codeId>
+  </AseUid>
+  <txtLocalType>PJE</txtLocalType>
+  <txtName>378</txtName>
+  <codeDistVerUpper>STD</codeDistVerUpper>
+  <valDistVerUpper>135</valDistVerUpper>
+  <uomDistVerUpper>FL</uomDistVerUpper>
+  <codeDistVerLower>HEI</codeDistVerLower>
+  <valDistVerLower>0</valDistVerLower>
+  <uomDistVerLower>FT</uomDistVerLower>
+  <Att>
+   <codeWorkHr>HX</codeWorkHr>
+   <txtRmkWorkHr>SR-2300 SUM -1 HR</txtRmkWorkHr>
+  </Att>
+  <txtRmk>Activity reserved to signatory users of protocol.#AQUITAINE APP#AQUITAINE INFO#LA REOLE A/A</txtRmk>
+ </Ase>
+ <Abd>
+  <AbdUid mid="10833900">
+   <AseUid mid="10833895">
+    <codeType>D-OTHER</codeType>
+    <codeId>LF378</codeId>
+   </AseUid>
+  </AbdUid>
+  <Avx>
+   <codeType>GRC</codeType>
+   <geoLat>443359.00N</geoLat>
+   <geoLong>0000321.00W</geoLong>
+   <codeDatum>WGE</codeDatum>
+  </Avx>
+ </Abd>
+</AIXM-Snapshot>

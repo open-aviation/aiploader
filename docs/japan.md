@@ -67,9 +67,9 @@ The files are downloaded by hand from a browser (the share needs the session
 of the portal), into a folder per edition:
 
 ```text
-$AIPLOADER_DATA/japan/swim/20261126/shapefile_kml_20261126.zip
-$AIPLOADER_DATA/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
-$AIPLOADER_DATA/japan/swim/20261126/ENR_20261126.pdf  (not read)
+$AIRAC_DATA/aiploader/japan/swim/20261126/shapefile_kml_20261126.zip
+$AIRAC_DATA/aiploader/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
+$AIRAC_DATA/aiploader/japan/swim/20261126/ENR_20261126.pdf  (not read)
 ```
 
 `AD2_Combine` may hold two PDF of an aerodrome (seven aerodromes on
@@ -114,9 +114,18 @@ Number  Descriptor Identifier Over °M(°T)  Variation (NM)     Direction (FT)  
   labels of the charts, on other lines); the designator of the flight plans
   is built from it: `VAMOS FOUR DEPARTURE` → `VAMOS4`, `TIARA TWO A
   DEPARTURE` → `TIARA2A`; when the name of the point has more than five
-  letters, the coded designator of ICAO (Annex 11, Appendix 3) takes the
-  identifier of its first fix (STAR) or last fix (SID): `OSHIMA 1A
-  ARRIVAL` → `XAC1A`, as filed in flight plans;
+  letters, the designator is kept as published (`OSHIMA 1A ARRIVAL` →
+  `OSHIMA1A`) and, for the name of a navaid (`OSHIMA`, the VORTAC `XAC`,
+  by the names of the shapefiles), the coded designator of ICAO (Annex
+  11, Appendix 3), of the navigation databases and of the flight plans,
+  which takes the identifier of the navaid, is the `database_designator`:
+  `XAC1A`, `NIIGATA ONE DEPARTURE` → `GTC1`, `CHITOSE 1K ARRIVAL` → `CHE1K`
+  (the VOR/DME, not the TACAN `ZYT`). The coded designator is not printed
+  in the AIP; the names which are not navaids (`KURUME FIVE DEPARTURE`,
+  whose variants end at `OMUTA`, `SGE` or `YAMEK`) have none (thrust
+  derives `KURUM5` by the rule of ARINC 424); a name which is not a point
+  with a number or a letter (`OSHIMA NIGHT ARRIVAL`, `CARDS NORTH
+  ARRIVAL`) is kept as it is;
 - the runways are on a line `RWY16R`, `RWY34L/RWY34R`, or after `RNAV STAR`
   (`RNAV STAR RWY34R/34L`); a table on the next page keeps the name of the
   procedure;
@@ -178,3 +187,40 @@ Limits:
 - some tables have neither runway nor transition: their procedure has a
   generic name (`TOYAMA ARRIVAL` at RJNT, `SHINO` at RJNA, `TOSAR` at RJOS)
   and the tables are told apart on the charts only.
+
+## Airspaces
+
+From the shapefiles of the SWIM zip (`aiploader.countries.asia.japan.
+airspaces`): a polygon per record, its limits in `ALT_UPPER` and
+`ALT_LOWER` (`12000FT`, `FL240`, `3000FT AGL`, `UNL`; empty: the surface),
+no class. The types:
+
+| Layer | Type | Name |
+| --- | --- | --- |
+| `Control_zone_and_Information_zone` | `CTR`, `INFORMATION ZONE`, `AIRPORT TRAFFIC AREA` (from the end of `NAME`) | `NARITA` |
+| `Approach_control_area_CIVIL`, `_MIL` | `APP` | `Tokyo` (several volumes) |
+| `ACC_Sector_below_FL335`, `_at_or_above_FL335` | `SECTOR` | `N55(375-)` (its designator) |
+| `Civil_training_and_testing_areas` | `TRAINING` | `NAME1` |
+| `JSDF_training_and_testing_areas_HIGH`, `_LOW` | `MILITARY TRAINING` | `NAME2` |
+| `Restricted_area_Airspace_restrictions` | `R`, `W` (from `ID_NAME`) | `W-172 SOUTH RANGE` |
+| `Corridors`, `Supersonic_flight_area` | `CORRIDOR`, `SUPERSONIC` | `NAME` |
+| `FIR` (two lines, end to end) | `FIR` | `FUKUOKA`, `RJJJ` |
+
+The sectors of the ACC have their limits in `REMARKS` (`At or above FL285,
+Below FL415`), within their layer: a sector across FL335 is in both layers,
+`SFC`–`FL 335` and `FL 335`–`FL 375` for `N55(375-)` (`Below FL375`). The
+remarks (`RMKS`: `EXC 6000FT`, the upper limit excluded; `RMK_ALT`) and the
+limits published otherwise than as a level (`2200-0730 FL260,0730-0930
+FL240, Above : by NOTAM`) are in `remarks`; the holes of 7 training and
+restricted areas are not represented (their remarks say so).
+
+The 36 flight restrictions over nuclear facilities have no upper limit
+(`ALT_UPPER` `-`): `SFC`–`UNL`. Not read: 3 volumes of the
+approach control area of Iwakuni with the same upper and lower limits
+(`FL150`/`FL150`, `6000FT`/`6000FT`, an error of the source), the ADIZ
+(no limits), the QNH application area (lines) and the take-off flight
+path areas.
+
+Edition of 26 November 2026: 516 airspaces, 749 volumes, none approximate
+(the polygons of the shapefiles follow the coasts and borders); CTR NARITA
+is a circle of 5 NM around the aerodrome, `SFC`–`3000ft AMSL`.

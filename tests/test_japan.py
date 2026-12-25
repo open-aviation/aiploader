@@ -3,7 +3,8 @@ from pathlib import Path
 
 from pitot.airac import airac_cycle
 
-from aiploader.countries.asia.japan.parse import designator, parse
+from aiploader.countries.asia.japan.parse import constraint, designator, parse
+from aiploader.countries.asia.japan.swim import coded
 
 PAGES = json.loads(
     (Path(__file__).parent / "data" / "rjtt-pages.json").read_text()
@@ -15,6 +16,32 @@ def test_designator() -> None:
     assert designator("TIARA TWO A DEPARTURE") == "TIARA2A"
     assert designator("OSHIMA 1A ARRIVAL") == "OSHIMA1A"
     assert designator("OSHIMA L ARRIVAL") == "OSHIMAL"
+
+
+def test_coded() -> None:
+    def procedure(name: str) -> dict:
+        return {"name": name, "designator": designator(name)}
+
+    navaids = {"OSHIMA": "XAC", "NIIGATA": "GTC"}
+    # named after a navaid: its identifier
+    assert coded(procedure("OSHIMA 1A ARRIVAL"), navaids) == "XAC1A"
+    assert coded(procedure("OSHIMA L ARRIVAL"), navaids) == "XACL"
+    assert coded(procedure("NIIGATA ONE DEPARTURE"), navaids) == "GTC1"
+    # five letters or less, not a navaid, not a number or a letter: none
+    assert coded(procedure("VAMOS FOUR DEPARTURE"), navaids) == "VAMOS4"
+    assert coded(procedure("KURUME FIVE DEPARTURE"), navaids) == "KURUME5"
+    night = procedure("OSHIMA NIGHT ARRIVAL")
+    assert coded(night, navaids) == "OSHIMA NIGHT ARRIVAL"
+
+
+def test_constraint() -> None:
+    # RJTT BEKLA3A: a word printed twice; RJFK SIMAZ EAST: digits apart
+    assert constraint("++66000000") == "+6000"
+    assert constraint("-23 0") == "-230"
+    assert constraint("+FL150") == "+FL150"
+    assert constraint("13000") == "13000"
+    assert constraint("1100") == "1100"
+    assert constraint(None) is None
 
 
 def test_airac() -> None:

@@ -1,13 +1,18 @@
 """aiploader japan build [YYYYMMDD ...]
 aiploader <country> editions | aiploader <country> routes [--date YYYY-MM-DD]
 (eAIP: korea, kazakhstan, thailand, malaysia, singapore)
-aiploader <country> routes (PDF: uzbekistan, turkmenistan)"""
+aiploader <country> routes (PDF: uzbekistan, turkmenistan)
+aiploader france editions | aiploader france build [--date YYYY-MM-DD]
+(the export of the SIA, downloaded by hand)
+aiploader china editions | aiploader china build [--date YYYY-MM-DD]
+(the eAIP, downloaded in a logged-in browser: aiploader china script)"""
 
 from __future__ import annotations
 
 import argparse
 import logging
 import os
+from datetime import date
 from importlib.metadata import version as package_version
 from pathlib import Path
 
@@ -22,7 +27,9 @@ from .countries.asia import (
     turkmenistan,
     uzbekistan,
 )
+from .countries.asia.china import edition as china
 from .countries.asia.japan import swim
+from .countries.europe import france
 from .formats import eaip
 
 
@@ -33,12 +40,10 @@ def xdg(variable: str, default: str) -> Path:
     return Path(value).expanduser() if value else Path.home() / default
 
 
-#: where the archives are written: $AIPLOADER_DATA, else
-#: $XDG_DATA_HOME/aiploader (~/.local/share/aiploader)
-ROOT = Path(
-    os.environ.get("AIPLOADER_DATA")
-    or xdg("XDG_DATA_HOME", ".local/share") / "aiploader"
-).expanduser()
+#: where the archives are written: the aiploader folder of $AIRAC_DATA (the
+#: folder of all AIRAC data, one subfolder per source); no default
+AIRAC_DATA = os.environ.get("AIRAC_DATA")
+ROOT = Path(AIRAC_DATA or ".").expanduser() / "aiploader"
 #: the files downloaded by hand from the SWIM portal of Japan, one folder per
 #: edition (<root>/japan/swim/20261126/), next to the archives they give
 JAPAN_SOURCES = ROOT / "japan" / "swim"
@@ -102,7 +107,8 @@ def build_eaip_routes(
         tables = result.tables()
         _log.info(
             f"{written}: {len(tables['routes'])} routes, "
-            f"{len(tables['points'])} points"
+            f"{len(tables['points'])} points, "
+            f"{len(tables.get('airspaces', []))} airspaces"
         )
 
 
@@ -129,8 +135,56 @@ def build_pdf_routes(country: str) -> None:
     tables = result.tables()
     _log.info(
         f"{written}: {len(tables['routes'])} routes, "
-        f"{len(tables['points'])} points"
+        f"{len(tables['points'])} points, "
+        f"{len(tables.get('airspaces', []))} airspaces"
     )
+
+
+#: the exports of the SIA (France), downloaded by hand from its shop, one
+#: folder per edition: $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_….zip
+FRANCE_EXPORTS = Path(AIRAC_DATA or ".").expanduser() / "sia_france"
+
+
+def build_france(dates: list[str]) -> None:
+    """The aerodromes, points, navaids, ATS routes and airspaces of France,
+    as <root>/france/<date>.tar.zst, for the edition in effect today, or at
+    each date, from the export of the SIA downloaded in FRANCE_EXPORTS."""
+    done = set()
+    for day in dates or [None]:
+        export = france.export_in_effect(FRANCE_EXPORTS, day)
+        if export is None:
+            raise SystemExit(france.missing(FRANCE_EXPORTS, day))
+        if export in done:
+            continue
+        done.add(export)
+        result = france.edition(export)
+        written = result.write(ROOT)
+        counts = ", ".join(f"{len(v)} {k}" for k, v in result.tables().items())
+        _log.info(f"{written}: {counts}")
+
+
+#: the files of the eAIP of China, saved by hand from a logged-in browser,
+#: one folder per edition: <root>/china/eaip/2026-12-23/ZBTJ/index.json
+CHINA_SOURCES = ROOT
+
+
+def build_china(dates: list[str]) -> None:
+    """The aerodromes, points, procedures and airspaces of the eAIP of
+    China downloaded, as <root>/china/<date>.tar.zst: the edition in effect
+    today, or at each date."""
+    available = china.editions(CHINA_SOURCES)
+    if not available:
+        raise SystemExit(f"no edition in {CHINA_SOURCES / 'china' / 'eaip'}")
+    chosen = set()
+    for day in dates or [None]:
+        when = day or date.today().isoformat()
+        in_effect = [e for e in available if e <= when]
+        chosen.add(max(in_effect) if in_effect else min(available))
+    for effective in sorted(chosen):
+        result = china.edition(available[effective])
+        written = result.write(ROOT)
+        counts = ", ".join(f"{len(v)} {k}" for k, v in result.tables().items())
+        _log.info(f"{written}: {counts}")
 
 
 def main() -> None:
@@ -139,20 +193,65 @@ def main() -> None:
     country = parser.add_subparsers(dest="country", required=True)
     japan = country.add_parser("japan", help="AIP of Japan")
     command = japan.add_subparsers(dest="command", required=True)
-    b = command.add_parser("build", help="routes, points, procedures")
+    b = command.add_parser(
+        "build", help="routes, points, procedures, airspaces"
+    )
     b.add_argument("edition", nargs="*", help="YYYYMMDD (default: all)")
     for name in EAIP:
         sub = country.add_parser(name, help=f"AIP of {name.title()} (eAIP)")
         sub_command = sub.add_subparsers(dest="command", required=True)
         sub_command.add_parser("editions", help="list the editions")
-        e = sub_command.add_parser("routes", help="ATS routes (ENR 3)")
+        e = sub_command.add_parser(
+            "routes",
+            help="ATS routes (ENR 3), points, airspaces (ENR 2.1, 5.1)",
+        )
         e.add_argument("--date", action="append", default=[], help="YYYY-MM-DD")
         e.add_argument("--all", action="store_true", help="every edition")
+    cn = country.add_parser("china", help="AIP of China (eAIP, by hand)")
+    cn_command = cn.add_subparsers(dest="command", required=True)
+    cn_command.add_parser("editions", help="list the editions downloaded")
+    cn_command.add_parser(
+        "script",
+        help="print the script downloading the eAIP from a logged-in browser",
+    )
+    c = cn_command.add_parser(
+        "build", help="aerodromes, points, procedures, airspaces"
+    )
+    c.add_argument("--date", action="append", default=[], help="YYYY-MM-DD")
+    fr = country.add_parser("france", help="AIP of France (export of the SIA)")
+    fr_command = fr.add_subparsers(dest="command", required=True)
+    fr_command.add_parser("editions", help="list the exports downloaded")
+    a = fr_command.add_parser(
+        "build", help="aerodromes, points, navaids, routes, airspaces"
+    )
+    a.add_argument("--date", action="append", default=[], help="YYYY-MM-DD")
     for name in PDF:
         sub = country.add_parser(name, help=f"AIP of {name.title()} (PDF)")
         sub_command = sub.add_subparsers(dest="command", required=True)
-        sub_command.add_parser("routes", help="ATS routes (ENR 3)")
+        sub_command.add_parser(
+            "routes", help="ATS routes (ENR 3), airspaces (ENR 2.1, 5.1)"
+        )
     args = parser.parse_args()
+    if args.country == "china" and args.command == "script":
+        script = Path(china.__file__).with_name("download.js")
+        print(script.read_text(), end="")
+        return
+    if not AIRAC_DATA:
+        parser.error("set AIRAC_DATA to the folder of the AIRAC data")
+    if args.country == "china":
+        if args.command == "editions":
+            for effective, path in china.editions(CHINA_SOURCES).items():
+                print(effective, path)
+        else:
+            build_china(args.date)
+        return
+    if args.country == "france":
+        if args.command == "editions":
+            for effective, path in france.exports(FRANCE_EXPORTS).items():
+                print(effective, path)
+        else:
+            build_france(args.date)
+        return
     if args.country in PDF:
         build_pdf_routes(args.country)
         return

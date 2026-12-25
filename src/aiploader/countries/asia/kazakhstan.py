@@ -1,10 +1,11 @@
-"""ATS routes of the AIP of Kazakhstan.
+"""ATS routes and airspaces of the AIP of Kazakhstan.
 
 Kazaeronavigatsia publishes the eAIP (EUROCONTROL eAIP format, in English
 and Russian) on https://www.ans.kz/en/ais/eaip, without registration: the
 edition in effect and the next one only, no history. Each page of ENR 3
 holds the whole ENR 3; the RNAV routes are in ENR 3.2 (one page per first
-letter of the designator).
+letter of the designator). The airspaces are in ENR 2.1 (FIR, sectors,
+CTA, TMA, CTR, ATZ) and ENR 5.1 (P, R, D), see docs/kazakhstan.md.
 """
 
 from __future__ import annotations
@@ -52,10 +53,13 @@ def routes(edition: dict[str, Any]) -> dict[str, Any]:
     found, sources = eaip.routes_of_pages(eaip.menu_pages(menu))
     points, more = eaip.points_of_menu(menu)
     sources += more
+    airspaces, _, more = eaip.airspaces_of_menu(menu, points)
+    sources += more
     return {
         "country": "Kazakhstan",
         **edition,
         "sources": sources,
         "points": points,
         "routes": found,
+        "airspaces": airspaces,
     }

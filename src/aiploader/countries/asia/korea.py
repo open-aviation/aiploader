@@ -1,4 +1,5 @@
-"""ATS routes of the AIP of the Republic of Korea.
+"""ATS routes and airspaces (ENR 2.1, ENR 5.1, see docs/korea.md) of the
+AIP of the Republic of Korea.
 
 The Office of Civil Aviation publishes the eAIP (EUROCONTROL eAIP format) on
 https://aim.koca.go.kr, without registration. The history page lists every
@@ -51,10 +52,13 @@ def routes(edition: dict[str, Any]) -> dict[str, Any]:
     found, sources = eaip.routes_of_pages(eaip.menu_pages(menu))
     points, more = eaip.points_of_menu(menu)
     sources += more
+    airspaces, _, more = eaip.airspaces_of_menu(menu, points)
+    sources += more
     return {
         "country": "Korea",
         **edition,
         "sources": sources,
         "points": points,
         "routes": found,
+        "airspaces": airspaces,
     }

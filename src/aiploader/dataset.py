@@ -15,7 +15,10 @@ The archive holds one JSON file per type of data, each optional:
 - ``routes.json``: ATS routes, ``{designator, navigation?, points: [id]}``,
   the points in order (a route interrupted is several entries);
 - ``procedures.json``: SID and STAR, ``{airport, kind, designator, name,
-  runways, legs: [{sequence, path, fix: id?, ...}]}``.
+  runways, legs: [{sequence, path, fix: id?, ...}]}``;
+- ``airspaces.json``: ``{id, type, name, designator?, volumes: [{part?,
+  class?, lower, upper, boundary, polygon | point, ...}]}``, see
+  ``aiploader.formats.airspace``.
 
 The same identifier may designate several points (a navaid and a waypoint,
 or points far apart): ``ident`` is the published identifier, ``id`` is
@@ -43,7 +46,7 @@ from pathlib import Path
 from typing import Any
 
 FORMAT = 1
-TABLES = ("points", "airports", "routes", "procedures")
+TABLES = ("points", "airports", "routes", "procedures", "airspaces")
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})\.tar\.zst$")
 
 
@@ -60,6 +63,7 @@ class Edition:
     airports: list[dict[str, Any]] = field(default_factory=list)
     routes: list[dict[str, Any]] = field(default_factory=list)
     procedures: list[dict[str, Any]] = field(default_factory=list)
+    airspaces: list[dict[str, Any]] = field(default_factory=list)
     _points: dict[tuple, dict[str, Any]] = field(default_factory=dict)
 
     def point(
@@ -119,7 +123,17 @@ class Edition:
             {
                 **p,
                 "legs": [
-                    {**leg, "fix": ref(leg.get("fix"))} for leg in p["legs"]
+                    {
+                        **leg,
+                        "fix": ref(leg.get("fix")),
+                        # the centre of a radius to fix leg (RF), if any
+                        **(
+                            {"center": ref(leg["center"])}
+                            if "center" in leg
+                            else {}
+                        ),
+                    }
+                    for leg in p["legs"]
                 ],
             }
             for p in self.procedures
@@ -129,6 +143,7 @@ class Edition:
             "airports": sorted(self.airports, key=lambda a: a["icao"]),
             "routes": routes,
             "procedures": procedures,
+            "airspaces": sorted(self.airspaces, key=lambda a: a["id"]),
         }
 
     def write(self, root: Path) -> Path:
@@ -155,6 +170,39 @@ class Edition:
                 archive.addfile(info, io.BytesIO(data))
         path.write_bytes(compress(buffer.getvalue()))
         return path
+
+
+def chains(segments: list[tuple[Any, Any, dict]]) -> list[list[tuple]]:
+    """The segments of a route put end to end: a list of (point, segment
+    attributes from the previous point) per continuous part."""
+    neighbours: dict[Any, list[tuple[Any, dict]]] = defaultdict(list)
+    for a, b, attributes in segments:
+        neighbours[a].append((b, {**attributes, "reverse": False}))
+        neighbours[b].append((a, {**attributes, "reverse": True}))
+    seen: set[frozenset] = set()
+    result = []
+    # start from the ends (one neighbour), then from what is left (loops)
+    starts = sorted(neighbours, key=lambda p: (len(neighbours[p]) != 1, p))
+    for start in starts:
+        if all(frozenset((start, n)) in seen for n, _ in neighbours[start]):
+            continue
+        chain: list[tuple] = [(start, None)]
+        current = start
+        while True:
+            options = [
+                (n, a)
+                for n, a in neighbours[current]
+                if frozenset((current, n)) not in seen
+            ]
+            if not options:
+                break
+            following, attributes = options[0]
+            seen.add(frozenset((current, following)))
+            chain.append((following, attributes))
+            current = following
+        if len(chain) > 1:
+            result.append(chain)
+    return result
 
 
 def compress(data: bytes) -> bytes:
@@ -227,7 +275,7 @@ def at(
         in_effect = [e for e in available if e[0] <= day][::-1]
         later = [e for e in available if e[0] > day]
         chosen: dict[tuple[str, Path], set[str]] = {}
-        for table in ("airports", "routes", "procedures", "points"):
+        for table in (*TABLES[1:], "points"):
             if table == "points" and chosen:
                 break  # the points of the editions already chosen
             for effective, path in in_effect + later:

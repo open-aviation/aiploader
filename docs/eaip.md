@@ -47,3 +47,17 @@ earliest one before the first), `--all` every edition listed;
 The sites with an index of the same layout (`<date>[-AIRAC]/html/index-...`)
 are described by an `eaip.Site` (Thailand, Malaysia); the others list their
 editions in their own module.
+
+## Airspaces
+
+`aiploader <country> routes` also reads the airspaces of ENR 2.1 (FIR, CTA,
+TMA, CTR, ATZ, sectors) and ENR 5.1 (prohibited, restricted and danger
+areas) where they are precise enough (`aiploader.formats.eaip.airspaces`,
+the text read by `aiploader.formats.freetext`): a row per airspace, its
+name, its lateral limits (coordinates, arcs, circles, borders: straight
+lines, the volume `approximate`), its vertical limits and class. What is
+not understood (an arc without direction or centre, two circles, limits
+`By NOTAM`, a polygon crossing itself) is skipped, not guessed. See for
+each country: [kazakhstan.md](kazakhstan.md), [korea.md](korea.md),
+[thailand.md](thailand.md), [singapore.md](singapore.md) (ENR 5.1 only),
+[malaysia.md](malaysia.md) (not read).

@@ -246,6 +246,21 @@ def header_columns(line: list[Word]) -> list[tuple[float, str]]:
     return sorted(result)
 
 
+def constraint(text: None | str) -> None | str:
+    """An altitude or a speed as printed: the characters of a word printed
+    twice, interleaved (`++66000000` is `+6000`), and the digits of a value
+    split in two words (`-23 0` is `-230`) put together."""
+    if text is None:
+        return None
+    # a sign printed twice: 1100 is a value, ++1100 is +10
+    doubled = text[:2] in ("++", "--")
+    if doubled and len(text) % 2 == 0 and text[::2] == text[1::2]:
+        text = text[::2]
+    if re.fullmatch(r"[+-]?\d+ \d+", text):
+        text = text.replace(" ", "")
+    return text
+
+
 def legs(rows: list[list[Word]], header: list[Word]) -> list[Leg]:
     """The legs of a coding table, from the lines below its header."""
     columns = header_columns(header)
@@ -286,6 +301,13 @@ def legs(rows: list[list[Word]], header: list[Word]) -> list[Leg]:
             nm = float(distance) if distance else None
         except ValueError:
             nm = None
+        altitude = constraint(get("altitude"))
+        speed = constraint(get("speed"))
+        # an altitude printed under the column of the speeds (RJGG CHITA3:
+        # +500), when the altitude column is empty
+        match = re.fullmatch(r"[+-]?(\d+)", speed or "")
+        if altitude is None and match and int(match[1]) > 400:
+            altitude, speed = speed, None
         result.append(
             Leg(
                 sequence=int(serial["text"]),
@@ -296,8 +318,8 @@ def legs(rows: list[list[Word]], header: list[Word]) -> list[Leg]:
                 magnetic_variation=get("magnetic_variation"),
                 distance=nm,
                 turn=get("turn"),
-                altitude=get("altitude"),
-                speed=get("speed"),
+                altitude=altitude,
+                speed=speed,
                 vertical_angle=get("vertical_angle"),
                 navigation=get("navigation"),
             )
