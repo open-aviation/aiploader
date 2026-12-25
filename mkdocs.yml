@@ -1,0 +1,71 @@
+site_name: aiploader
+site_description: ATS routes, points, procedures and airspaces extracted from national AIPs
+site_url: https://www.xoolive.org/aiploader/
+repo_url: https://github.com/xoolive/aiploader
+repo_name: xoolive/aiploader
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  font:
+    text: "Inter"
+    code: "JetBrains Mono"
+  features:
+    - navigation.sections
+    - navigation.path
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+
+nav:
+  - Overview: index.md
+  - Format: format.md
+  - Sources:
+      - eAIP (EUROCONTROL format): eaip.md
+      - AIP in PDF: pdf.md
+      - Airspaces drawn from a VOR/DME: dme.md
+  - Countries:
+      - China: china.md
+      - France: france.md
+      - Japan: japan.md
+      - Kazakhstan: kazakhstan.md
+      - Korea: korea.md
+      - Malaysia: malaysia.md
+      - Singapore: singapore.md
+      - Thailand: thailand.md
+      - Turkmenistan: turkmenistan.md
+      - Uzbekistan: uzbekistan.md

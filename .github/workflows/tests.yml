@@ -20,3 +20,46 @@ jobs:
       - run: uv run ruff check src tests
       - run: uv run ruff format --check src tests
       - run: uv run pytest -q
+
+  # The editions built from the files which may not be redistributed (the
+  # export of the SIA, the pages of the eAIP of China for ZBTJ), from the
+  # private repository xoolive/traffic_data. Nothing is uploaded as an
+  # artifact. Without the secret (pull requests from forks), the tests of
+  # tests/test_private_data.py are skipped.
+  private-data:
+    runs-on: ubuntu-latest
+    env:
+      AIRAC_DATA: ${{ github.workspace }}/.ci-cache/airac
+      HAS_TOKEN: ${{ secrets.PRIVATE_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.14"
+      - run: uv sync --locked
+
+      - name: Checkout the private repository
+        if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: xoolive/traffic_data
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          lfs: false
+          persist-credentials: false
+          path: .ci-cache/traffic_data
+
+      - name: Git LFS pull and copy into AIRAC_DATA
+        if: env.HAS_TOKEN == 'true'
+        working-directory: .ci-cache/traffic_data
+        env:
+          TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: |
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/xoolive/traffic_data.git"
+          git lfs pull --include "airac/sia_france/**,aiploader_sources/**"
+          git remote set-url origin https://github.com/xoolive/traffic_data.git
+          mkdir -p "$AIRAC_DATA/aiploader/china/eaip/2026-12-23"
+          cp -R airac/sia_france "$AIRAC_DATA/"
+          tar --zstd -xf aiploader_sources/china/2026-12-23-ZBTJ.tar.zst \
+            -C "$AIRAC_DATA/aiploader/china/eaip/2026-12-23"
+
+      - run: uv run pytest -q -rs tests/test_private_data.py
