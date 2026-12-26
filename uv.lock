@@ -45,7 +45,7 @@ docs = [
 requires-dist = [
     { name = "lxml", specifier = ">=6.2.1" },
     { name = "pdfplumber", specifier = ">=0.11" },
-    { name = "pitot", specifier = ">=0.3.2" },
+    { name = "pitot", specifier = ">=0.4.0" },
     { name = "pyshp", specifier = ">=3.2.0" },
     { name = "shapely", specifier = ">=2.2.0" },
     { name = "zstandard", marker = "python_full_version < '3.14'", specifier = ">=0.23" },
@@ -408,16 +408,16 @@ wheels = [
 
 [[package]]
 name = "impunity"
-version = "1.0.5"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "astor" },
     { name = "pint" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/3c/a339666fef00a5a73ff786264dc8c36431de2e5d342d5fcab03cdf2db58e/impunity-1.0.5.tar.gz", hash = "sha256:5aa9937e7574affdeb2b5272a33048d2361dce843ae6460400e0efce0974243a", size = 151779, upload-time = "2024-11-18T16:08:11.421Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/d3/ca252ad6c19cec1750de9654f180b2c188b5b3f797b0f160bed9ca7d72b0/impunity-1.1.0.tar.gz", hash = "sha256:852e98bd18bf06717bfe1f6e3af296bfa07780b4c9d4cf4c7bbfff56521d0d23", size = 147428, upload-time = "2026-12-19T14:06:29.404Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/a9/c0ad6c5c34f8bcfe1ea536dc0b258326e18e6260e080dea93b7794ebe4db/impunity-1.0.5-py3-none-any.whl", hash = "sha256:236ece4f4d376de70ebb011a9c18c1bbbed64f92d682201f0710327b818f9e82", size = 13682, upload-time = "2024-11-18T16:08:08.239Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/9a/a704bce28a998caa8fc83abbcd3bf99f39910eabad0ff1648471489ad20e/impunity-1.1.0-py3-none-any.whl", hash = "sha256:ef493605d59f8bbc326c94c11788752c0613a04ff92d6da4d5ff853854c1e979", size = 13664, upload-time = "2026-12-19T14:06:28.649Z" },
 ]
 
 [[package]]
@@ -946,7 +946,7 @@ wheels = [
 
 [[package]]
 name = "pitot"
-version = "0.3.2"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "impunity" },
@@ -955,9 +955,9 @@ dependencies = [
     { name = "pyproj" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/95/a1/ca231fb850c742c7ffe7ee2f64a0473d6f57252ab773983435d2072bc3fb/pitot-0.3.2.tar.gz", hash = "sha256:97247d6b70165b3c05fefbf0ae631cfb13ebba71aa71e287c5c0c5d2b2c9f495", size = 51948, upload-time = "2024-11-18T20:38:29.566Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/ed/1149b99091c9d87a96efcf492ccf63484521329bfc6fd82248cf5c80382f/pitot-0.4.0.tar.gz", hash = "sha256:e7a87abae4ad3d2dbd5c36f02098db4e3e3a2abccea654a7ee87df792659dd77", size = 46351, upload-time = "2026-12-19T14:13:41.588Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/55/d5/48d942caf5de116704f43404d1024001f24b792cdca0c32fad548263e5ab/pitot-0.3.2-py3-none-any.whl", hash = "sha256:4c08b812672e55c9bba81ca6034775d260cc23ac83c7aa314050f304d44b59d0", size = 7182, upload-time = "2024-11-18T20:38:27.964Z" },
+    { url = "https://files.pythonhosted.org/packages/99/91/5571e7b34175b278ae58a1a925abc8cf89932d9a60317209d8a2d66607b0/pitot-0.4.0-py3-none-any.whl", hash = "sha256:0f64393fc9eaa8be1543a600c0f9b7f3137fc9ae57f2975f016119b85e9abf61", size = 7143, upload-time = "2026-12-19T14:13:40.548Z" },
 ]
 
 [[package]]
