@@ -690,6 +690,33 @@
   
   
     <li class="md-nav__item">
+      <a href="./europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./france/" class="md-nav__link">
         
   
@@ -1120,6 +1147,18 @@ and <a href="standards/">docs/standards.md</a> for the standards involved.</p>
 <td>points, routes, aerodromes, procedures, airspaces</td>
 </tr>
 <tr>
+<td><a href="europe/">European states</a></td>
+<td>eAIP (14 states), PDF (4 states)</td>
+<td>automatic</td>
+<td>points, routes, airspaces</td>
+</tr>
+<tr>
+<td><a href="europe/#open-data-sets-in-aixm">Georgia, Germany, Spain, United Kingdom</a></td>
+<td>AIXM 5.1</td>
+<td>automatic</td>
+<td>the data set, sorted for thrust</td>
+</tr>
+<tr>
 <td><a href="france/">France</a></td>
 <td>export of the SIA (AIXM 4.5)</td>
 <td>free account, by hand</td>
@@ -1190,6 +1229,9 @@ uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> <
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>korea<span class="w"> </span>routes<span class="w"> </span>--all<span class="w">      </span><span class="c1"># every edition</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>kazakhstan<span class="w"> </span>routes
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>thailand<span class="w"> </span>editions<span class="w">       </span><span class="c1"># the editions on the site</span>
+uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>sweden<span class="w"> </span>routes<span class="w">           </span><span class="c1"># and 13 other European states</span>
+uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>romania<span class="w"> </span>routes<span class="w">          </span><span class="c1"># PDF, and 3 other European states</span>
+uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>germany<span class="w"> </span>download<span class="w">        </span><span class="c1"># AIXM 5.1: also uk, spain, georgia</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>uzbekistan<span class="w"> </span>routes<span class="w">       </span><span class="c1"># PDF: the edition online</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>france<span class="w"> </span>build<span class="w">            </span><span class="c1"># the export of the SIA in effect</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>china<span class="w"> </span>build<span class="w">             </span><span class="c1"># the eAIP folder in effect</span>
@@ -1197,21 +1239,24 @@ uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> <
 <h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
 <p>The archives are written to the <code>aiploader</code> subfolder of the folder given by
 the <code>AIRAC_DATA</code> environment variable (the folder of all AIRAC data, one
-subfolder per source; there is no default), one per country and edition:</p>
+subfolder per source; there is no default), one per country and edition. The
+countries are sorted by region: <code>eurocontrol</code> for the states of its area,
+<code>asia</code> for the others:</p>
 <div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/
-  japan/2026-11-26.tar.zst
-  japan/swim/20261126/...     files of the SWIM portal, downloaded by hand
-  france/2026-11-26.tar.zst
-  korea/2026-12-10.tar.zst
-  china/eaip/2026-12-23/...   files of the eAIP of China (aiploader china script)
-  china/2026-12-23.tar.zst
-  thailand/2026-11-26.tar.zst
+  asia/japan/2026-11-26.tar.zst
+  asia/japan/swim/20261126/...     files of the SWIM portal, by hand
+  asia/korea/2026-12-10.tar.zst
+  asia/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
+  asia/china/2026-12-23.tar.zst
+  eurocontrol/france/2026-11-26.tar.zst
+  eurocontrol/sweden/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
+$AIRAC_DATA/open_aixm/germany/AIRAC_2613/   AIXM 5.1, a zip per feature
 </code></pre></div>
-<p>The readers (aiploader, thrust) only look at the <code>&lt;country&gt;/&lt;date&gt;.tar.zst</code>
-files. The files downloaded by hand are described in
-<a href="sources/">docs/sources.md</a>.</p>
+<p>In the <code>aiploader</code> folder, the readers (aiploader, thrust) only look at the
+<code>&lt;region&gt;/&lt;country&gt;/&lt;date&gt;.tar.zst</code> files. The files downloaded by
+hand are described in <a href="sources/">docs/sources.md</a>.</p>
 <p>The words of the PDF of Japan are extracted once and cached in
 <code>$XDG_CACHE_HOME/aiploader/japan</code> (<code>~/.cache/aiploader/japan</code>): pdfplumber
 takes about a minute per 300 pages, and the 134 aerodromes of an edition
@@ -1222,7 +1267,8 @@ have thousands of pages. The cache may be removed at any time.</p>
 SWIM portal of Japan needs a registration; the eAIP of China needs an
 account, and its AIXM data set is in trial operation, not to be published,
 nor anything derived from it; the data of the SIA, France, are under the
-Licence Ouverte: mention the SIA and the date of the edition). The source
+Licence Ouverte: mention the SIA and the date of the edition; those of the
+DFS, Germany, under CC BY 4.0, and CC BY-NC 4.0 for a part). The source
 files of China and Japan are never redistributed.</p>
 
 

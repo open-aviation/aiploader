@@ -588,6 +588,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../france/" class="md-nav__link">
         
   
@@ -1127,6 +1154,10 @@ AIP, where, with or without registration, and what is read.</p>
 <td>the pages of an eAIP: editions (<code>Site</code>), routes of ENR 3, navaids and points of ENR 4.1 and 4.4, airspaces of ENR 2.1 and 5.1 (<code>airspaces</code>)</td>
 </tr>
 <tr>
+<td><code>eaiprows.py</code></td>
+<td>the tables of an eAIP by their content, whatever their classes (the European states, the editor of IDS AirNav)</td>
+</tr>
+<tr>
 <td><code>pdfsource.py</code></td>
 <td>an AIP in PDF: downloads the pages, reads the routes and the airspaces, the effective date printed on the pages</td>
 </tr>
@@ -1137,6 +1168,10 @@ AIP, where, with or without registration, and what is read.</p>
 <tr>
 <td><code>pdfairspaces.py</code></td>
 <td>the airspaces of ENR 2.1 and 5.1 in the text of <code>pdftotext -layout</code>, by columns</td>
+</tr>
+<tr>
+<td><code>pdftables.py</code></td>
+<td>the tables of a PDF by the position of the words (<code>pdftotext -tsv</code>), when the columns of the text are not aligned</td>
 </tr>
 <tr>
 <td><code>freetext.py</code></td>
@@ -1154,6 +1189,10 @@ AIP, where, with or without registration, and what is read.</p>
 <td><code>aixm45.py</code></td>
 <td>a data set in AIXM 4.5</td>
 </tr>
+<tr>
+<td><code>aixm.py</code></td>
+<td>a data set in AIXM 5.1: sorts its features for thrust, without converting them</td>
+</tr>
 </tbody>
 </table>
 <p>An eAIP whose history page links each edition as
@@ -1163,10 +1202,13 @@ page, the base URL, the menu, the language, the sections of the airspaces
 read and, if needed, a reader of their rows. The module has three
 functions, <code>editions()</code>, <code>in_effect(when)</code> and <code>routes(edition)</code>. Another
 layout lists its editions itself and calls <code>eaip.routes_of_menu</code>
-(<code>kazakhstan.py</code>, <code>singapore.py</code>).</p>
+(<code>kazakhstan.py</code>, <code>singapore.py</code>). The European states are in one module,
+<code>europe/eaips.py</code>: a function listing the editions, and an entry in <code>STATES</code>.</p>
 <p>An AIP in PDF has a function <code>edition()</code> calling <code>pdfsource.edition</code> with
 the URLs of the pages of ENR 3, the index, and a reader of the text of each
-page of airspaces (<code>uzbekistan.py</code>, <code>turkmenistan.py</code>).</p>
+page of airspaces (<code>uzbekistan.py</code>, <code>turkmenistan.py</code>). The European states
+in PDF are in <code>europe/pdfs.py</code>, with an entry in <code>STATES</code>, as for the eAIP.
+A data set in AIXM 5.1 is an entry in <code>DATASETS</code> of <code>europe/opendata.py</code>.</p>
 <p>Other sources build an <code>Edition</code> of <code>src/aiploader/dataset.py</code> themselves
 (<code>europe/france.py</code>, <code>asia/japan/swim.py</code>, <code>asia/china/edition.py</code>):</p>
 <ul>
@@ -1177,20 +1219,25 @@ page of airspaces (<code>uzbekistan.py</code>, <code>turkmenistan.py</code>).</p
   <code>id</code> of the point);</li>
 <li>the lists <code>airports</code>, <code>routes</code>, <code>procedures</code> and <code>airspaces</code>, as in
   <a href="../format/">format.md</a>; <code>chains</code> puts the segments of a route end to end;</li>
-<li><code>write(root)</code> writes <code>&lt;root&gt;/&lt;country&gt;/&lt;effective&gt;.tar.zst</code>.</li>
+<li><code>write(root)</code> writes <code>&lt;root&gt;/&lt;region&gt;/&lt;country&gt;/&lt;effective&gt;.tar.zst</code>.</li>
 </ul>
 <p>What is not understood is left out and reported, never guessed: the
 readers of airspaces return the airspaces and the problems found.</p>
 <h2 id="wire-the-command">Wire the command<a class="headerlink" href="#wire-the-command" title="Permanent link">&para;</a></h2>
+<p>A country out of the area of EUROCONTROL is added to its region in <code>REGIONS</code>
+(<code>src/aiploader/dataset.py</code>), which gives the folder of its archives; any
+other is written to <code>eurocontrol/</code>.</p>
 <p>In <code>src/aiploader/cli.py</code>:</p>
 <ul>
 <li>an eAIP module goes in <code>EAIP</code>, which gives the commands
   <code>aiploader &lt;country&gt; editions</code> and <code>aiploader &lt;country&gt; routes [--date
 YYYY-MM-DD] [--all]</code>;</li>
+<li>the entries of <code>STATES</code> and <code>DATASETS</code> have their commands without any
+  change in <code>cli.py</code>;</li>
 <li>a PDF module goes in <code>PDF</code>, which gives <code>aiploader &lt;country&gt; routes</code>;</li>
 <li>a source downloaded by hand has its own subcommands, <code>editions</code> and
   <code>build [--date YYYY-MM-DD]</code>, and a function <code>build_&lt;country&gt;</code>, its files
-  under <code>$AIRAC_DATA</code> (<code>$AIRAC_DATA/aiploader/&lt;country&gt;/...</code>, or
+  under <code>$AIRAC_DATA</code> (<code>$AIRAC_DATA/aiploader/&lt;region&gt;/&lt;country&gt;/...</code>, or
   <code>$AIRAC_DATA/&lt;source&gt;/</code> for a data set used by other tools, as
   <code>sia_france</code>).</li>
 </ul>

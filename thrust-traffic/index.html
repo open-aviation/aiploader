@@ -659,6 +659,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../france/" class="md-nav__link">
         
   
@@ -1036,15 +1063,28 @@ aiploader. No AIXM file is involved for the latter: the JSON tables of
 <code>sia_france/</code>…). At a given date, it uses for each country and table the
 latest edition effective at or before that date, else the earliest one
 (as <code>aiploader.dataset.at</code>, see <a href="../format/#reading-a-folder">format.md</a>).</p>
+<p>The first level of folders is the region (<code>asia/</code>, <code>eurocontrol/</code>): thrust and
+traffic ignore its name, and read a country right under the root too. This
+needs a version of thrust after 0.4.0, which only finds a country right under
+the root, and a version of traffic after 2.6.4, which does not read these
+archives.</p>
+<p>The open AIXM data sets of <a href="../europe/#open-data-sets-in-aixm">europe.md</a> are
+folders of the same form as the data set of EUROCONTROL:
+<code>$AIRAC_DATA/open_aixm/&lt;country&gt;/AIRAC_&lt;cycle&gt;/</code>.</p>
 <h2 id="traffic">traffic<a class="headerlink" href="#traffic" title="Permanent link">&para;</a></h2>
 <p>traffic resolves names (points, navaids, airways, airspaces, procedures)
 with thrust. The archives of aiploader are declared in the configuration
 file of traffic (<code>traffic.conf</code>), in the section <code>[airac.aiploader]</code>, whose
 <code>root</code> is the folder <code>$AIRAC_DATA/aiploader</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[airac.aiploader]</span>
-<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/aiploader/</span><span class="w">  </span><span class="c1"># &lt;country&gt;/&lt;date&gt;.tar.zst</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/aiploader/</span><span class="w">  </span><span class="c1"># &lt;region&gt;/&lt;country&gt;/&lt;date&gt;.tar.zst</span>
 </code></pre></div>
-<p>Each country is a source of its own, named <code>aiploader_&lt;country&gt;</code>:
+<p>An open AIXM data set takes the place of the data set of EUROCONTROL, under
+the same name <code>eurocontrol_aixm</code>: one at a time.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[airac.eurocontrol.aixm]</span>
+<span class="na">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/Documents/data/airac/open_aixm/germany/</span><span class="w">  </span><span class="c1"># AIRAC_&lt;cycle&gt;/</span>
+</code></pre></div>
+<p>Each country of aiploader is a source of its own, named <code>aiploader_&lt;country&gt;</code>:
 <code>aiploader_china</code>, <code>aiploader_japan</code>, <code>aiploader_korea</code>…, with the edition
 in effect at the date asked for. The tables of the archives are then
 available with the other data sets:</p>

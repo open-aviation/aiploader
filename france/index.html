@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../china/">
+        <link rel="prev" href="../europe/">
       
       
         <link rel="next" href="../japan/">
@@ -589,6 +589,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1120,7 +1147,7 @@ folder is read.</p>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>france<span class="w"> </span>build<span class="w">        </span><span class="c1"># the cycle in effect today</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>france<span class="w"> </span>build<span class="w"> </span>--date<span class="w"> </span><span class="m">2026</span>-12-01
 </code></pre></div>
-<p><code>aiploader france build</code> writes <code>$AIRAC_DATA/aiploader/france/&lt;date&gt;.tar.zst</code>
+<p><code>aiploader france build</code> writes <code>$AIRAC_DATA/aiploader/eurocontrol/france/&lt;date&gt;.tar.zst</code>
 (see <a href="../format/">format.md</a>). Without the export of the cycle in effect, it
 stops and says where to get it and where to put it.</p>
 <h2 id="content">Content<a class="headerlink" href="#content" title="Permanent link">&para;</a></h2>
@@ -1189,8 +1216,8 @@ model flying, gliding, parachuting, ULM, <code>0m</code> around a point in <code
 are points, not polygons: their volume has <code>point</code> (<code>[longitude,
 latitude]</code>) and no <code>polygon</code>, its <code>boundary</code> the single vertex (see
 <a href="../format/">format.md</a>); no lateral extent is published.</p>
-<p>The export of 26 November 2026 gives 4088 airspaces (6482 volumes), read in
-about a second; 807 volumes follow a border. The <code>Geometrie</code> of <code>XML_SIA</code>
+<p>The export of 26 November 2026 gives 4088 airspaces (6467 volumes), read in
+about a second; 806 volumes follow a border. The <code>Geometrie</code> of <code>XML_SIA</code>
 (the polygons computed by the SIA, borders included) checks the borders
 followed here: on the 155 volumes along a border found in both, the median
 IoU is 0.999994, the lowest 0.988 (UIR FRANCE).</p>

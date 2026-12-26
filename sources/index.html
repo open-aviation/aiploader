@@ -670,6 +670,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../france/" class="md-nav__link">
         
   
@@ -1097,6 +1124,20 @@ writes their URL and SHA-256 in the manifest of the archive.</p>
 <td><code>aiploader singapore routes</code></td>
 </tr>
 <tr>
+<td>14 European states</td>
+<td>see <a href="../europe/">europe.md</a></td>
+<td>eAIP</td>
+<td>depends on the state</td>
+<td><code>aiploader &lt;country&gt; routes</code></td>
+</tr>
+<tr>
+<td>Austria, Denmark, North Macedonia, Romania</td>
+<td>see <a href="../europe/#open-aip-in-pdf-read-by-aiploader">europe.md</a></td>
+<td>PDF</td>
+<td>depends on the state</td>
+<td><code>aiploader &lt;country&gt; routes</code></td>
+</tr>
+<tr>
 <td>Uzbekistan</td>
 <td><a href="https://uzaeronavigation.com/ais/">uzaeronavigation.com</a></td>
 <td>PDF</td>
@@ -1136,14 +1177,14 @@ folders found, and <code>aiploader &lt;country&gt; build</code> reads them.</p>
 <td><a href="https://top.swim.mlit.go.jp/swim/">SWIM portal</a> of the Civil Aviation Bureau</td>
 <td>free, then the service "AIP file download" (S2002) started</td>
 <td>shapefiles and KML, the PDF of each aerodrome (<code>AD2_Combine</code>): the edition in effect and the next one</td>
-<td><code>$AIRAC_DATA/aiploader/japan/swim/&lt;YYYYMMDD&gt;/</code></td>
+<td><code>$AIRAC_DATA/aiploader/asia/japan/swim/&lt;YYYYMMDD&gt;/</code></td>
 </tr>
 <tr>
 <td>China</td>
 <td><a href="https://www.eaipchina.cn/">eaipchina.cn</a></td>
 <td>registration with a mobile phone number</td>
 <td>the national tables and the pages of the aerodromes of your choice, saved by a script run in the logged-in browser (<code>aiploader china script</code>): the edition in effect and the next one</td>
-<td><code>$AIRAC_DATA/aiploader/china/eaip/&lt;YYYY-MM-DD&gt;/</code></td>
+<td><code>$AIRAC_DATA/aiploader/asia/china/eaip/&lt;YYYY-MM-DD&gt;/</code></td>
 </tr>
 <tr>
 <td>France</td>
@@ -1162,7 +1203,9 @@ samples instead. The export of the SIA is under the Licence Ouverte
 (mention the SIA and the date of the edition).</p>
 <h2 id="not-in-aiploader">Not in aiploader<a class="headerlink" href="#not-in-aiploader" title="Permanent link">&para;</a></h2>
 <p>Some states publish their data in AIXM, complete and machine-readable.
-There is nothing to extract: thrust and traffic read these data sets
+There is nothing to extract, except that <code>aiploader &lt;country&gt; download</code> gets
+and sorts by feature the data sets of Germany, the United Kingdom, Spain and
+Georgia: thrust and traffic read these data sets
 directly, as sources of their own (see <a href="../thrust-traffic/">thrust-traffic.md</a>).</p>
 <table>
 <thead>
@@ -1203,6 +1246,12 @@ directly, as sources of their own (see <a href="../thrust-traffic/">thrust-traff
 <td>AIP data set in AIXM 5.1.1 (<code>CN_AIP-DS_*.zip</code>), one per cycle, on <a href="https://www.eaipchina.cn/dataset">eaipchina.cn/dataset</a></td>
 <td>account, by hand</td>
 <td><code>eaipchina_aixm</code></td>
+</tr>
+<tr>
+<td>Germany, United Kingdom, Spain, Georgia</td>
+<td>AIP data sets in AIXM 5.1, one per cycle, see <a href="../europe/#open-data-sets-in-aixm">europe.md</a></td>
+<td>open</td>
+<td>none of their own: once sorted, read as <code>eurocontrol_aixm</code>, see <a href="../thrust-traffic/#traffic">thrust-traffic.md</a></td>
 </tr>
 </tbody>
 </table>

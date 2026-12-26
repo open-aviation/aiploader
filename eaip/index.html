@@ -484,6 +484,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#other-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other layouts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#airspaces" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -631,6 +642,33 @@
     
   
   China
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
 
     
   </span>
@@ -961,6 +999,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#other-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other layouts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#airspaces" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1071,7 +1120,7 @@ at the same position (<code>BKK</code>).</p>
 skipped. Some editors add the data parameters of each value as hidden text
 (<code>&lt;span class="sdParams"&gt;TVOR;TXT_NAME;86&lt;/span&gt;</code>, in Thailand, Malaysia and
 Singapore): they are removed before reading.</p>
-<p><code>aiploader &lt;country&gt; routes</code> writes <code>&lt;data&gt;/&lt;country&gt;/&lt;date&gt;.tar.zst</code>
+<p><code>aiploader &lt;country&gt; routes</code> writes <code>&lt;root&gt;/&lt;region&gt;/&lt;country&gt;/&lt;date&gt;.tar.zst</code>
 (see <a href="../format/">format.md</a>): the edition (effective date, AIRAC cycle), the
 pages read with their SHA-256, the navaids and points, and the routes with
 their points in order. <code>--date</code> gives the edition in effect at a date (the
@@ -1116,6 +1165,15 @@ earliest one before the first), <code>--all</code> every edition listed;
 <p>The sites with an index of the same layout (<code>&lt;date&gt;[-AIRAC]/html/index-...</code>)
 are described by an <code>eaip.Site</code> (Thailand, Malaysia); the others list their
 editions in their own module.</p>
+<h2 id="other-layouts">Other layouts<a class="headerlink" href="#other-layouts" title="Permanent link">&para;</a></h2>
+<p>The eAIP of the European states have layouts of their own, and those made
+with the editor of IDS AirNav (Finland, Iceland, Kosovo, Poland, Sweden) have
+other classes, or none. <code>aiploader.formats.eaiprows</code> reads them by their
+content: a route is a row starting with a designator, its points are the rows
+having coordinates; the name, the lateral limits, the vertical limits and the
+class of an airspace are lines of a cell, cells of a row or successive rows.
+The menu of IDS AirNav is <code>eAIP/menu.html</code> or <code>v2/js/datasource.js</code>. See
+<a href="../europe/">europe.md</a>.</p>
 <h2 id="airspaces">Airspaces<a class="headerlink" href="#airspaces" title="Permanent link">&para;</a></h2>
 <p><code>aiploader &lt;country&gt; routes</code> also reads the airspaces of ENR 2.1 (FIR, CTA,
 TMA, CTR, ATZ, sectors) and ENR 5.1 (prohibited, restricted and danger
@@ -1126,8 +1184,8 @@ lines, the volume <code>approximate</code>), its vertical limits and class. What
 not understood (an arc without direction or centre, two circles, limits
 <code>By NOTAM</code>, a polygon crossing itself) is skipped, not guessed. See for
 each country: <a href="../kazakhstan/">kazakhstan.md</a>, <a href="../korea/">korea.md</a>,
-<a href="../thailand/">thailand.md</a>, <a href="../singapore/">singapore.md</a> (ENR 5.1 only),
-<a href="../malaysia/">malaysia.md</a> (not read).</p>
+<a href="../thailand/">thailand.md</a>, <a href="../singapore/">singapore.md</a>,
+<a href="../malaysia/">malaysia.md</a> (not read), <a href="../europe/">europe.md</a>.</p>
 
 
 

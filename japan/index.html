@@ -592,6 +592,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../france/" class="md-nav__link">
         
   
@@ -1331,14 +1358,14 @@ never ambiguous): the routes are rebuilt from them (Y88: 13 segments from
 KCC to SUGAL).</p>
 <p>The PDF of an aerodrome in <code>AD2_Combine</code> gives the same content as the
 mirror used before, https://nagodede.github.io/aip/japan/ (not updated since
-1 March 2026): <code>RJTT__20261126.pdf</code> gives the same 131 procedures and 193
+1 March 2026): <code>RJTT__20261126.pdf</code> gave the same procedures and
 waypoints as its last version. SWIM replaces it; the editions before
 November 2026 are not kept.</p>
 <p>The files are downloaded by hand from a browser (the share needs the session
 of the portal), into a folder per edition:</p>
-<div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/japan/swim/20261126/shapefile_kml_20261126.zip
-$AIRAC_DATA/aiploader/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
-$AIRAC_DATA/aiploader/japan/swim/20261126/ENR_20261126.pdf  (not read)
+<div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/asia/japan/swim/20261126/shapefile_kml_20261126.zip
+$AIRAC_DATA/aiploader/asia/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
+$AIRAC_DATA/aiploader/asia/japan/swim/20261126/ENR_20261126.pdf  (not read)
 </code></pre></div>
 <p><code>AD2_Combine</code> may hold two PDF of an aerodrome (seven aerodromes on
 20261126, with an amendment of 1 December): the latest one dated at or
@@ -1347,10 +1374,11 @@ before the edition is read, else the earliest.</p>
 <a href="../format/">format.md</a>): points, navaids and aerodromes of the shapefiles,
 the routes rebuilt from their segments, the procedures of each PDF in
 <code>AD2_Combine</code>. A waypoint of a procedure is the point of the shapefiles with
-the same identifier within 0.01°, or a new point. With the shapefiles, the
-fixes of the procedures missing in the PDF of their aerodrome (en-route
-points, see below) are all found: the 131 procedures of RJTT have no fix
-left without coordinates.</p>
+the same identifier within 0.01°, or a new point. The shapefiles
+give the fixes missing in the PDF of their aerodrome (en-route points, see
+below): the 130 procedures of RJTT have no fix left without coordinates.
+Elsewhere, 153 legs (110 procedures) name a fix whose coordinates were not
+found: it is not in <code>points.json</code>.</p>
 <h2 id="extraction">Extraction<a class="headerlink" href="#extraction" title="Permanent link">&para;</a></h2>
 <p>The words of each page are extracted with their position (pdfplumber,
 <code>extract_words</code>). <code>pdftotext -layout</code> was tried first: it compresses the
@@ -1389,7 +1417,8 @@ Number  Descriptor Identifier Over °M(°T)  Variation (NM)     Direction (FT)  
   ARRIVAL</code>) is kept as it is;</li>
 <li>the runways are on a line <code>RWY16R</code>, <code>RWY34L/RWY34R</code>, or after <code>RNAV STAR</code>
   (<code>RNAV STAR RWY34R/34L</code>); a table on the next page keeps the name of the
-  procedure;</li>
+  procedure when it has one of its fixes. A table whose name is not found is
+  left out, and the command prints it;</li>
 <li>a value belongs to the column whose header is the closest horizontally
   (values are centered under their header), and to the leg whose serial
   number is the closest vertically: the values of a leg are printed on one,
@@ -1432,16 +1461,16 @@ layouts, by order of priority:</p>
 <li>the labels of the charts: a stack of identifier, latitude and longitude.</li>
 </ol>
 <h3 id="results-edition-of-26-november-2026">Results, edition of 26 November 2026<a class="headerlink" href="#results-edition-of-26-november-2026" title="Permanent link">&para;</a></h3>
-<p>127 aerodromes, all with their PDF; 80 with RNAV coding tables (the others
-only have conventional procedures): 1000 procedures (632 SID, 368 STAR).
-RJTT: 131 procedures; RJBB: 78; RJAA: 48. The archive also has 3723 points
+<p>127 aerodromes, all with their PDF; procedures are read for 83 of them: 896
+procedures (590 SID, 306 STAR). The tables without a name (31) are left out.
+RJTT: 130 procedures; RJBB: 78; RJAA: 48. The archive also has 3723 points
 and navaids and 391 routes.</p>
 <p>Limits:</p>
 <ul>
 <li>conventional procedures are not read (no coding table);</li>
-<li>some tables have neither runway nor transition: their procedure has a
-  generic name (<code>TOYAMA ARRIVAL</code> at RJNT, <code>SHINO</code> at RJNA, <code>TOSAR</code> at RJOS)
-  and the tables are told apart on the charts only.</li>
+<li>13 procedures have neither runway nor transition (at RJDA, RJFO, RJNA, RJNT
+  and RJOW: <code>SHINO</code> at RJNA): several may have the same name, and are told
+  apart on the charts only.</li>
 </ul>
 <h2 id="airspaces">Airspaces<a class="headerlink" href="#airspaces" title="Permanent link">&para;</a></h2>
 <p>From the shapefiles of the SWIM zip (<code>aiploader.countries.asia.japan.
@@ -1512,7 +1541,7 @@ approach control area of Iwakuni with the same upper and lower limits
 (<code>FL150</code>/<code>FL150</code>, <code>6000FT</code>/<code>6000FT</code>, an error of the source), the ADIZ
 (no limits), the QNH application area (lines) and the take-off flight
 path areas.</p>
-<p>Edition of 26 November 2026: 516 airspaces, 749 volumes, none approximate
+<p>Edition of 26 November 2026: 516 airspaces, 743 volumes, none approximate
 (the polygons of the shapefiles follow the coasts and borders); CTR NARITA
 is a circle of 5 NM around the aerodrome, <code>SFC</code>–<code>3000ft AMSL</code>.</p>
 

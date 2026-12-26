@@ -521,6 +521,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tables-read-by-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tables read by position
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -631,6 +642,33 @@
     
   
   China
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../europe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  European states
 
     
   </span>
@@ -971,6 +1009,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tables-read-by-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tables read by position
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1044,7 +1093,7 @@
   
 
 
-<h1 id="aip-in-pdf-uzbekistan-turkmenistan">AIP in PDF (Uzbekistan, Turkmenistan)<a class="headerlink" href="#aip-in-pdf-uzbekistan-turkmenistan" title="Permanent link">&para;</a></h1>
+<h1 id="aip-in-pdf">AIP in PDF<a class="headerlink" href="#aip-in-pdf" title="Permanent link">&para;</a></h1>
 <p>Some states publish their AIP as PDF files only, with a text layer, in the
 layout of ICAO: in ENR 3, a column of points (name, then coordinates on the
 next lines), and between two points the track, the distance and the limits
@@ -1086,7 +1135,7 @@ of the segment. <code>aiploader.formats.pdfroutes</code> reads them from the tex
 </table>
 <p>Only the edition online is available. Its effective date is the latest date
 printed on the pages read. <code>aiploader uzbekistan routes</code> writes
-<code>&lt;data&gt;/uzbekistan/&lt;date&gt;.tar.zst</code>, as for the eAIP (see <a href="../eaip/">eaip.md</a>).</p>
+<code>&lt;root&gt;/asia/uzbekistan/&lt;date&gt;.tar.zst</code>, as for the eAIP (see <a href="../eaip/">eaip.md</a>).</p>
 <p>The routes of a state end at its borders: a route published in parts by two
 states (<code>N147</code>, from Uzbekistan to <code>BORIS</code>, then in Kazakhstan) is joined by
 thrust where the parts share a point.</p>
@@ -1096,6 +1145,20 @@ thrust where the parts share a point.</p>
 <code>aiploader.formats.pdfairspaces</code>: the columns of the text of the PDF, the
 English lines of the lateral limits, the upper limit above the lower one.
 See <a href="../uzbekistan/">uzbekistan.md</a> and <a href="../turkmenistan/">turkmenistan.md</a>.</p>
+<h2 id="tables-read-by-position">Tables read by position<a class="headerlink" href="#tables-read-by-position" title="Permanent link">&para;</a></h2>
+<p>For Austria, Denmark, North Macedonia and Romania, the columns of the text of
+<code>pdftotext -layout</code> are not aligned enough. <code>aiploader.formats.pdftables</code> uses
+the position of each word (<code>pdftotext -tsv</code>):</p>
+<ul>
+<li>the columns are counted from the leftmost word of the page, as the margins
+  of odd and even pages differ;</li>
+<li>the words of a column at the same height make a line;</li>
+<li>a record goes from a line recognised in the first column (a designator, a
+  name) to the next one, over the pages.</li>
+</ul>
+<p><code>countries/europe/pdfs.py</code> has the widths of the columns and the layout of
+each state. A PDF drawn without text (ENR 3.2 of Romania) is not read: there is
+no character recognition. See <a href="../europe/">europe.md</a> for the results.</p>
 
 
 
