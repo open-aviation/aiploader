@@ -48,8 +48,13 @@ To know before using them:
 - Germany: the DFS gives its data under CC BY 4.0, and the data of the
   aerodrome operators under CC BY-NC 4.0. The airspaces exist with the
   borders as references or as lines of points (`StrokedBorders`).
-- United Kingdom: 78 navaids (ILS) have no position in the data set; thrust
-  gives them at 0° N, 0° E.
+- United Kingdom: 78 navaids (ILS) have no position of their own; thrust gives
+  them the position of their localizer.
+- The frequencies, the channels and the magnetic variations are in the features
+  of the equipment (`VOR`, `DME`, `NDB`, `TACAN`, `Localizer`), which thrust
+  joins to the navaids. Only the United Kingdom also gives the declination of
+  its VOR, which may differ from the magnetic variation. The data set of
+  EUROCONTROL has none of these: its navaids have a type and a position only.
 - Spain: ENAIRE states that the AIP in PDF and HTML prevails over the AIXM
   files. The files of a cycle may have different amendment numbers.
 - Georgia also has an open eAIP

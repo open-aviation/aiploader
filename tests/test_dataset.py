@@ -68,9 +68,8 @@ def test_regions(tmp_path: Path) -> None:
     europe = write("sweden")
     assert asia == tmp_path / "asia" / "korea" / "2026-11-26.tar.zst"
     assert europe.parent == tmp_path / "eurocontrol" / "sweden"
-    # the link for thrust, in the former layout, is not a second edition
-    assert (tmp_path / "korea").is_symlink()
-    assert (tmp_path / "korea" / asia.name).read_bytes() == asia.read_bytes()
+    # a link at the place of the former layout is not a second edition
+    (tmp_path / "korea").symlink_to("asia/korea")
     # a country still in the former layout is read
     (tmp_path / "test").mkdir()
     (tmp_path / "test" / "2026-11-26.tar.zst").write_bytes(asia.read_bytes())

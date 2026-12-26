@@ -35,7 +35,6 @@ having it, with the points of the same edition (see ``at``).
 
 from __future__ import annotations
 
-import contextlib
 import hashlib
 import io
 import json
@@ -74,15 +73,6 @@ def region(country: str) -> str:
         if country in countries:
             return name
     return "eurocontrol"
-
-
-def link(root: Path, country: str) -> None:
-    """A link to the folder of a country right under the root, where thrust
-    looks for it (it does not know the regions). Nothing is replaced."""
-    path = root / country
-    if not path.exists() and not path.is_symlink():
-        with contextlib.suppress(OSError):  # not allowed on some systems
-            path.symlink_to(Path(region(country)) / country)
 
 
 def country_folder(root: Path, country: str) -> Path:
@@ -209,7 +199,6 @@ class Edition:
                 info.mtime = 0  # reproducible archives
                 archive.addfile(info, io.BytesIO(data))
         path.write_bytes(compress(buffer.getvalue()))
-        link(root, self.country)
         return path
 
 
