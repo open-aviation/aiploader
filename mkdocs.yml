@@ -53,8 +53,11 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Use with thrust and traffic: thrust-traffic.md
+  - Sources: sources.md
+  - Standards: standards.md
   - Format: format.md
-  - Sources:
+  - Readers:
       - eAIP (EUROCONTROL format): eaip.md
       - AIP in PDF: pdf.md
       - Airspaces drawn from a VOR/DME: dme.md
@@ -69,3 +72,4 @@ nav:
       - Thailand: thailand.md
       - Turkmenistan: turkmenistan.md
       - Uzbekistan: uzbekistan.md
+  - Adding a country: adding-a-country.md

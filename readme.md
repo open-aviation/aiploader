@@ -1,50 +1,50 @@
 # aiploader
 
-Points, navaids, aerodromes, ATS routes, instrument procedures (SID,
-STAR, approaches) and airspaces extracted from national AIPs, as one archive per country and edition
-(JSON tables in a `.tar.zst`, see [docs/format.md](docs/format.md)), to be
-read by [thrust](https://github.com/xoolive/thrust), traffic and Travel,
-with the trace of each edition (effective date, AIRAC cycle, source
-documents and their checksums).
+aiploader extracts points, navaids, aerodromes, ATS routes, instrument
+procedures (SID, STAR, approaches, holdings) and airspaces from national
+AIPs. It writes one archive per country and edition: JSON tables in a
+`.tar.zst`, with the trace of the edition (effective date, AIRAC cycle,
+source documents and their checksums), see [docs/format.md](docs/format.md).
 
-The code is sorted by continent and country
-(`src/aiploader/countries/asia/japan/`, `.../korea.py`,
-`.../europe/france.py`…); the readers shared
-by several countries are in `src/aiploader/formats/` (eAIP pages, PDF with a
-text layer).
+The archives are read by [thrust](https://github.com/xoolive/thrust) and
+[traffic](https://github.com/xoolive/traffic), next to the AIXM data sets of
+EUROCONTROL, China and the FAA, see
+[docs/thrust-traffic.md](docs/thrust-traffic.md).
 
-| Country | Source | Versions | Content |
-| --- | --- | --- | --- |
-| Japan | SWIM portal (registration), shapefiles and PDF of aerodromes downloaded by hand | the edition in effect and the next one | points, navaids, aerodromes, ATS routes; RNAV SID and STAR coding tables; airspaces (CTR, APP, ACC sectors, training and restricted areas, FIR) |
-| Korea | eAIP (aim.koca.go.kr) | every edition since December 2021 | ATS routes (ENR 3), navaids (ENR 4.1), points (ENR 4.4), airspaces (ENR 2.1, 5.1) |
-| Kazakhstan | eAIP (ans.kz) | the edition in effect and the next one | same |
-| Thailand | eAIP (aip.caat.or.th) | every AIRAC edition since 2020 | same, airspaces: CTR, TMA, ATZ of ENR 2.1 and ENR 5.1 |
-| Malaysia | eAIP (aip.caam.gov.my) | the editions since May 2026 | same, no airspaces ([docs/malaysia.md](docs/malaysia.md)) |
-| Singapore | eAIP (aim-sg.caas.gov.sg) | the edition in effect only | same, airspaces: FIR, ACC sectors (areas by DME distances, [docs/dme.md](docs/dme.md)), TMA of ENR 2.1, and ENR 5.1 ([docs/singapore.md](docs/singapore.md)) |
-| Uzbekistan | PDF (uzaeronavigation.com) | the edition in effect only | ATS routes (ENR 3.1), airspaces (ENR 2.1, 5.1) |
-| Turkmenistan | PDF (caica.ru) | the edition in effect only | ATS routes (ENR 3), airspaces (ENR 2.1, 5.1; no ellipses) |
-| China | eAIP (eaipchina.cn, account), files downloaded by a script in a logged-in browser (`aiploader china script`) | the edition in effect | the aerodromes of your choice: aerodrome and runways (AD 2 JSON), RNAV SID, STAR, approach transitions, missed approaches and holdings (coding tables), terminal waypoints, CTR and areas of AD 2.17; navaids (ENR 4.1), points (ENR 4.4), ATS routes (ENR 3), airspaces (FIR, CTA, TMA, sectors of ENR 2.1; P, R, D of ENR 5.1) ([docs/china.md](docs/china.md)) |
-| France | export of the SIA (AIXM 4.5), downloaded by hand: free account, [Produits numériques en libre disposition](https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition/les-bases-de-donnees-sia.html) | each export downloaded aerodromes, points, navaids, ATS routes, airspaces (FIR, CTA, TMA, CTR, control sectors, SIV, R, P, D…), France, overseas and foreign ones of the AIP; no procedures |
+## Why
 
-The eAIP and PDF sites need no registration; the export of the SIA (France)
-needs a free account of its shop, see [docs/france.md](docs/france.md).
+Many states publish their AIP only as web pages or PDF files, made to be
+read by people: no data set in AIXM, or one restricted to registered users.
+aiploader reads these documents (eAIP pages, PDF with a text layer, the
+files of the SWIM portal of Japan, the export of the SIA in France) and
+writes their content in a simple format, so that routes, procedures and
+airspaces of these countries can be used as those of the AIXM data sets.
+See [docs/sources.md](docs/sources.md) for the sources and how to get them,
+and [docs/standards.md](docs/standards.md) for the standards involved.
 
-China is also published as an AIXM 5.1.1 data set (`CN_AIP-DS_*.zip`, one
-per AIRAC cycle, downloaded by hand after logging in on
-https://www.eaipchina.cn/dataset), which thrust reads as it is, through the
-`[airac.eaipchina]` section of the configuration of traffic. The data set is
-in trial operation: it should not be published, nor anything derived from
-it. aiploader reads the eAIP itself (PDF and JSON tables): the national
-tables and seven aerodromes so far, see [docs/china.md](docs/china.md).
+## Countries
 
-See [docs/japan.md](docs/japan.md), [docs/eaip.md](docs/eaip.md),
-[docs/france.md](docs/france.md) and
-[docs/pdf.md](docs/pdf.md) for how the data are extracted (and the
-page of each country: china, kazakhstan, korea, thailand, singapore, malaysia,
-uzbekistan, turkmenistan),
-[docs/dme.md](docs/dme.md) for the airspaces drawn from a VOR/DME (DME
-distances, arcs, radials), and
-[docs/format.md](docs/format.md) for the archives.
+| Country                              | Source                            | Access                | Content                                           |
+| ------------------------------------ | --------------------------------- | --------------------- | ------------------------------------------------- |
+| [China](docs/china.md)               | eAIP (eaipchina.cn): JSON and PDF | account, by hand      | points, routes, aerodromes, procedures, airspaces |
+| [France](docs/france.md)             | export of the SIA (AIXM 4.5)      | free account, by hand | points, routes, aerodromes, airspaces             |
+| [Japan](docs/japan.md)               | SWIM portal: shapefiles and PDF   | account, by hand      | points, routes, aerodromes, procedures, airspaces |
+| [Kazakhstan](docs/kazakhstan.md)     | eAIP (ans.kz)                     | automatic             | points, routes, airspaces                         |
+| [Korea](docs/korea.md)               | eAIP (aim.koca.go.kr)             | automatic             | points, routes, airspaces                         |
+| [Malaysia](docs/malaysia.md)         | eAIP (aip.caam.gov.my)            | automatic             | points, routes                                    |
+| [Singapore](docs/singapore.md)       | eAIP (aim-sg.caas.gov.sg)         | automatic             | points, routes, airspaces                         |
+| [Thailand](docs/thailand.md)         | eAIP (aip.caat.or.th)             | automatic             | points, routes, airspaces                         |
+| [Turkmenistan](docs/turkmenistan.md) | PDF (caica.ru)                    | automatic             | points, routes, airspaces                         |
+| [Uzbekistan](docs/uzbekistan.md)     | PDF (uzaeronavigation.com)        | automatic             | points, routes, airspaces                         |
+
+The editions available and the details of each source are in
+[docs/sources.md](docs/sources.md). The readers shared by several countries
+are described in [docs/eaip.md](docs/eaip.md) (eAIP pages),
+[docs/pdf.md](docs/pdf.md) (PDF with a text layer) and
+[docs/dme.md](docs/dme.md) (airspaces drawn from a VOR/DME).
+
+Other countries may be added: see
+[docs/adding-a-country.md](docs/adding-a-country.md).
 
 ## Usage
 
@@ -57,8 +57,8 @@ uv run aiploader korea routes --all      # every edition
 uv run aiploader kazakhstan routes
 uv run aiploader thailand editions       # the editions on the site
 uv run aiploader uzbekistan routes       # PDF: the edition online
-uv run aiploader france build           # the export of the SIA in effect
-uv run aiploader china build            # the eAIP folder in effect
+uv run aiploader france build            # the export of the SIA in effect
+uv run aiploader china build             # the eAIP folder in effect
 ```
 
 ## Data
@@ -77,14 +77,12 @@ $AIRAC_DATA/aiploader/
   china/2026-12-23.tar.zst
   thailand/2026-11-26.tar.zst
   ...
+$AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
 ```
 
-See [docs/format.md](docs/format.md). The readers (aiploader, thrust) only
-look at the `<country>/<date>.tar.zst` files.
-
-The files of the AIP of Japan are downloaded by hand from the SWIM portal
-(registration needed) into `$AIRAC_DATA/aiploader/japan/swim/<YYYYMMDD>/`, one
-folder per edition, see [docs/japan.md](docs/japan.md).
+The readers (aiploader, thrust) only look at the `<country>/<date>.tar.zst`
+files. The files downloaded by hand are described in
+[docs/sources.md](docs/sources.md).
 
 The words of the PDF of Japan are extracted once and cached in
 `$XDG_CACHE_HOME/aiploader/japan` (`~/.cache/aiploader/japan`): pdfplumber
@@ -95,8 +93,9 @@ have thousands of pages. The cache may be removed at any time.
 
 aiploader is released under the MIT licence (see [license.md](license.md)).
 
-
 Check the terms of each source before publishing the extracted data (the
-SWIM portal of Japan needs a registration; China is a trial data set, not
-to be published; the data of the SIA, France, are under the Licence
-Ouverte: mention the SIA and the date of the edition).
+SWIM portal of Japan needs a registration; the eAIP of China needs an
+account, and its AIXM data set is in trial operation, not to be published,
+nor anything derived from it; the data of the SIA, France, are under the
+Licence Ouverte: mention the SIA and the date of the edition). The source
+files of China and Japan are never redistributed.

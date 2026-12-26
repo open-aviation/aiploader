@@ -1,7 +1,7 @@
 # Format
 
-aiploader writes one archive per country and edition, read by thrust, then
-traffic and Travel, without AIXM:
+aiploader writes one archive per country and edition, read by thrust and
+traffic without AIXM (see [thrust-traffic.md](thrust-traffic.md)):
 
 ```text
 $AIRAC_DATA/aiploader/

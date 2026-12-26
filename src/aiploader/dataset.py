@@ -1,4 +1,4 @@
-"""The format written by aiploader, read by thrust, traffic and Travel.
+"""The format written by aiploader, read by thrust and traffic.
 
 One archive per country and edition, named after its effective date:
 ``<root>/<country>/<YYYY-MM-DD>.tar.zst``. The folder is read as it is: the

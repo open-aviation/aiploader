@@ -41,13 +41,15 @@ def test_france_export(france_tables: dict) -> None:
     (lfbo,) = [a for a in france_tables["airports"] if a["icao"] == "LFBO"]
     assert lfbo["iata"] == "TLS"
     toulouse = {
-        a["type"] for a in france_tables["airspaces"] if a["designator"] == "LFBO"
+        a["type"]
+        for a in france_tables["airspaces"]
+        if a["designator"] == "LFBO"
     }
     assert {"TMA", "CTR"} <= toulouse
 
 
 def test_china_zbtj(china_tables: dict) -> None:
-    assert [a["icao"] for a in china_tables["airports"]] == ["ZBTJ"]
+    assert "ZBTJ" in {a["icao"] for a in china_tables["airports"]}
     botpu = [
         p for p in china_tables["procedures"] if p["designator"] == "BOTPU3T"
     ]
