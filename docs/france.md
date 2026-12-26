@@ -38,7 +38,7 @@ uv run aiploader france build        # the cycle in effect today
 uv run aiploader france build --date 2026-12-01
 ```
 
-`aiploader france build` writes `$AIRAC_DATA/aiploader/france/<date>.tar.zst`
+`aiploader france build` writes `$AIRAC_DATA/aiploader/eurocontrol/france/<date>.tar.zst`
 (see [format.md](format.md)). Without the export of the cycle in effect, it
 stops and says where to get it and where to put it.
 

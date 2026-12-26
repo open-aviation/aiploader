@@ -32,6 +32,7 @@ from .countries.asia import (
 from .countries.asia.china import edition as china
 from .countries.asia.japan import swim
 from .countries.europe import eaips, france
+from .dataset import country_folder
 from .formats import eaip
 
 
@@ -47,8 +48,8 @@ def xdg(variable: str, default: str) -> Path:
 AIRAC_DATA = os.environ.get("AIRAC_DATA")
 ROOT = Path(AIRAC_DATA or ".").expanduser() / "aiploader"
 #: the files downloaded by hand from the SWIM portal of Japan, one folder per
-#: edition (<root>/japan/swim/20261126/), next to the archives they give
-JAPAN_SOURCES = ROOT / "japan" / "swim"
+#: edition (<root>/asia/japan/swim/20261126/), next to the archives they give
+JAPAN_SOURCES = country_folder(ROOT, "japan") / "swim"
 #: the words of the PDF of Japan, extracted once (pdfplumber takes about a
 #: minute per 300 pages): $XDG_CACHE_HOME/aiploader/japan
 CACHE = xdg("XDG_CACHE_HOME", ".cache") / "aiploader" / "japan"
@@ -58,7 +59,7 @@ _log = logging.getLogger("aiploader")
 
 def build_japan(editions: list[str]) -> None:
     """The AIP of Japan downloaded from the SWIM portal, as
-    <root>/japan/<date>.tar.zst: each edition folder of JAPAN_SOURCES (all
+    <root>/asia/japan/<date>.tar.zst: each edition folder of JAPAN_SOURCES (all
     by default)."""
     folders = sorted(p for p in JAPAN_SOURCES.glob("[0-9]" * 8) if p.is_dir())
     for folder in folders:
@@ -89,15 +90,17 @@ EAIP = {
 def build_eaip_routes(
     country: str, dates: list[str], every: bool = False
 ) -> None:
-    """The ATS routes of an eAIP, as <root>/<country>/<date>.tar.zst: the
-    edition in effect today, at each date, or every edition."""
+    """The ATS routes of an eAIP, as
+    <root>/<region>/<country>/<date>.tar.zst: the edition in effect today, at each date, or every edition."""
     module = EAIP[country]
     if every:
         selected = module.editions()
     else:
         selected = [module.in_effect(day) for day in dates or [None]]
     for info in {e["edition"]: e for e in selected}.values():
-        path = ROOT / country / f"{info['effective_date']}.tar.zst"
+        path = (
+            country_folder(ROOT, country) / f"{info['effective_date']}.tar.zst"
+        )
         if path.exists():
             _log.info(f"{path} exists")
             continue
@@ -120,7 +123,7 @@ PDF = {"uzbekistan": uzbekistan, "turkmenistan": turkmenistan}
 
 def build_pdf_routes(country: str) -> None:
     """The ATS routes of an AIP in PDF, the edition online today, as
-    <root>/<country>/<date>.tar.zst."""
+    <root>/<region>/<country>/<date>.tar.zst."""
     content = PDF[country].edition()
     info = {
         "effective_date": content["effective_date"],
@@ -150,8 +153,8 @@ FRANCE_EXPORTS = Path(AIRAC_DATA or ".").expanduser() / "sia_france"
 
 def build_france(dates: list[str]) -> None:
     """The aerodromes, points, navaids, ATS routes and airspaces of France,
-    as <root>/france/<date>.tar.zst, for the edition in effect today, or at
-    each date, from the export of the SIA downloaded in FRANCE_EXPORTS."""
+    as <root>/eurocontrol/france/<date>.tar.zst, for the edition in effect
+    today, or at each date, from the export of the SIA downloaded in FRANCE_EXPORTS."""
     done = set()
     for day in dates or [None]:
         export = france.export_in_effect(FRANCE_EXPORTS, day)
@@ -167,17 +170,19 @@ def build_france(dates: list[str]) -> None:
 
 
 #: the files of the eAIP of China, saved by hand from a logged-in browser,
-#: one folder per edition: <root>/china/eaip/2026-12-23/ZBTJ/index.json
+#: one folder per edition: <root>/asia/china/eaip/2026-12-23/ZBTJ/index.json
 CHINA_SOURCES = ROOT
 
 
 def build_china(dates: list[str]) -> None:
     """The aerodromes, points, procedures and airspaces of the eAIP of
-    China downloaded, as <root>/china/<date>.tar.zst: the edition in effect
+    China downloaded, as <root>/asia/china/<date>.tar.zst: the edition in effect
     today, or at each date."""
     available = china.editions(CHINA_SOURCES)
     if not available:
-        raise SystemExit(f"no edition in {CHINA_SOURCES / 'china' / 'eaip'}")
+        raise SystemExit(
+            f"no edition in {country_folder(CHINA_SOURCES, 'china') / 'eaip'}"
+        )
     chosen = set()
     for day in dates or [None]:
         when = day or date.today().isoformat()

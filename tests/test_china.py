@@ -486,7 +486,7 @@ def test_procedures() -> None:
 
 
 def test_edition(tmp_path: Path) -> None:
-    folder = tmp_path / "china" / "eaip" / "2026-12-23"
+    folder = tmp_path / "asia" / "china" / "eaip" / "2026-12-23"
     (folder / "ZZZZ" / "data").mkdir(parents=True)
     navaids = table(
         [
@@ -868,7 +868,7 @@ def test_aoi() -> None:
 def test_edition_national(tmp_path: Path) -> None:
     """The layout of index.json at the top: aerodromes with their AD 2
     JSON, the national tables in national/."""
-    folder = tmp_path / "china" / "eaip" / "2026-12-23"
+    folder = tmp_path / "asia" / "china" / "eaip" / "2026-12-23"
     (folder / "national").mkdir(parents=True)
     (folder / "YYYY").mkdir()
     (folder / "YYYY" / "aoi.js").write_text(

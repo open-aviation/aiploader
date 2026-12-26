@@ -29,7 +29,7 @@ skipped. Some editors add the data parameters of each value as hidden text
 (`<span class="sdParams">TVOR;TXT_NAME;86</span>`, in Thailand, Malaysia and
 Singapore): they are removed before reading.
 
-`aiploader <country> routes` writes `<data>/<country>/<date>.tar.zst`
+`aiploader <country> routes` writes `<root>/<region>/<country>/<date>.tar.zst`
 (see [format.md](format.md)): the edition (effective date, AIRAC cycle), the
 pages read with their SHA-256, the navaids and points, and the routes with
 their points in order. `--date` gives the edition in effect at a date (the

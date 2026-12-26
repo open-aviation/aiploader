@@ -25,7 +25,7 @@ of the segment. `aiploader.formats.pdfroutes` reads them from the text of
 
 Only the edition online is available. Its effective date is the latest date
 printed on the pages read. `aiploader uzbekistan routes` writes
-`<data>/uzbekistan/<date>.tar.zst`, as for the eAIP (see [eaip.md](eaip.md)).
+`<root>/asia/uzbekistan/<date>.tar.zst`, as for the eAIP (see [eaip.md](eaip.md)).
 
 The routes of a state end at its borders: a route published in parts by two
 states (`N147`, from Uzbekistan to `BORIS`, then in Kazakhstan) is joined by

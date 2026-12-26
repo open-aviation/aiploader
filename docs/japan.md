@@ -67,9 +67,9 @@ The files are downloaded by hand from a browser (the share needs the session
 of the portal), into a folder per edition:
 
 ```text
-$AIRAC_DATA/aiploader/japan/swim/20261126/shapefile_kml_20261126.zip
-$AIRAC_DATA/aiploader/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
-$AIRAC_DATA/aiploader/japan/swim/20261126/ENR_20261126.pdf  (not read)
+$AIRAC_DATA/aiploader/asia/japan/swim/20261126/shapefile_kml_20261126.zip
+$AIRAC_DATA/aiploader/asia/japan/swim/20261126/AD2_Combine/RJTT__20261126.pdf
+$AIRAC_DATA/aiploader/asia/japan/swim/20261126/ENR_20261126.pdf  (not read)
 ```
 
 `AD2_Combine` may hold two PDF of an aerodrome (seven aerodromes on

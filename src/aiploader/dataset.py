@@ -1,7 +1,9 @@
 """The format written by aiploader, read by thrust and traffic.
 
 One archive per country and edition, named after its effective date:
-``<root>/<country>/<YYYY-MM-DD>.tar.zst``. The folder is read as it is: the
+``<root>/<region>/<country>/<YYYY-MM-DD>.tar.zst``, the region being
+``eurocontrol`` (its member states and their neighbours in Europe) or a
+continent (``asia``), see ``region``. The folder is read as it is: the
 editions available are listed from the file names, without opening them.
 
 The archive holds one JSON file per type of data, each optional:
@@ -48,6 +50,34 @@ from typing import Any
 FORMAT = 1
 TABLES = ("points", "airports", "routes", "procedures", "airspaces")
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})\.tar\.zst$")
+
+#: the countries out of the area of EUROCONTROL, by continent
+REGIONS = {
+    "asia": (
+        "china",
+        "japan",
+        "kazakhstan",
+        "korea",
+        "malaysia",
+        "singapore",
+        "thailand",
+        "turkmenistan",
+        "uzbekistan",
+    ),
+}
+
+
+def region(country: str) -> str:
+    """The region of a country, the folder above its own."""
+    for name, countries in REGIONS.items():
+        if country in countries:
+            return name
+    return "eurocontrol"
+
+
+def country_folder(root: Path, country: str) -> Path:
+    """The folder of the archives of a country."""
+    return root / region(country) / country
 
 
 @dataclass
@@ -158,7 +188,7 @@ class Edition:
             "extraction": self.extraction,
             "tables": {k: len(v) for k, v in tables.items()},
         }
-        path = root / self.country / f"{self.effective}.tar.zst"
+        path = country_folder(root, self.country) / f"{self.effective}.tar.zst"
         path.parent.mkdir(parents=True, exist_ok=True)
         buffer = io.BytesIO()
         with tarfile.open(fileobj=buffer, mode="w:") as archive:
@@ -252,12 +282,15 @@ def read(path: Path, tables: None | tuple[str, ...] = None) -> dict[str, Any]:
 
 def editions(root: Path) -> dict[str, list[tuple[str, Path]]]:
     """The editions available in a folder, by country (effective date and
-    path, in order), from the names of the files only."""
+    path, in order), from the names of the files only. A folder of a
+    country right under the root (the former layout) is read too, unless it
+    is a link."""
     found: dict[str, list[tuple[str, Path]]] = {}
-    for path in sorted(Path(root).expanduser().glob("*/*.tar.zst")):
-        if match := NAME.match(path.name):
+    base = Path(root).expanduser()
+    for path in [*base.glob("*/*/*.tar.zst"), *base.glob("*/*.tar.zst")]:
+        if (match := NAME.match(path.name)) and not path.parent.is_symlink():
             found.setdefault(path.parent.name, []).append((match[1], path))
-    return found
+    return {country: sorted(found[country]) for country in sorted(found)}
 
 
 def at(

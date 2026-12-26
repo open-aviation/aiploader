@@ -67,22 +67,24 @@ uv run aiploader china build             # the eAIP folder in effect
 
 The archives are written to the `aiploader` subfolder of the folder given by
 the `AIRAC_DATA` environment variable (the folder of all AIRAC data, one
-subfolder per source; there is no default), one per country and edition:
+subfolder per source; there is no default), one per country and edition. The
+countries are sorted by region: `eurocontrol` for the states of its area,
+`asia` for the others:
 
 ```text
 $AIRAC_DATA/aiploader/
-  japan/2026-11-26.tar.zst
-  japan/swim/20261126/...     files of the SWIM portal, downloaded by hand
-  france/2026-11-26.tar.zst
-  korea/2026-12-10.tar.zst
-  china/eaip/2026-12-23/...   files of the eAIP of China (aiploader china script)
-  china/2026-12-23.tar.zst
-  thailand/2026-11-26.tar.zst
+  asia/japan/2026-11-26.tar.zst
+  asia/japan/swim/20261126/...     files of the SWIM portal, by hand
+  asia/korea/2026-12-10.tar.zst
+  asia/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
+  asia/china/2026-12-23.tar.zst
+  eurocontrol/france/2026-11-26.tar.zst
+  eurocontrol/sweden/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
 ```
 
-The readers (aiploader, thrust) only look at the `<country>/<date>.tar.zst`
+The readers (aiploader, thrust) only look at the `<region>/<country>/<date>.tar.zst`
 files. The files downloaded by hand are described in
 [docs/sources.md](docs/sources.md).
 

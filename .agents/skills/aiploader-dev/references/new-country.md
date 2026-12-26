@@ -64,7 +64,7 @@ Wire it in `src/aiploader/cli.py` (`EAIP`, `PDF`, or its own subcommands
 
 ## 5. Build and check
 
-- Build an edition into `$AIRAC_DATA/aiploader/<country>/`, read it back
+- Build an edition into `$AIRAC_DATA/aiploader/<region>/<country>/`, read it back
   with `aiploader.dataset.read`, check counts and a few entries against the
   AIP (a route and its points, an airspace and its limits).
 - Check that thrust reads it (traffic: `airspaces.source("aiploader_<country>")`,

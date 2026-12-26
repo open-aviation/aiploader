@@ -35,7 +35,7 @@ def test_at(tmp_path: Path) -> None:
     q = new.point("BBB", "waypoint", 2.0, 2.0)
     new.routes.append({"designator": "Y1", "points": [q, q]})
     new.write(tmp_path)
-    (tmp_path / "test" / "notes.txt").write_text("ignored")
+    (tmp_path / "eurocontrol" / "test" / "notes.txt").write_text("ignored")
 
     assert [d for d, _ in editions(tmp_path)["test"]] == [
         "2026-01-22",
@@ -56,6 +56,29 @@ def test_at(tmp_path: Path) -> None:
         for _, effective, tables in at(tmp_path, "2025-01-01")
     }
     assert found == found | {"2026-01-22": ["points", "procedures"]}
+
+
+def test_regions(tmp_path: Path) -> None:
+    def write(country: str) -> Path:
+        e = Edition(country=country, effective="2026-11-26")
+        e.point("AAA", "waypoint", 1.0, 1.0)
+        return e.write(tmp_path)
+
+    asia = write("korea")
+    europe = write("sweden")
+    assert asia == tmp_path / "asia" / "korea" / "2026-11-26.tar.zst"
+    assert europe.parent == tmp_path / "eurocontrol" / "sweden"
+    # a link at the place of the former layout is not a second edition
+    (tmp_path / "korea").symlink_to("asia/korea")
+    # a country still in the former layout is read
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test" / "2026-11-26.tar.zst").write_bytes(asia.read_bytes())
+    found = editions(tmp_path)
+    assert {k: len(v) for k, v in found.items()} == {
+        "korea": 1,
+        "sweden": 1,
+        "test": 1,
+    }
 
 
 def test_chains() -> None:

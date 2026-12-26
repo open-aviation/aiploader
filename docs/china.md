@@ -28,18 +28,18 @@ The browser saves `eaipchina_2026-13.tar`, to extract in the folder of the
 edition, named after its effective date:
 
 ```sh
-mkdir -p $AIRAC_DATA/aiploader/china/eaip/2026-12-23
-tar -xf eaipchina_2026-13.tar -C $AIRAC_DATA/aiploader/china/eaip/2026-12-23
+mkdir -p $AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23
+tar -xf eaipchina_2026-13.tar -C $AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23
 ```
 
 The script stops if the session expires (a PDF served as an error): log in
 again and run it again. The folder of an edition:
 
 ```text
-$AIRAC_DATA/aiploader/china/eaip/2026-12-23/index.json
-$AIRAC_DATA/aiploader/china/eaip/2026-12-23/national/<hash>.js
-$AIRAC_DATA/aiploader/china/eaip/2026-12-23/ZBAA/aoi.js
-$AIRAC_DATA/aiploader/china/eaip/2026-12-23/ZBAA/pdf/<hash>.pdf
+$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/index.json
+$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/national/<hash>.js
+$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/ZBAA/aoi.js
+$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/ZBAA/pdf/<hash>.pdf
 ```
 
 `index.json` has `airac` (`2026-13`), `package`, the tree entries of each
@@ -55,7 +55,7 @@ files of the site are not redistributed: the tests use hand-written
 samples.
 
 `aiploader china editions` lists the folders; `aiploader china build
-[--date YYYY-MM-DD]` writes `$AIRAC_DATA/aiploader/china/<date>.tar.zst` for
+[--date YYYY-MM-DD]` writes `$AIRAC_DATA/aiploader/asia/china/<date>.tar.zst` for
 the edition in effect (the name of the folder: `2026-12-23`); `airac` is
 the cycle of `index.json` (`2613`). The manifest lists every file read,
 with its section or table and its SHA-256.

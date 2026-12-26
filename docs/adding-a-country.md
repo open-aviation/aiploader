@@ -72,7 +72,7 @@ Other sources build an `Edition` of `src/aiploader/dataset.py` themselves
   `id` of the point);
 - the lists `airports`, `routes`, `procedures` and `airspaces`, as in
   [format.md](format.md); `chains` puts the segments of a route end to end;
-- `write(root)` writes `<root>/<country>/<effective>.tar.zst`.
+- `write(root)` writes `<root>/<region>/<country>/<effective>.tar.zst`.
 
 What is not understood is left out and reported, never guessed: the
 readers of airspaces return the airspaces and the problems found.
@@ -87,7 +87,7 @@ YYYY-MM-DD] [--all]`;
 - a PDF module goes in `PDF`, which gives `aiploader <country> routes`;
 - a source downloaded by hand has its own subcommands, `editions` and
   `build [--date YYYY-MM-DD]`, and a function `build_<country>`, its files
-  under `$AIRAC_DATA` (`$AIRAC_DATA/aiploader/<country>/...`, or
+  under `$AIRAC_DATA` (`$AIRAC_DATA/aiploader/<region>/<country>/...`, or
   `$AIRAC_DATA/<source>/` for a data set used by other tools, as
   `sia_france`).
 

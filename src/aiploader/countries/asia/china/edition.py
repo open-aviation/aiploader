@@ -3,10 +3,10 @@
 The site needs an account (see docs/china.md): the files of an edition are
 saved from a logged-in browser into a folder per effective date::
 
-    <root>/china/eaip/2026-12-23/index.json  the entries of the tree
-    <root>/china/eaip/2026-12-23/<ICAO>/pdf/<hash>.pdf  AD 2, charts
-    <root>/china/eaip/2026-12-23/<ICAO>/aoi.js  AD 2 as JSON
-    <root>/china/eaip/2026-12-23/national/<hash>.js  national tables
+    <root>/asia/china/eaip/2026-12-23/index.json  the entries of the tree
+    <root>/asia/china/eaip/2026-12-23/<ICAO>/pdf/<hash>.pdf  AD 2, charts
+    <root>/asia/china/eaip/2026-12-23/<ICAO>/aoi.js  AD 2 as JSON
+    <root>/asia/china/eaip/2026-12-23/national/<hash>.js  national tables
 
 ``index.json`` has the cycle (``airac``), the package (``package``,
 ``EAIP2026-13.V3.1``), the entries of each aerodrome (``airports``:
@@ -38,7 +38,7 @@ from typing import Any
 
 from pitot.airac import airac_cycle
 
-from aiploader.dataset import Edition, sha256
+from aiploader.dataset import Edition, country_folder, sha256
 from aiploader.formats import airspace
 from aiploader.formats.pdfroutes import text
 
@@ -51,7 +51,9 @@ def editions(root: Path) -> dict[str, Path]:
     """The editions downloaded, by effective date (YYYY-MM-DD)."""
     return {
         p.name: p
-        for p in sorted((root / "china" / "eaip").glob("????-??-??"))
+        for p in sorted(
+            (country_folder(root, "china") / "eaip").glob("????-??-??")
+        )
         if p.is_dir()
         and ((p / "index.json").exists() or any(p.glob("*/index.json")))
     }
@@ -127,7 +129,7 @@ def layout(folder: Path) -> Layout:
 
 
 def edition(folder: Path) -> Edition:
-    """The edition of a folder ``<root>/china/eaip/<YYYY-MM-DD>``."""
+    """The edition of a folder ``<root>/asia/china/eaip/<YYYY-MM-DD>``."""
     files = layout(folder)
     if not files.aerodromes and not files.national:
         raise FileNotFoundError(f"{folder}: no index.json")

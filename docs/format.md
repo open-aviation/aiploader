@@ -5,10 +5,11 @@ traffic without AIXM (see [thrust-traffic.md](thrust-traffic.md)):
 
 ```text
 $AIRAC_DATA/aiploader/
-  japan/2026-11-26.tar.zst
-  korea/2026-12-10.tar.zst
-  thailand/2024-06-13.tar.zst
-  thailand/2026-11-26.tar.zst
+  asia/japan/2026-11-26.tar.zst
+  asia/korea/2026-12-10.tar.zst
+  asia/thailand/2024-06-13.tar.zst
+  asia/thailand/2026-11-26.tar.zst
+  eurocontrol/sweden/2026-11-26.tar.zst
   …
 ```
 

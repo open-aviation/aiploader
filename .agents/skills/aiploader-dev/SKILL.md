@@ -15,8 +15,8 @@ The documentation (`docs/*.md`) describes each source and reader: read the page 
 ## Operating rules
 
 - Base every statement and change on the current code (`src/aiploader/cli.py` for the commands) and on the source itself. Do not invent commands or options.
-- Archives go to `$AIRAC_DATA/aiploader/<country>/<YYYY-MM-DD>.tar.zst`, named after the effective date. `AIRAC_DATA` is the folder of all AIRAC data (`~/Documents/data/airac` on the owner's machines), one subfolder per source. Never write data to `~/.local/share` or into the repository.
-- Files downloaded by hand stay where the commands look for them: `$AIRAC_DATA/aiploader/japan/swim/<YYYYMMDD>/`, `$AIRAC_DATA/aiploader/china/eaip/<YYYY-MM-DD>/`, `$AIRAC_DATA/sia_france/<YYYYMMDD>/`. The cache of the words of the PDF of Japan is `$XDG_CACHE_HOME/aiploader/japan` and may be removed.
+- Archives go to `$AIRAC_DATA/aiploader/<region>/<country>/<YYYY-MM-DD>.tar.zst`, named after the effective date. `AIRAC_DATA` is the folder of all AIRAC data (`~/Documents/data/airac` on the owner's machines), one subfolder per source. Never write data to `~/.local/share` or into the repository.
+- Files downloaded by hand stay where the commands look for them: `$AIRAC_DATA/aiploader/asia/japan/swim/<YYYYMMDD>/`, `$AIRAC_DATA/aiploader/asia/china/eaip/<YYYY-MM-DD>/`, `$AIRAC_DATA/sia_france/<YYYYMMDD>/`. The cache of the words of the PDF of Japan is `$XDG_CACHE_HOME/aiploader/japan` and may be removed.
 - Never commit, publish or attach the files of the SWIM portal (Japan), of the eAIP of China, or of its AIXM data set. Tests use small hand-written samples with invented names and coordinates.
 - What a reader does not understand is left out and reported, never guessed (an arc without direction, limits `By NOTAM`, a polygon crossing itself). Do not "fix" a count by guessing geometry.
 - Use the project environment: `.venv/bin/aiploader`, `.venv/bin/pytest -q`, `.venv/bin/ruff check src tests`, `.venv/bin/ruff format --check src tests`.

@@ -10,8 +10,8 @@
 // of the edition, named after its effective date (16:00 UTC the day before
 // the AIRAC date):
 //
-//     mkdir -p $AIRAC_DATA/aiploader/china/eaip/2026-12-23
-//     tar -xf eaipchina_2026-13.tar -C $AIRAC_DATA/aiploader/china/eaip/2026-12-23
+//     mkdir -p $AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23
+//     tar -xf eaipchina_2026-13.tar -C $AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23
 //
 // The archive holds `index.json` (the tree entries of each airport and the
 // list of the national tables), `national/<jsId>.js` (the national tables:
