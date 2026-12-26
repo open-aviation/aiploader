@@ -27,6 +27,7 @@ and [docs/standards.md](docs/standards.md) for the standards involved.
 | Country                              | Source                            | Access                | Content                                           |
 | ------------------------------------ | --------------------------------- | --------------------- | ------------------------------------------------- |
 | [China](docs/china.md)               | eAIP (eaipchina.cn): JSON and PDF | account, by hand      | points, routes, aerodromes, procedures, airspaces |
+| [European states](docs/europe.md)    | eAIP (14 states)                  | automatic             | points, routes, airspaces                         |
 | [France](docs/france.md)             | export of the SIA (AIXM 4.5)      | free account, by hand | points, routes, aerodromes, airspaces             |
 | [Japan](docs/japan.md)               | SWIM portal: shapefiles and PDF   | account, by hand      | points, routes, aerodromes, procedures, airspaces |
 | [Kazakhstan](docs/kazakhstan.md)     | eAIP (ans.kz)                     | automatic             | points, routes, airspaces                         |
@@ -56,6 +57,7 @@ uv run aiploader korea routes --date 2024-08-20 --date 2025-12-16
 uv run aiploader korea routes --all      # every edition
 uv run aiploader kazakhstan routes
 uv run aiploader thailand editions       # the editions on the site
+uv run aiploader sweden routes           # and 13 other European states
 uv run aiploader uzbekistan routes       # PDF: the edition online
 uv run aiploader france build            # the export of the SIA in effect
 uv run aiploader china build             # the eAIP folder in effect

@@ -1,6 +1,8 @@
 """aiploader japan build [YYYYMMDD ...]
 aiploader <country> editions | aiploader <country> routes [--date YYYY-MM-DD]
-(eAIP: korea, kazakhstan, thailand, malaysia, singapore)
+(eAIP: korea, kazakhstan, thailand, malaysia, singapore; albania, bosnia,
+czechia, estonia, finland, hungary, iceland, kosovo, latvia, norway, poland,
+serbia, slovakia, sweden)
 aiploader <country> routes (PDF: uzbekistan, turkmenistan)
 aiploader france editions | aiploader france build [--date YYYY-MM-DD]
 (the export of the SIA, downloaded by hand)
@@ -29,7 +31,7 @@ from .countries.asia import (
 )
 from .countries.asia.china import edition as china
 from .countries.asia.japan import swim
-from .countries.europe import france
+from .countries.europe import eaips, france
 from .formats import eaip
 
 
@@ -80,6 +82,7 @@ EAIP = {
     "thailand": thailand,
     "malaysia": malaysia,
     "singapore": singapore,
+    **eaips.STATES,
 }
 
 

@@ -24,6 +24,7 @@ name = "aiploader"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "lxml" },
     { name = "pdfplumber" },
     { name = "pitot" },
@@ -43,6 +44,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = ">=2024.7.4" },
     { name = "lxml", specifier = ">=6.2.1" },
     { name = "pdfplumber", specifier = ">=0.11" },
     { name = "pitot", specifier = ">=0.4.0" },

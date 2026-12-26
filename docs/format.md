@@ -42,6 +42,20 @@ Content in December 2026:
 | Malaysia | 2026-05-19, 2026-11-03 | 757 | | 131 | | not read |
 | China | 2026-12-23 (7 aerodromes) | 2569 | 7 | 648 | 983 (498 SID, 221 STAR, 162 APPROACH, 102 HOLDING) | 735 (792 volumes) |
 | Singapore | 2026-12-10, 2026-12-24 | 269 | | 66 | | 18 (ENR 5.1), 22 (28 volumes, ENR 2.1 and 5.1) |
+| Albania | 2026-11-26 | 35 | | 17 | | 8 |
+| Bosnia and Herzegovina | 2026-11-26 | 112 | | 25 | | 40 |
+| Czechia | 2026-12-24 | 168 | | 33 | | 53 (81 volumes) |
+| Estonia | 2026-12-24 | 124 | | 10 | | 95 (96 volumes) |
+| Finland | 2026-12-24 | 325 | | 28 | | 305 (306 volumes) |
+| Hungary | 2026-11-26 | 132 | | – | | 49 (64 volumes) |
+| Iceland | 2026-11-26 | 316 | | 31 | | 2 |
+| Kosovo | 2026-12-24 | 6 | | – | | 23 (27 volumes) |
+| Latvia | 2026-11-26 | 94 | | 53 | | 140 |
+| Norway | 2026-11-26 | 2373 | | 150 | | 164 |
+| Poland | 2026-11-26 | 757 | | 137 | | 92 (161 volumes) |
+| Serbia and Montenegro | 2026-11-26 | 190 | | 50 | | 14 (15 volumes) |
+| Slovakia | 2026-12-24 | 124 | | 38 | | 43 (54 volumes) |
+| Sweden | 2026-11-26 | 375 | | 123 | | 271 (313 volumes) |
 
 ## Airspaces
 

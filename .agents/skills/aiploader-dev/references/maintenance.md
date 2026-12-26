@@ -11,6 +11,7 @@ the cycle is in its manifest.
 | Country                                          | Where the editions are listed                                                               | Command                             |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------- |
 | Korea, Kazakhstan, Thailand, Malaysia, Singapore | the site (eAIP)                                                                             | `aiploader <country> editions`      |
+| European states (`docs/europe.md`)               | the site (eAIP), see `countries/europe/eaips.py`                                            | `aiploader <country> editions`      |
 | Uzbekistan, Turkmenistan                         | the site: the edition online only, its effective date the latest date printed on the pages  | none: `routes` takes what is online |
 | Japan                                            | folders downloaded by hand, `$AIRAC_DATA/aiploader/japan/swim/<YYYYMMDD>/`                  | `ls` the folder                     |
 | China                                            | folders saved by `aiploader china script`, `$AIRAC_DATA/aiploader/china/eaip/<YYYY-MM-DD>/` | `aiploader china editions`          |
@@ -20,7 +21,7 @@ The archives built so far: `ls $AIRAC_DATA/aiploader/*/` (only the
 `<country>/<YYYY-MM-DD>.tar.zst` files are archives).
 
 Sites keeping only the edition in effect (Singapore, Uzbekistan,
-Turkmenistan) or the next one too (Kazakhstan, Japan, China, France) must be
+Turkmenistan, Czechia, Norway, Poland, Serbia) or the next one too (Kazakhstan, Japan, China, France) must be
 read while the edition is online: a missed edition cannot be built later.
 
 ## Building

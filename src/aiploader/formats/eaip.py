@@ -21,13 +21,16 @@ from __future__ import annotations
 
 import hashlib
 import re
+import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime
+from functools import cache
 from typing import Any
 
+import certifi
 import lxml.html
 
 COORDINATES = re.compile(
@@ -45,11 +48,22 @@ KINDS = {"DVORDME": "VOR/DME", "VORDME": "VOR/DME", "NDBDME": "NDB/DME"}
 DESIGNATOR = re.compile(r"^[A-Z]{1,2}\d{1,4}[A-Z]?$")
 
 
+@cache
+def certificates() -> ssl.SSLContext:
+    """The root certificates of the system and those of certifi: the ones
+    of the system may be older (the site of Latvia)."""
+    context = ssl.create_default_context()
+    context.load_verify_locations(certifi.where())
+    return context
+
+
 def request(url: str) -> bytes:
     quoted = urllib.parse.quote(url, safe=":/?=&%#")
     headers = {"User-Agent": "aiploader"}
     with urllib.request.urlopen(
-        urllib.request.Request(quoted, headers=headers), timeout=300
+        urllib.request.Request(quoted, headers=headers),
+        timeout=300,
+        context=certificates(),
     ) as response:
         return response.read()
 
@@ -197,9 +211,12 @@ def routes_of_pages(pages: list[str]) -> tuple[list[dict[str, Any]], list]:
 
 #: the magnetic variation of a navaid, after its name in ENR 4.1 (``Name of
 #: station (VOR/VAR)``): ANYANG VORTAC(8° W) (Korea), AKTAUDVOR/DME
-#: (8E/2021) (Kazakhstan)
+#: (8E/2021) (Kazakhstan), (5ºE/ 2022) (Albania), (8° E 2025) (Sweden),
+#: (07°E/MAY 26) (Poland), (10° E) (DECL 10°E) (Finland),
+#: (VOR: 5°E) (Czechia)
 VARIATION = re.compile(
-    r"\((?P<value>\d+(?:[.,]\d+)?)\s*°?\s*(?P<side>[EW])\s*(?:/\s*\d{4}\s*)?\)"
+    r"\(\s*(?P<decl>(?:DECL|VOR:)\s*)?(?P<value>\d+(?:[.,]\d+)?)\s*[°º]?\s*"
+    r"(?P<side>[EW])\s*(?:/?\s*(?:[A-Z]{3} )?\d{2,4}\s*)?\)"
 )
 
 
@@ -207,9 +224,11 @@ def declination(name: str) -> None | float:
     """The magnetic declination of a navaid published with its name, in
     degrees, east positive; None if not published (Thailand, Singapore:
     the column is empty)."""
-    match = VARIATION.search(name)
-    if match is None:
+    found = list(VARIATION.finditer(name))
+    if not found:
         return None
+    # the declination of the VOR before the variation of the place
+    match = next((m for m in found if m["decl"]), found[0])
     value = float(match["value"].replace(",", "."))
     return -value if match["side"] == "W" else value
 
@@ -460,6 +479,7 @@ class Site:
 #: the types of airspace in a name (ALMATY TMA 1, UAAA FIR SECTOR A1A)
 AIRSPACE_TYPES = re.compile(
     r"\b(FIR|UIR|CTA|UTA|OCA|TMA|TCA|CTR|CTZ|ATZ|FIZ|MATZ|TIZ|SECTOR|"
+    r"MTMA|MCTR|TIA|RMZ|TMZ|"
     r"CORRIDOR|AREA)(?=\b|\d)"
 )
 #: the types of airspace written in full (Korea)
@@ -735,6 +755,9 @@ def airspaces(
         if freetext.approximate(entry["boundary"]):
             volume["approximate"] = True
         key = (entry["type"], entry["name"])
+        if entry["type"] in ("P", "R", "D", "TRA", "TSA"):
+            # several areas may have the same name: EER3 FAUNA, EER4 FAUNA
+            key = (entry["type"], entry.get("designator") or entry["name"])
         target = found.setdefault(
             key,
             {

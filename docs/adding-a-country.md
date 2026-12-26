@@ -39,6 +39,7 @@ Reuse the readers of `src/aiploader/formats/`:
 | Module            | Reads                                                                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `eaip.py`         | the pages of an eAIP: editions (`Site`), routes of ENR 3, navaids and points of ENR 4.1 and 4.4, airspaces of ENR 2.1 and 5.1 (`airspaces`) |
+| `eaiprows.py`     | the tables of an eAIP by their content, whatever their classes (the European states, the editor of IDS AirNav)                              |
 | `pdfsource.py`    | an AIP in PDF: downloads the pages, reads the routes and the airspaces, the effective date printed on the pages                             |
 | `pdfroutes.py`    | the routes of ENR 3 in the text of `pdftotext -layout`                                                                                      |
 | `pdfairspaces.py` | the airspaces of ENR 2.1 and 5.1 in the text of `pdftotext -layout`, by columns                                                             |
@@ -54,7 +55,8 @@ page, the base URL, the menu, the language, the sections of the airspaces
 read and, if needed, a reader of their rows. The module has three
 functions, `editions()`, `in_effect(when)` and `routes(edition)`. Another
 layout lists its editions itself and calls `eaip.routes_of_menu`
-(`kazakhstan.py`, `singapore.py`).
+(`kazakhstan.py`, `singapore.py`). The European states are in one module,
+`europe/eaips.py`: a function listing the editions, and an entry in `STATES`.
 
 An AIP in PDF has a function `edition()` calling `pdfsource.edition` with
 the URLs of the pages of ENR 3, the index, and a reader of the text of each

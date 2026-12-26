@@ -48,6 +48,17 @@ The sites with an index of the same layout (`<date>[-AIRAC]/html/index-...`)
 are described by an `eaip.Site` (Thailand, Malaysia); the others list their
 editions in their own module.
 
+## Other layouts
+
+The eAIP of the European states have layouts of their own, and those made
+with the editor of IDS AirNav (Finland, Iceland, Kosovo, Poland, Sweden) have
+other classes, or none. `aiploader.formats.eaiprows` reads them by their
+content: a route is a row starting with a designator, its points are the rows
+having coordinates; the name, the lateral limits, the vertical limits and the
+class of an airspace are lines of a cell, cells of a row or successive rows.
+The menu of IDS AirNav is `eAIP/menu.html` or `v2/js/datasource.js`. See
+[europe.md](europe.md).
+
 ## Airspaces
 
 `aiploader <country> routes` also reads the airspaces of ENR 2.1 (FIR, CTA,

@@ -22,9 +22,9 @@ the PANS-AIM (Doc 10066), which fix its parts and sections: GEN, ENR
 The [EUROCONTROL eAIP specification](https://www.eurocontrol.int/publication/eurocontrol-specification-electronic-aeronautical-information-publication-eaip)
 describes the AIP as XML, published as HTML pages: a history of the
 editions, a menu per edition, a page per section, and tables whose rows and
-cells have the same classes from one state to another. Many states outside
-Europe use it (Korea, Kazakhstan, Thailand, Malaysia, Singapore): one reader
-serves them all, see [eaip.md](eaip.md). The content of the cells (the
+cells have the same classes from one state to another. Many states use it,
+in Europe (see [europe.md](europe.md)) and elsewhere (Korea, Kazakhstan,
+Thailand, Malaysia, Singapore), see [eaip.md](eaip.md). The content of the cells (the
 lateral limits of an airspace, for instance) remains free text.
 
 ## AIXM

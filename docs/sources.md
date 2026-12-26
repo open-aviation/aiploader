@@ -18,6 +18,7 @@ writes their URL and SHA-256 in the manifest of the archive.
 | Thailand     | [aip.caat.or.th](https://aip.caat.or.th/)                                   | eAIP   | every AIRAC edition since 2020                              | `aiploader thailand routes`     |
 | Malaysia     | [aip.caam.gov.my](https://aip.caam.gov.my/aip/eAIP/history-en-MS.html)      | eAIP   | the editions since May 2026, AIRAC and between cycles       | `aiploader malaysia routes`     |
 | Singapore    | [aim-sg.caas.gov.sg](https://aim-sg.caas.gov.sg/aip/)                       | eAIP   | the edition in effect only                                  | `aiploader singapore routes`    |
+| 14 European states | see [europe.md](europe.md)                                                  | eAIP   | depends on the state                                        | `aiploader <country> routes`    |
 | Uzbekistan   | [uzaeronavigation.com](https://uzaeronavigation.com/ais/)                   | PDF    | the edition online only                                     | `aiploader uzbekistan routes`   |
 | Turkmenistan | [caica.ru](http://www.caica.ru/aiptkm/validaip/)                            | PDF    | the edition online only                                     | `aiploader turkmenistan routes` |
 
@@ -59,6 +60,7 @@ directly, as sources of their own (see [thrust-traffic.md](thrust-traffic.md)).
 | EUROCONTROL         | AIRAC data set in AIXM 5.1, one per cycle                                                                                                              | authorised users (e.g. through the [B2B web services](https://www.eurocontrol.int/service/network-manager-business-business-b2b-web-services), with [pyb2b](https://github.com/xoolive/pyb2b)) | `eurocontrol_aixm`           |
 | EUROCONTROL         | environment data of the Demand Data Repository (DDR)                                                                                                   | authorised users                                                                                                                                                                               | `eurocontrol_ddr`            |
 | China               | AIP data set in AIXM 5.1.1 (`CN_AIP-DS_*.zip`), one per cycle, on [eaipchina.cn/dataset](https://www.eaipchina.cn/dataset)                             | account, by hand                                                                                                                                                                               | `eaipchina_aixm`             |
+| Germany, United Kingdom, Spain, Georgia | AIP data sets in AIXM 5.1, one per cycle, see [europe.md](europe.md#open-data-sets-in-aixm)                                                            | open                                                                                                                                                                                           | none: to be sorted by feature first |
 
 The FAA data are open and cover the United States completely: traffic
 downloads the NASR file of the cycle in effect at a date into the folder
