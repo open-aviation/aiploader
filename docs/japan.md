@@ -59,7 +59,7 @@ KCC to SUGAL).
 
 The PDF of an aerodrome in `AD2_Combine` gives the same content as the
 mirror used before, https://nagodede.github.io/aip/japan/ (not updated since
-1 March 2026): `RJTT__20261126.pdf` gives the same 131 procedures and 193
+1 March 2026): `RJTT__20261126.pdf` gave the same procedures and
 waypoints as its last version. SWIM replaces it; the editions before
 November 2026 are not kept.
 
@@ -80,10 +80,11 @@ before the edition is read, else the earliest.
 [format.md](format.md)): points, navaids and aerodromes of the shapefiles,
 the routes rebuilt from their segments, the procedures of each PDF in
 `AD2_Combine`. A waypoint of a procedure is the point of the shapefiles with
-the same identifier within 0.01°, or a new point. With the shapefiles, the
-fixes of the procedures missing in the PDF of their aerodrome (en-route
-points, see below) are all found: the 131 procedures of RJTT have no fix
-left without coordinates.
+the same identifier within 0.01°, or a new point. The shapefiles
+give the fixes missing in the PDF of their aerodrome (en-route points, see
+below): the 130 procedures of RJTT have no fix left without coordinates.
+Elsewhere, 153 legs (110 procedures) name a fix whose coordinates were not
+found: it is not in `points.json`.
 
 ## Extraction
 
@@ -128,7 +129,8 @@ Number  Descriptor Identifier Over °M(°T)  Variation (NM)     Direction (FT)  
   ARRIVAL`) is kept as it is;
 - the runways are on a line `RWY16R`, `RWY34L/RWY34R`, or after `RNAV STAR`
   (`RNAV STAR RWY34R/34L`); a table on the next page keeps the name of the
-  procedure;
+  procedure when it has one of its fixes. A table whose name is not found is
+  left out, and the command prints it;
 - a value belongs to the column whose header is the closest horizontally
   (values are centered under their header), and to the leg whose serial
   number is the closest vertically: the values of a leg are printed on one,
@@ -176,17 +178,17 @@ layouts, by order of priority:
 
 ### Results, edition of 26 November 2026
 
-127 aerodromes, all with their PDF; 80 with RNAV coding tables (the others
-only have conventional procedures): 1000 procedures (632 SID, 368 STAR).
-RJTT: 131 procedures; RJBB: 78; RJAA: 48. The archive also has 3723 points
+127 aerodromes, all with their PDF; procedures are read for 83 of them: 896
+procedures (590 SID, 306 STAR). The tables without a name (31) are left out.
+RJTT: 130 procedures; RJBB: 78; RJAA: 48. The archive also has 3723 points
 and navaids and 391 routes.
 
 Limits:
 
 - conventional procedures are not read (no coding table);
-- some tables have neither runway nor transition: their procedure has a
-  generic name (`TOYAMA ARRIVAL` at RJNT, `SHINO` at RJNA, `TOSAR` at RJOS)
-  and the tables are told apart on the charts only.
+- 13 procedures have neither runway nor transition (at RJDA, RJFO, RJNA, RJNT
+  and RJOW: `SHINO` at RJNA): several may have the same name, and are told
+  apart on the charts only.
 
 ## Airspaces
 
@@ -221,6 +223,6 @@ approach control area of Iwakuni with the same upper and lower limits
 (no limits), the QNH application area (lines) and the take-off flight
 path areas.
 
-Edition of 26 November 2026: 516 airspaces, 749 volumes, none approximate
+Edition of 26 November 2026: 516 airspaces, 743 volumes, none approximate
 (the polygons of the shapefiles follow the coasts and borders); CTR NARITA
 is a circle of 5 NM around the aerodrome, `SFC`–`3000ft AMSL`.

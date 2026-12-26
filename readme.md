@@ -59,6 +59,8 @@ uv run aiploader korea routes --all      # every edition
 uv run aiploader kazakhstan routes
 uv run aiploader thailand editions       # the editions on the site
 uv run aiploader sweden routes           # and 13 other European states
+uv run aiploader romania routes          # PDF, and 3 other European states
+uv run aiploader germany download        # AIXM 5.1: also uk, spain, georgia
 uv run aiploader uzbekistan routes       # PDF: the edition online
 uv run aiploader france build            # the export of the SIA in effect
 uv run aiploader china build             # the eAIP folder in effect
@@ -83,11 +85,12 @@ $AIRAC_DATA/aiploader/
   eurocontrol/sweden/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
+$AIRAC_DATA/open_aixm/germany/AIRAC_2613/   AIXM 5.1, a zip per feature
 ```
 
-The readers (aiploader, thrust) only look at the `<region>/<country>/<date>.tar.zst`
-files. The files downloaded by hand are described in
-[docs/sources.md](docs/sources.md).
+In the `aiploader` folder, the readers (aiploader, thrust) only look at the
+`<region>/<country>/<date>.tar.zst` files. The files downloaded by
+hand are described in [docs/sources.md](docs/sources.md).
 
 The words of the PDF of Japan are extracted once and cached in
 `$XDG_CACHE_HOME/aiploader/japan` (`~/.cache/aiploader/japan`): pdfplumber
@@ -102,5 +105,6 @@ Check the terms of each source before publishing the extracted data (the
 SWIM portal of Japan needs a registration; the eAIP of China needs an
 account, and its AIXM data set is in trial operation, not to be published,
 nor anything derived from it; the data of the SIA, France, are under the
-Licence Ouverte: mention the SIA and the date of the edition). The source
+Licence Ouverte: mention the SIA and the date of the edition; those of the
+DFS, Germany, under CC BY 4.0, and CC BY-NC 4.0 for a part). The source
 files of China and Japan are never redistributed.

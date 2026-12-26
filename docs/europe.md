@@ -52,9 +52,9 @@ To know before using them:
   them the position of their localizer.
 - The frequencies, the channels and the magnetic variations are in the features
   of the equipment (`VOR`, `DME`, `NDB`, `TACAN`, `Localizer`), which thrust
-  joins to the navaids. Only the United Kingdom also gives the declination of
-  its VOR, which may differ from the magnetic variation. The data set of
-  EUROCONTROL has none of these: its navaids have a type and a position only.
+  joins to the navaids (in a version after 0.4.0, as for the ILS above). Only
+  the United Kingdom also gives the declination of its VOR, which may differ
+  from the magnetic variation. The data set of EUROCONTROL has none of these: its navaids have a type and a position only.
 - Spain: ENAIRE states that the AIP in PDF and HTML prevails over the AIXM
   files. The files of a cycle may have different amendment numbers.
 - Georgia also has an open eAIP

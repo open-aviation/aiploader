@@ -78,8 +78,8 @@ are points, not polygons: their volume has `point` (`[longitude,
 latitude]`) and no `polygon`, its `boundary` the single vertex (see
 [format.md](format.md)); no lateral extent is published.
 
-The export of 26 November 2026 gives 4088 airspaces (6482 volumes), read in
-about a second; 807 volumes follow a border. The `Geometrie` of `XML_SIA`
+The export of 26 November 2026 gives 4088 airspaces (6467 volumes), read in
+about a second; 806 volumes follow a border. The `Geometrie` of `XML_SIA`
 (the polygons computed by the SIA, borders included) checks the borders
 followed here: on the 155 volumes along a border found in both, the median
 IoU is 0.999994, the lowest 0.988 (UIR FRANCE).

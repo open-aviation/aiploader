@@ -36,9 +36,10 @@ is the exchange format of the aeronautical data, in XML.
   is in this version (`AIXM4.5_all_FR_OM_<date>.xml`), read by
   `aiploader.formats.aixm45`, see [france.md](france.md).
 - [AIXM 5.1 and 5.1.1](https://aixm.aero/page/aixm-51-511): based on GML,
-  with time slices. The AIRAC data set of EUROCONTROL, the AIP data set of
-  China (`CN_AIP-DS_*.zip`) and the data of the FAA use it; thrust reads
-  them directly (see [sources.md](sources.md#not-in-aiploader)).
+  with time slices. The AIRAC data set of EUROCONTROL, the AIP data sets of
+  China (`CN_AIP-DS_*.zip`), Germany, the United Kingdom, Spain and Georgia,
+  and the data of the FAA use it; thrust reads them directly (see
+  [sources.md](sources.md#not-in-aiploader)).
 
 ## ARINC 424
 

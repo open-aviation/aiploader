@@ -21,7 +21,10 @@ latest edition effective at or before that date, else the earliest one
 (as `aiploader.dataset.at`, see [format.md](format.md#reading-a-folder)).
 
 The first level of folders is the region (`asia/`, `eurocontrol/`): thrust and
-traffic ignore its name, and read a country right under the root too.
+traffic ignore its name, and read a country right under the root too. This
+needs a version of thrust after 0.4.0, which only finds a country right under
+the root, and a version of traffic after 2.6.4, which does not read these
+archives.
 
 The open AIXM data sets of [europe.md](europe.md#open-data-sets-in-aixm) are
 folders of the same form as the data set of EUROCONTROL:
@@ -39,7 +42,15 @@ file of traffic (`traffic.conf`), in the section `[airac.aiploader]`, whose
 root = ~/Documents/data/airac/aiploader/  # <region>/<country>/<date>.tar.zst
 ```
 
-Each country is a source of its own, named `aiploader_<country>`:
+An open AIXM data set takes the place of the data set of EUROCONTROL, under
+the same name `eurocontrol_aixm`: one at a time.
+
+```ini
+[airac.eurocontrol.aixm]
+root = ~/Documents/data/airac/open_aixm/germany/  # AIRAC_<cycle>/
+```
+
+Each country of aiploader is a source of its own, named `aiploader_<country>`:
 `aiploader_china`, `aiploader_japan`, `aiploader_korea`…, with the edition
 in effect at the date asked for. The tables of the archives are then
 available with the other data sets:

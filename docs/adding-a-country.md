@@ -43,10 +43,12 @@ Reuse the readers of `src/aiploader/formats/`:
 | `pdfsource.py`    | an AIP in PDF: downloads the pages, reads the routes and the airspaces, the effective date printed on the pages                             |
 | `pdfroutes.py`    | the routes of ENR 3 in the text of `pdftotext -layout`                                                                                      |
 | `pdfairspaces.py` | the airspaces of ENR 2.1 and 5.1 in the text of `pdftotext -layout`, by columns                                                             |
+| `pdftables.py`    | the tables of a PDF by the position of the words (`pdftotext -tsv`), when the columns of the text are not aligned                           |
 | `freetext.py`     | vertical limits (`FL 245`, `3000 FT ALT`) and lateral limits (coordinates, arcs, circles, borders) written as text                          |
 | `dme.py`          | fixes on a radial, DME arcs and areas between DME distances, see [dme.md](dme.md)                                                           |
 | `airspace.py`     | the polygons of the lateral limits, and `identify`, the ids of the airspaces                                                                |
 | `aixm45.py`       | a data set in AIXM 4.5                                                                                                                      |
+| `aixm.py`         | a data set in AIXM 5.1: sorts its features for thrust, without converting them                                                              |
 
 An eAIP whose history page links each edition as
 `<date>[-AIRAC]/html/index-<language>.html` is a `Site` (see
@@ -60,7 +62,9 @@ layout lists its editions itself and calls `eaip.routes_of_menu`
 
 An AIP in PDF has a function `edition()` calling `pdfsource.edition` with
 the URLs of the pages of ENR 3, the index, and a reader of the text of each
-page of airspaces (`uzbekistan.py`, `turkmenistan.py`).
+page of airspaces (`uzbekistan.py`, `turkmenistan.py`). The European states
+in PDF are in `europe/pdfs.py`, with an entry in `STATES`, as for the eAIP.
+A data set in AIXM 5.1 is an entry in `DATASETS` of `europe/opendata.py`.
 
 Other sources build an `Edition` of `src/aiploader/dataset.py` themselves
 (`europe/france.py`, `asia/japan/swim.py`, `asia/china/edition.py`):
@@ -79,11 +83,17 @@ readers of airspaces return the airspaces and the problems found.
 
 ## Wire the command
 
+A country out of the area of EUROCONTROL is added to its region in `REGIONS`
+(`src/aiploader/dataset.py`), which gives the folder of its archives; any
+other is written to `eurocontrol/`.
+
 In `src/aiploader/cli.py`:
 
 - an eAIP module goes in `EAIP`, which gives the commands
   `aiploader <country> editions` and `aiploader <country> routes [--date
 YYYY-MM-DD] [--all]`;
+- the entries of `STATES` and `DATASETS` have their commands without any
+  change in `cli.py`;
 - a PDF module goes in `PDF`, which gives `aiploader <country> routes`;
 - a source downloaded by hand has its own subcommands, `editions` and
   `build [--date YYYY-MM-DD]`, and a function `build_<country>`, its files

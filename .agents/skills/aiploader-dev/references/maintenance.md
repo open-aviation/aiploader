@@ -98,8 +98,8 @@ broken by a change of the source. The page of each country gives the
 counts of a reference edition (`docs/<country>.md`, and the table of
 `docs/format.md`): update them when they are meant to change.
 
-For the eAIP, the airspaces left out are not printed by the command; to
-see them:
+For the eAIP of Asia, the airspaces left out are not printed by the command
+(they are for the European states, `<country>, left out: ...`); to see them:
 
 ```python
 from aiploader.formats import eaip

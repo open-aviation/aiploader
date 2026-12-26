@@ -46,7 +46,8 @@ Download into a scratch folder (never into the repository):
 | files downloaded by hand                                           | `countries/asia/japan/`, `countries/asia/china/`                        |
 
 Wire it in `src/aiploader/cli.py` (`EAIP`, `PDF`, or its own subcommands
-`editions` and `build`), and update the docstring of the module.
+`editions` and `build`), and update the docstring of the module. Out of the
+area of EUROCONTROL, add the country to `REGIONS` in `src/aiploader/dataset.py`.
 
 ## 4. Tests on samples
 

@@ -33,8 +33,8 @@ Content in December 2026:
 
 | Country | Editions | points | airports | routes | procedures | airspaces |
 | --- | --- | --- | --- | --- | --- | --- |
-| France | 2026-11-26 | 3796 | 876 | 440 | | 4088 (6482 volumes, 2122 of them points) |
-| Japan | 2026-11-26 | 3723 | 127 | 391 | 1000 (80 aerodromes) | 516 (749 volumes) |
+| France | 2026-11-26 | 3796 | 876 | 440 | | 4088 (6467 volumes, 2122 of them points) |
+| Japan | 2026-11-26 | 3723 | 127 | 391 | 896 (83 aerodromes) | 516 (743 volumes) |
 | Korea | 2026-12-23 | 493 | | 52 | | 156 (192 volumes) |
 | Kazakhstan | 2026-11-26 | 831 | | 135 | | 312 (321 volumes) |
 | Uzbekistan | 2025-10-30 | 251 | | 68 | | 67 (72 volumes) |
@@ -189,8 +189,8 @@ text is not precise enough has no airspaces (Malaysia).
 degrees, east positive, as published with it in ENR 4.1 (`ANYANG
 VORTAC(8° W)`: -8 in Korea, `AKTAUDVOR/DME (8E/2021)`: 8 in Kazakhstan),
 absent when not published (Thailand, Singapore, Malaysia: the column
-`VOR/VAR` is empty; France, Japan). A radial is magnetic: its true
-bearing is the radial plus the declination. A radial drawn without it is
+`VOR/VAR` is empty; China, France, Japan, and some European states). A
+radial is magnetic: its true bearing is the radial plus the declination. A radial drawn without it is
 off by the distance times the declination in radians: 0.6 NM at 50 NM
 with 0.7° (Thailand), 7 NM with 8° (Korea).
 
