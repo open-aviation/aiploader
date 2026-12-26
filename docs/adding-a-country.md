@@ -2,7 +2,7 @@
 
 aiploader is open to contributions: a new country, a section not read yet,
 a fix after a site changed. Open an issue or a pull request on
-[github.com/xoolive/aiploader](https://github.com/xoolive/aiploader).
+[github.com/open-aviation/aiploader](https://github.com/open-aviation/aiploader).
 An issue with the link to the AIP of a state, and what it publishes, is
 already useful.
 

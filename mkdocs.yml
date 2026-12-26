@@ -1,8 +1,8 @@
 site_name: aiploader
 site_description: ATS routes, points, procedures and airspaces extracted from national AIPs
-site_url: https://www.xoolive.org/aiploader/
-repo_url: https://github.com/xoolive/aiploader
-repo_name: xoolive/aiploader
+site_url: https://mode-s.org/aiploader/
+repo_url: https://github.com/open-aviation/aiploader
+repo_name: open-aviation/aiploader
 
 docs_dir: docs
 site_dir: site
