@@ -57,10 +57,10 @@ jobs:
           TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
           git remote set-url origin "https://x-access-token:${TOKEN}@github.com/xoolive/traffic_data.git"
-          git lfs pull --include "airac/sia_france/**,airac/aiploader/china/eaip/**"
+          git lfs pull --include "airac/sia_france/**,airac/aiploader/asia/china/eaip/**"
           git remote set-url origin https://github.com/xoolive/traffic_data.git
           mkdir -p "$AIRAC_DATA/aiploader/asia/china"
           cp -R airac/sia_france "$AIRAC_DATA/"
-          cp -R airac/aiploader/china/eaip "$AIRAC_DATA/aiploader/asia/china/"
+          cp -R airac/aiploader/asia/china/eaip "$AIRAC_DATA/aiploader/asia/china/"
 
       - run: uv run pytest -q -rs tests/test_private_data.py
