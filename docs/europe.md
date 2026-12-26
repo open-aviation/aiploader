@@ -3,9 +3,11 @@
 This page covers the states of the EUROCONTROL area. It lists what each one
 publishes, as found in December 2026, and what aiploader does with it:
 
-- an AIP data set in AIXM 5.1, open: nothing to extract, thrust reads it;
+- an AIP data set in AIXM 5.1, open: aiploader downloads it and sorts it for
+  thrust;
 - an eAIP open to everyone: aiploader reads it;
-- a PDF, a login or a site refusing automatic downloads: not read.
+- an open AIP in PDF: read for four states;
+- a login or a site refusing automatic downloads: not read.
 
 aiploader never logs in and never works around a refusal. France has its own
 page, see [france.md](france.md).
@@ -17,22 +19,29 @@ authorised users (see [sources.md](sources.md#not-in-aiploader)).
 
 Four states publish an AIP data set in AIXM 5.1 without registration.
 
-| State | Page | Files | aerodromes and heliports | points and navaids | airways | airspaces |
-| --- | --- | --- | --- | --- | --- | --- |
-| Germany (DFS) | [aip.dfs.de/datasets](https://aip.dfs.de/datasets/) | a file per feature; the list is on [/datasets/rest/](https://aip.dfs.de/datasets/rest/), the files on `/datasets/rest/<amendment>/<filename>` | 964 | 5369 | 385 | 2561 |
-| United Kingdom (NATS) | [digital datasets](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/digital-datasets/) | a zip per cycle, `EG_AIP_DS_<YYYYMMDD>_XML.zip` | 242 | 1737 | 225 | 2563 |
-| Spain (ENAIRE) | [digital data](https://aip.enaire.es/AIP/DatosDigitales-es.html) | a file for the airspaces, one for the en-route data, one per aerodrome | 319 | 1305 | 160 | 596 |
-| Georgia (Sakaeronavigatsia) | [AIP data set](https://ais.airnav.ge/en/aip-dataset) | a zip per cycle, `UG_AIP_DS_<YYYYMMDD>_AIRAC.zip` (AIXM 5.1.1) | 14 | 98 | 12 | 134 |
+`aiploader <country> editions` lists the cycles online, `aiploader <country>
+download` takes the one in effect (`--date YYYY-MM-DD` for another date,
+`--all` for every cycle listed).
 
-The counts are the records given by thrust. In the data sets of the United
-Kingdom and Georgia, an aerodrome gives two records (121 and 7 aerodromes).
+| State | Command | Page | Files | aerodromes and heliports | points and navaids | airways | airspaces |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Germany (DFS) | `germany` | [aip.dfs.de/datasets](https://aip.dfs.de/datasets/) | a file per feature | 964 | 5367 | 385 | 2561 |
+| United Kingdom (NATS) | `uk` | [digital datasets](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/digital-datasets/) | a zip per cycle | 242 | 1737 | 225 | 2563 |
+| Spain (ENAIRE) | `spain` | [digital data](https://aip.enaire.es/AIP/DatosDigitales-es.html) | a file for the airspaces, one for the en-route data, one per aerodrome | 431 | 1305 | 160 | 596 |
+| Georgia (Sakaeronavigatsia) | `georgia` | [AIP data set](https://ais.airnav.ge/en/aip-dataset) | a zip per cycle (AIXM 5.1.1) | 14 | 98 | 12 | 134 |
 
-**These files need one step before thrust.** thrust reads a folder with a zip
-per feature, `<Feature>.BASELINE.zip` (`AirportHeliport`, `Airspace`,
-`DesignatedPoint`, `Navaid`, `Route`, `RouteSegment`…), as in the data set of
-EUROCONTROL. The files of these states have several features in one XML: the
-members must be sorted by feature first. aiploader and thrust have no command
-for it. The counts above were obtained after sorting them so.
+The counts are the records given by thrust for the cycle of 24 December 2026.
+In the data sets of the United Kingdom and Georgia, an aerodrome gives two
+records (121 and 7 aerodromes).
+
+thrust reads a folder with a zip per feature, `<Feature>.BASELINE.zip`
+(`AirportHeliport`, `Airspace`, `DesignatedPoint`, `Navaid`, `Route`,
+`RouteSegment`…), as in the data set of EUROCONTROL. The files of these states
+have several features in one XML. `aiploader.formats.aixm` sorts them: the
+features are copied as they are, nothing is converted. The result is in
+`$AIRAC_DATA/open_aixm/<country>/AIRAC_<cycle>/`, with a `manifest.json` (URL
+and SHA-256 of the files). When the zip gives the SHA-256 of its content, it is
+checked.
 
 To know before using them:
 
@@ -95,8 +104,9 @@ Content of the editions in effect on 26 December 2026:
 | Slovakia | 2026-12-24 | 124 | 38 | 43 | 54 | 19 |
 | Sweden | 2026-11-26 | 375 | 123 | 271 | 313 | 1 |
 
-The eAIP of Hungary and Kosovo give no ATS route in ENR 3. An `approximate` volume follows a state border published by
-its name only, drawn as a straight line.
+The eAIP of Hungary and Kosovo give no ATS route in ENR 3. An `approximate`
+volume follows a state border published by its name only, drawn as a straight
+line.
 
 ### What is left out
 
@@ -134,16 +144,55 @@ consecutive there too. The differences looked at in the pages
 (Norway, Serbia) are in the publication itself: a point of the data set is not
 in the eAIP, or the reverse. The airspaces were not compared one by one.
 
+## Open AIP in PDF, read by aiploader
+
+The commands are the same as for the eAIP. The tables are read from the
+position of the words in the PDF, see [pdf.md](pdf.md#tables-read-by-position).
+
+| Country | Command | Editions listed | Edition read | points | routes | airspaces | volumes | approximate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Austria](https://eaip.austrocontrol.at/) | `austria` | in effect, next | 2026-12-25 | 185 | 26 | 37 | 129 | 39 |
+| [Denmark](https://aim.naviair.dk/en/) | `denmark` | the edition online only | 2026-11-26 | 268 | 89 | 141 | 155 | 6 |
+| [North Macedonia](https://ais.m-nav.info/eAIP/Start.htm) | `north-macedonia` | in effect, next | 2026-12-15 | 30 | 35 | 5 | 7 | 5 |
+| [Romania](https://www.aisro.ro/aip/aip.php) | `romania` | 7, from October 2026 to February 2027 | 2026-12-24 | 452 | – | 209 | 220 | 13 |
+
+- **Romania has no routes**: the pages of ENR 3.2 are drawings without text.
+- Denmark: the date of the edition is the latest date printed on the pages.
+  The AIP of the Faroe Islands and Greenland are not read.
+
+What is left out:
+
+- Austria, 1: `RHEINDELTA`, which follows a dam.
+- Denmark, 3: the route `L39`, where ENR 3.2 gives `GOLUM` the coordinates of
+  another point, `VABOB` (ENR 4.4 has the right ones); `KØBENHAVN CTA B`,
+  defined from the FIR; `SKAGEN NORD FBZ`, whose polygon crosses itself.
+- North Macedonia, 1: `LW R03`, whose letters N and E are swapped.
+- Romania, 26: areas excluding another one, circles cut by the border of the
+  FIR, two areas without type, one polygon crossing itself, and ENR 3.2.
+
+A route with a point more than about one mile from its position in ENR 4.4 is
+left out: one of the two pages has a misprint.
+
+Checks against the data set of EUROCONTROL (cycle 2612):
+
+- no point in common is more than 0.5 NM away;
+- the segments are consecutive there too: 65 of 65 for Austria, 54 of 56 for
+  North Macedonia, all but 2 of about 290 for Denmark;
+- the areas of the P, R, D, TSA and TRA with the same designator are the same
+  within 3 % for the 11 of Austria. For Denmark, 32 of 109 differ, most of
+  them buffer zones (`FBZ`): EUROCONTROL gives the ring around the area, cut
+  in parts, the AIP and aiploader the whole outline. `VEJERS FBZ`, the most
+  different, was checked against its page. For Romania, 16 of 80 differ: most
+  by 3 to 5 %, and `LRD106A`, `LRD106B` and `LRR206` are another area in
+  that data set (another name). `LRR3` is 2.4 times smaller here; its
+  coordinates are those of the page.
+
 ## Not read
 
 | State | What was found |
 | --- | --- |
-| Austria | [open](https://eaip.austrocontrol.at/), in PDF, a file per section |
-| North Macedonia | [open](https://ais.m-nav.info/eAIP/Start.htm), in PDF |
-| Romania | [open pages](https://www.aisro.ro/aip/aip.php) in frames of its own; the sections were not examined |
-| Denmark | [open site](https://aim.naviair.dk/en/), the documents are listed by a script; not examined |
-| Ireland | [open page](https://www.airnav.ie/air-traffic-management/aeronautical-information-management/aip-package); no eAIP in HTML found |
-| Moldova | [application](https://aim.moldatsa.md/) in JavaScript; not examined |
+| Ireland | [open page](https://www.airnav.ie/air-traffic-management/aeronautical-information-management/aip-package); no AIP readable by a program was found |
+| Moldova | [application](https://aim.moldatsa.md/): the eAIP needs a login; the page of the data catalogue only has spreadsheets of requirements |
 | Armenia | [armats.am](https://armats.am/); its eAIP page gives an error |
 | Croatia | the AIP is behind a [login](https://ib.crocontrol.hr/aes/login.jsp) |
 | Türkiye | the page of the AIP leads to a login |
@@ -154,5 +203,4 @@ in the eAIP, or the reverse. The airspaces were not compared one by one.
 | Italy, Switzerland, Azerbaijan | no open AIP found |
 
 An error may be temporary, and a site refusing a program may be open in a
-browser. An AIP in PDF may be added with the reader of
-[pdf.md](pdf.md).
+browser.

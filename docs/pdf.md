@@ -1,4 +1,4 @@
-# AIP in PDF (Uzbekistan, Turkmenistan)
+# AIP in PDF
 
 Some states publish their AIP as PDF files only, with a text layer, in the
 layout of ICAO: in ENR 3, a column of points (name, then coordinates on the
@@ -38,3 +38,19 @@ ENR 2.1 and ENR 5.1 (`enr21_*`, `enr51_*` for Uzbekistan, `enr2/enr2-1.pdf`,
 `aiploader.formats.pdfairspaces`: the columns of the text of the PDF, the
 English lines of the lateral limits, the upper limit above the lower one.
 See [uzbekistan.md](uzbekistan.md) and [turkmenistan.md](turkmenistan.md).
+
+## Tables read by position
+
+For Austria, Denmark, North Macedonia and Romania, the columns of the text of
+`pdftotext -layout` are not aligned enough. `aiploader.formats.pdftables` uses
+the position of each word (`pdftotext -tsv`):
+
+- the columns are counted from the leftmost word of the page, as the margins
+  of odd and even pages differ;
+- the words of a column at the same height make a line;
+- a record goes from a line recognised in the first column (a designator, a
+  name) to the next one, over the pages.
+
+`countries/europe/pdfs.py` has the widths of the columns and the layout of
+each state. A PDF drawn without text (ENR 3.2 of Romania) is not read: there is
+no character recognition. See [europe.md](europe.md) for the results.

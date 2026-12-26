@@ -35,14 +35,14 @@ Content in December 2026:
 | --- | --- | --- | --- | --- | --- | --- |
 | France | 2026-11-26 | 3796 | 876 | 440 | | 4088 (6482 volumes, 2122 of them points) |
 | Japan | 2026-11-26 | 3723 | 127 | 391 | 1000 (80 aerodromes) | 516 (749 volumes) |
-| Korea | 2026-12-23 | 493 | | 52 | | 155 |
+| Korea | 2026-12-23 | 493 | | 52 | | 156 (192 volumes) |
 | Kazakhstan | 2026-11-26 | 831 | | 135 | | 312 (321 volumes) |
 | Uzbekistan | 2025-10-30 | 251 | | 68 | | 67 (72 volumes) |
 | Turkmenistan | 2025-11-27 | 109 | | 43 | | 29 |
-| Thailand | 2024-06-13, 2026-11-26, 2026-12-24 | 620, 358, 360 | | 123, 135, 136 | | –, 104 (118 volumes), 105 (119 volumes) |
+| Thailand | 2024-06-13, 2026-11-26, 2026-12-24 | 620, 358, 360 | | 123, 135, 136 | | 97 (103 volumes), 115 (118 volumes), 116 (119 volumes) |
 | Malaysia | 2026-05-19, 2026-11-03 | 757 | | 131 | | not read |
 | China | 2026-12-23 (7 aerodromes) | 2569 | 7 | 648 | 983 (498 SID, 221 STAR, 162 APPROACH, 102 HOLDING) | 735 (792 volumes) |
-| Singapore | 2026-12-10, 2026-12-24 | 269 | | 66 | | 18 (ENR 5.1), 22 (28 volumes, ENR 2.1 and 5.1) |
+| Singapore | 2026-12-10, 2026-12-24 | 269 | | 66 | | 24 (28 volumes) |
 | Albania | 2026-11-26 | 35 | | 17 | | 8 |
 | Bosnia and Herzegovina | 2026-11-26 | 112 | | 25 | | 40 |
 | Czechia | 2026-12-24 | 168 | | 33 | | 53 (81 volumes) |
@@ -57,6 +57,10 @@ Content in December 2026:
 | Serbia and Montenegro | 2026-11-26 | 190 | | 50 | | 14 (15 volumes) |
 | Slovakia | 2026-12-24 | 124 | | 38 | | 43 (54 volumes) |
 | Sweden | 2026-11-26 | 375 | | 123 | | 271 (313 volumes) |
+| Austria | 2026-12-25 | 185 | | 26 | | 37 (129 volumes) |
+| Denmark | 2026-11-26 | 268 | | 89 | | 141 (155 volumes) |
+| North Macedonia | 2026-12-15 | 30 | | 35 | | 5 (7 volumes) |
+| Romania | 2026-12-24 | 452 | | – | | 209 (220 volumes) |
 
 ## Airspaces
 

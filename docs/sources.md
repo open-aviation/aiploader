@@ -18,7 +18,8 @@ writes their URL and SHA-256 in the manifest of the archive.
 | Thailand     | [aip.caat.or.th](https://aip.caat.or.th/)                                   | eAIP   | every AIRAC edition since 2020                              | `aiploader thailand routes`     |
 | Malaysia     | [aip.caam.gov.my](https://aip.caam.gov.my/aip/eAIP/history-en-MS.html)      | eAIP   | the editions since May 2026, AIRAC and between cycles       | `aiploader malaysia routes`     |
 | Singapore    | [aim-sg.caas.gov.sg](https://aim-sg.caas.gov.sg/aip/)                       | eAIP   | the edition in effect only                                  | `aiploader singapore routes`    |
-| 14 European states | see [europe.md](europe.md)                                                  | eAIP   | depends on the state                                        | `aiploader <country> routes`    |
+| 14 European states | see [europe.md](europe.md) | eAIP | depends on the state | `aiploader <country> routes` |
+| Austria, Denmark, North Macedonia, Romania | see [europe.md](europe.md#open-aip-in-pdf-read-by-aiploader) | PDF | depends on the state | `aiploader <country> routes` |
 | Uzbekistan   | [uzaeronavigation.com](https://uzaeronavigation.com/ais/)                   | PDF    | the edition online only                                     | `aiploader uzbekistan routes`   |
 | Turkmenistan | [caica.ru](http://www.caica.ru/aiptkm/validaip/)                            | PDF    | the edition online only                                     | `aiploader turkmenistan routes` |
 
@@ -50,7 +51,9 @@ samples instead. The export of the SIA is under the Licence Ouverte
 ## Not in aiploader
 
 Some states publish their data in AIXM, complete and machine-readable.
-There is nothing to extract: thrust and traffic read these data sets
+There is nothing to extract, except that `aiploader <country> download` gets
+and sorts by feature the data sets of Germany, the United Kingdom, Spain and
+Georgia: thrust and traffic read these data sets
 directly, as sources of their own (see [thrust-traffic.md](thrust-traffic.md)).
 
 | Provider            | Data                                                                                                                                                   | Access                                                                                                                                                                                         | Source in thrust and traffic |

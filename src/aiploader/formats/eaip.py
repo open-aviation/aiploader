@@ -495,8 +495,8 @@ CYRILLIC = str.maketrans("АВСЕНКМОРТХ", "ABCEHKMOPTX")
 #: a prohibited, restricted or danger area: UAP1, RK P73 SEOUL, VTR1
 #: BANGKOK CITY, WMP220 - PUSPATI
 AREA = re.compile(
-    r"^(?P<designator>(?P<prefix>[A-Z]{2})\s?(?P<type>TRA|[PRD])\s?"
-    r"(?P<number>\d+[A-Z0-9()/-]*))\b\s*[-–]?\s*(?P<name>.*)$"
+    r"^(?P<designator>(?P<prefix>[A-Z]{2})\s?(?P<type>TRA|TSA(?=[A-Z]{2}\d)|[PRD])\s?"
+    r"(?P<number>(?:(?<=TSA|TRA)[A-Z]{2})?\d+[A-Z0-9()/-]*))\b\s*[-–]?\s*(?P<name>.*)$"
 )
 CLASS = re.compile(
     r"\bClass(?: of airspace)?\s*:?\s*([A-G](?:\s*,\s*[A-G])*)\b"

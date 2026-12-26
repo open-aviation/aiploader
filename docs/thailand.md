@@ -39,8 +39,8 @@ HUA HIN, CTR BETONG) is centred on the navaid.
 In ENR 5.1, the parts of an area (`Area 2` after `VTD59 SURAT THANI`) are
 volumes of that area; the training areas `VTTRA…` have the type `TRA`.
 
-Edition of 26 November 2026: 104 airspaces, 118 volumes, 14 approximate
+Edition of 26 November 2026: 115 airspaces, 118 volumes, 14 approximate
 (12 %) (100 and 114 before the arcs of DME without direction and
 `clockwise along 25 NM from HHN DVOR/DME` were read); edition of 24
-December 2026: 105 airspaces, 119 volumes. CTR BANGKOK: `SFC`–`11000ft AMSL`, class C; TMA BANGKOK `3000ft AMSL`–
+December 2026: 116 airspaces, 119 volumes. CTR BANGKOK: `SFC`–`11000ft AMSL`, class C; TMA BANGKOK `3000ft AMSL`–
 `FL 160`; VTR1 `SFC`–`3000ft AMSL`.

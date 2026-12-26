@@ -27,7 +27,8 @@ and [docs/standards.md](docs/standards.md) for the standards involved.
 | Country                              | Source                            | Access                | Content                                           |
 | ------------------------------------ | --------------------------------- | --------------------- | ------------------------------------------------- |
 | [China](docs/china.md)               | eAIP (eaipchina.cn): JSON and PDF | account, by hand      | points, routes, aerodromes, procedures, airspaces |
-| [European states](docs/europe.md)    | eAIP (14 states)                  | automatic             | points, routes, airspaces                         |
+| [European states](docs/europe.md)    | eAIP (14 states), PDF (4 states)  | automatic             | points, routes, airspaces                         |
+| [Georgia, Germany, Spain, United Kingdom](docs/europe.md#open-data-sets-in-aixm) | AIXM 5.1 | automatic | the data set, sorted for thrust |
 | [France](docs/france.md)             | export of the SIA (AIXM 4.5)      | free account, by hand | points, routes, aerodromes, airspaces             |
 | [Japan](docs/japan.md)               | SWIM portal: shapefiles and PDF   | account, by hand      | points, routes, aerodromes, procedures, airspaces |
 | [Kazakhstan](docs/kazakhstan.md)     | eAIP (ans.kz)                     | automatic             | points, routes, airspaces                         |

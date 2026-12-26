@@ -20,6 +20,14 @@ thrust is given the folder of the archives, by convention
 latest edition effective at or before that date, else the earliest one
 (as `aiploader.dataset.at`, see [format.md](format.md#reading-a-folder)).
 
+thrust looks for a country right under this folder and does not know the
+regions (`asia/`, `eurocontrol/`). aiploader therefore puts a link there when
+it writes an archive: `korea -> asia/korea`. Do not remove these links.
+
+The open AIXM data sets of [europe.md](europe.md#open-data-sets-in-aixm) are
+folders of the same form as the data set of EUROCONTROL:
+`$AIRAC_DATA/open_aixm/<country>/AIRAC_<cycle>/`.
+
 ## traffic
 
 traffic resolves names (points, navaids, airways, airspaces, procedures)

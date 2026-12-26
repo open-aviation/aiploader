@@ -43,5 +43,5 @@ FIR delegated to Singapore and the Singapore/Johor airspace complex (no
 type of airspace), the routes W401 and G579, the CTR TANJUNGPINANG NORTH
 and SOUTH (arcs around BTM VOR/DME, an Indonesian navaid not in ENR 4.1).
 
-Edition of 24 December 2026: 22 airspaces, 28 volumes (18 airspaces, 20
+Edition of 24 December 2026: 24 airspaces, 28 volumes (18 airspaces, 20
 volumes, before ENR 2.1 was read).

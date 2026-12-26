@@ -3,9 +3,13 @@ aiploader <country> editions | aiploader <country> routes [--date YYYY-MM-DD]
 (eAIP: korea, kazakhstan, thailand, malaysia, singapore; albania, bosnia,
 czechia, estonia, finland, hungary, iceland, kosovo, latvia, norway, poland,
 serbia, slovakia, sweden)
+aiploader <country> routes [--date YYYY-MM-DD] (PDF: austria, denmark,
+north-macedonia, romania)
 aiploader <country> routes (PDF: uzbekistan, turkmenistan)
 aiploader france editions | aiploader france build [--date YYYY-MM-DD]
 (the export of the SIA, downloaded by hand)
+aiploader <country> editions | aiploader <country> download [--date YYYY-MM-DD]
+(AIXM 5.1, no archive, read by thrust: georgia, germany, spain, uk)
 aiploader china editions | aiploader china build [--date YYYY-MM-DD]
 (the eAIP, downloaded in a logged-in browser: aiploader china script)"""
 
@@ -31,9 +35,9 @@ from .countries.asia import (
 )
 from .countries.asia.china import edition as china
 from .countries.asia.japan import swim
-from .countries.europe import eaips, france
+from .countries.europe import eaips, france, opendata, pdfs
 from .dataset import country_folder
-from .formats import eaip
+from .formats import aixm, eaip
 
 
 def xdg(variable: str, default: str) -> Path:
@@ -84,6 +88,7 @@ EAIP = {
     "malaysia": malaysia,
     "singapore": singapore,
     **eaips.STATES,
+    **pdfs.STATES,
 }
 
 
@@ -91,7 +96,8 @@ def build_eaip_routes(
     country: str, dates: list[str], every: bool = False
 ) -> None:
     """The ATS routes of an eAIP, as
-    <root>/<region>/<country>/<date>.tar.zst: the edition in effect today, at each date, or every edition."""
+    <root>/<region>/<country>/<date>.tar.zst: the edition in
+    effect today, at each date, or every edition."""
     module = EAIP[country]
     if every:
         selected = module.editions()
@@ -104,7 +110,13 @@ def build_eaip_routes(
         if path.exists():
             _log.info(f"{path} exists")
             continue
-        result = eaip.edition(country, info, module.routes(info))
+        content = module.routes(info)
+        # Denmark: the date of the edition is on its pages
+        path = path.with_name(f"{info['effective_date']}.tar.zst")
+        if path.exists():
+            _log.info(f"{path} exists")
+            continue
+        result = eaip.edition(country, info, content)
         result.airac = airac_cycle(info["effective_date"])
         result.extraction = {
             "tool": f"aiploader {package_version('aiploader')}"
@@ -116,6 +128,30 @@ def build_eaip_routes(
             f"{len(tables['points'])} points, "
             f"{len(tables.get('airspaces', []))} airspaces"
         )
+
+
+#: the data sets in AIXM, sorted by feature:
+#: $AIRAC_DATA/open_aixm/germany/AIRAC_2613/Route.BASELINE.zip
+OPEN_AIXM = Path(AIRAC_DATA or ".").expanduser() / "open_aixm"
+
+
+def download_aixm(country: str, dates: list[str], every: bool = False) -> None:
+    """The AIP data set of a country in AIXM, sorted by feature in OPEN_AIXM:
+    the edition in effect today, at each date, or every edition."""
+    dataset = opendata.DATASETS[country]
+    if every:
+        selected = dataset.editions()
+    else:
+        selected = [dataset.in_effect(day) for day in dates or [None]]
+    for info in {e["effective_date"]: e for e in selected}.values():
+        cycle = airac_cycle(info["effective_date"])
+        path = OPEN_AIXM / country / f"AIRAC_{cycle}"
+        if path.exists():
+            _log.info(f"{path} exists")
+            continue
+        folder, counts = dataset.download(info, OPEN_AIXM)
+        features = ", ".join(f"{counts[k]} {k}" for k in aixm.REQUIRED)
+        _log.info(f"{folder} ({info['effective_date']}): {features}")
 
 
 PDF = {"uzbekistan": uzbekistan, "turkmenistan": turkmenistan}
@@ -154,7 +190,8 @@ FRANCE_EXPORTS = Path(AIRAC_DATA or ".").expanduser() / "sia_france"
 def build_france(dates: list[str]) -> None:
     """The aerodromes, points, navaids, ATS routes and airspaces of France,
     as <root>/eurocontrol/france/<date>.tar.zst, for the edition in effect
-    today, or at each date, from the export of the SIA downloaded in FRANCE_EXPORTS."""
+    today, or at each date, from the export of the SIA downloaded in
+    FRANCE_EXPORTS."""
     done = set()
     for day in dates or [None]:
         export = france.export_in_effect(FRANCE_EXPORTS, day)
@@ -206,7 +243,7 @@ def main() -> None:
     )
     b.add_argument("edition", nargs="*", help="YYYYMMDD (default: all)")
     for name in EAIP:
-        sub = country.add_parser(name, help=f"AIP of {name.title()} (eAIP)")
+        sub = country.add_parser(name, help=f"AIP of {name.title()}")
         sub_command = sub.add_subparsers(dest="command", required=True)
         sub_command.add_parser("editions", help="list the editions")
         e = sub_command.add_parser(
@@ -215,6 +252,15 @@ def main() -> None:
         )
         e.add_argument("--date", action="append", default=[], help="YYYY-MM-DD")
         e.add_argument("--all", action="store_true", help="every edition")
+    for name in opendata.DATASETS:
+        sub = country.add_parser(name, help=f"AIP data set of {name} (AIXM)")
+        sub_command = sub.add_subparsers(dest="command", required=True)
+        sub_command.add_parser("editions", help="list the editions")
+        o = sub_command.add_parser(
+            "download", help="AIXM files, sorted by feature for thrust"
+        )
+        o.add_argument("--date", action="append", default=[], help="YYYY-MM-DD")
+        o.add_argument("--all", action="store_true", help="every edition")
     cn = country.add_parser("china", help="AIP of China (eAIP, by hand)")
     cn_command = cn.add_subparsers(dest="command", required=True)
     cn_command.add_parser("editions", help="list the editions downloaded")
@@ -259,6 +305,13 @@ def main() -> None:
                 print(effective, path)
         else:
             build_france(args.date)
+        return
+    if args.country in opendata.DATASETS:
+        if args.command == "editions":
+            for e in opendata.DATASETS[args.country].editions():
+                print(e["effective_date"], len(e["urls"]), "file(s)")
+        else:
+            download_aixm(args.country, args.date, every=args.all)
         return
     if args.country in PDF:
         build_pdf_routes(args.country)

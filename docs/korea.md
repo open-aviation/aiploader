@@ -20,7 +20,7 @@ Not read (edition of 23 December 2026), and reported:
 - P73 (two circles), P518 (relative to the Military Demarcation Line), R14
   (`By NOTAM`).
 
-155 airspaces, 192 volumes.
+156 airspaces, 192 volumes.
 
 6 of the 192 volumes are `approximate` (along the FIR boundary or the coast).
 TMA SEOUL T 01: class B, D, E, `1000ft ASFC`–`FL 185`, as published; CTR
