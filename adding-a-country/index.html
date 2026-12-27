@@ -1163,9 +1163,10 @@ for an eAIP with a regular history page, Korea or Kazakhstan for an eAIP
 listing its editions otherwise, Uzbekistan or Turkmenistan for PDF files,
 France for AIXM 4.5, China or Japan for files downloaded by hand.</p>
 <h2 id="write-the-reader">Write the reader<a class="headerlink" href="#write-the-reader" title="Permanent link">&para;</a></h2>
-<p>The code of a country goes in <code>src/aiploader/countries/&lt;continent&gt;/&lt;country&gt;.py</code>,
-or in a package <code>src/aiploader/countries/&lt;continent&gt;/&lt;country&gt;/</code> when it is
-large (<code>asia/japan/</code>, <code>asia/china/</code>). Its docstring says who publishes the
+<p>The code of a country goes in <code>src/aiploader/countries/&lt;region&gt;/&lt;country&gt;.py</code>,
+or in a package <code>src/aiploader/countries/&lt;region&gt;/&lt;country&gt;/</code> when it is
+large (<code>apac/japan/</code>, <code>apac/china/</code>). The region is <code>europe</code> for the states of
+the area of EUROCONTROL, else the one of ICAO (<code>apac</code>, <code>eur</code>, <code>mid</code>). Its docstring says who publishes the
 AIP, where, with or without registration, and what is read.</p>
 <p>Reuse the readers of <code>src/aiploader/formats/</code>:</p>
 <table>
@@ -1224,7 +1225,7 @@ AIP, where, with or without registration, and what is read.</p>
 </table>
 <p>An eAIP whose history page links each edition as
 <code>&lt;date&gt;[-AIRAC]/html/index-&lt;language&gt;.html</code> is a <code>Site</code> (see
-<code>countries/asia/thailand.py</code>, <code>malaysia.py</code>): the country, the history
+<code>countries/apac/thailand.py</code>, <code>malaysia.py</code>): the country, the history
 page, the base URL, the menu, the language, the sections of the airspaces
 read and, if needed, a reader of their rows. The module has three
 functions, <code>editions()</code>, <code>in_effect(when)</code> and <code>routes(edition)</code>. Another
@@ -1238,7 +1239,7 @@ page of airspaces (<code>uzbekistan.py</code>, <code>turkmenistan.py</code>). Th
 in PDF are in <code>europe/pdfs.py</code>, with an entry in <code>STATES</code>, as for the eAIP.
 A data set in AIXM 5.1 is an entry in <code>DATASETS</code> of <code>europe/opendata.py</code>.</p>
 <p>Other sources build an <code>Edition</code> of <code>src/aiploader/dataset.py</code> themselves
-(<code>europe/france.py</code>, <code>asia/japan/swim.py</code>, <code>asia/china/edition.py</code>):</p>
+(<code>europe/france.py</code>, <code>apac/japan/swim.py</code>, <code>apac/china/edition.py</code>):</p>
 <ul>
 <li><code>Edition(country, effective, airac, edition, sources, extraction)</code>, the
   effective date as <code>YYYY-MM-DD</code>, the sources with their SHA-256 (<code>sha256</code>);</li>

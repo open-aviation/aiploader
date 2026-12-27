@@ -1264,15 +1264,15 @@ run:</p>
 </code></pre></div>
 <p>The browser saves <code>eaipchina_2026-13.tar</code>, to extract in the folder of the
 edition, named after its effective date:</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$AIRAC_DATA</span>/aiploader/asia/china/eaip/2026-12-23
-tar<span class="w"> </span>-xf<span class="w"> </span>eaipchina_2026-13.tar<span class="w"> </span>-C<span class="w"> </span><span class="nv">$AIRAC_DATA</span>/aiploader/asia/china/eaip/2026-12-23
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$AIRAC_DATA</span>/aiploader/apac/china/eaip/2026-12-23
+tar<span class="w"> </span>-xf<span class="w"> </span>eaipchina_2026-13.tar<span class="w"> </span>-C<span class="w"> </span><span class="nv">$AIRAC_DATA</span>/aiploader/apac/china/eaip/2026-12-23
 </code></pre></div>
 <p>The script stops if the session expires (a PDF served as an error): log in
 again and run it again. The folder of an edition:</p>
-<div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/index.json
-$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/national/&lt;hash&gt;.js
-$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/ZBAA/aoi.js
-$AIRAC_DATA/aiploader/asia/china/eaip/2026-12-23/ZBAA/pdf/&lt;hash&gt;.pdf
+<div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/apac/china/eaip/2026-12-23/index.json
+$AIRAC_DATA/aiploader/apac/china/eaip/2026-12-23/national/&lt;hash&gt;.js
+$AIRAC_DATA/aiploader/apac/china/eaip/2026-12-23/ZBAA/aoi.js
+$AIRAC_DATA/aiploader/apac/china/eaip/2026-12-23/ZBAA/pdf/&lt;hash&gt;.pdf
 </code></pre></div>
 <p><code>index.json</code> has <code>airac</code> (<code>2026-13</code>), <code>package</code>, the tree entries of each
 aerodrome (<code>airports</code>: <code>{"ZBAA": [{name, pdf, aoi}]}</code>, <code>pdf</code> and <code>aoi</code>
@@ -1286,7 +1286,7 @@ that is an error page of the site (<code>{"status":404…}</code>) is skipped. T
 files of the site are not redistributed: the tests use hand-written
 samples.</p>
 <p><code>aiploader china editions</code> lists the folders; <code>aiploader china build
-[--date YYYY-MM-DD]</code> writes <code>$AIRAC_DATA/aiploader/asia/china/&lt;date&gt;.tar.zst</code> for
+[--date YYYY-MM-DD]</code> writes <code>$AIRAC_DATA/aiploader/apac/china/&lt;date&gt;.tar.zst</code> for
 the edition in effect (the name of the folder: <code>2026-12-23</code>); <code>airac</code> is
 the cycle of <code>index.json</code> (<code>2613</code>). The manifest lists every file read,
 with its section or table and its SHA-256.</p>
