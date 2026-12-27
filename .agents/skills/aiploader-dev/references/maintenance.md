@@ -11,6 +11,7 @@ the cycle is in its manifest.
 | Country                                          | Where the editions are listed                                                               | Command                             |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------- |
 | Korea, Kazakhstan, Thailand, Malaysia, Singapore | the site (eAIP)                                                                             | `aiploader <country> editions`      |
+| Bahrain, Emirates, Oman (`docs/mid.md`: terms)   | the site (eAIP), see `countries/mid/eaips.py`                                            | `aiploader <country> editions`      |
 | European states (`docs/europe.md`)               | the site (eAIP), see `countries/europe/eaips.py`                                            | `aiploader <country> editions`      |
 | Austria, Denmark, North Macedonia, Romania | the site (PDF), see `countries/europe/pdfs.py`; Denmark: the edition online only | `aiploader <country> editions` |
 | Georgia, Germany, Spain, United Kingdom | the site (AIXM), see `countries/europe/opendata.py`; `aiploader <country> download` writes to `$AIRAC_DATA/open_aixm/` | `aiploader <country> editions` |
@@ -99,7 +100,7 @@ counts of a reference edition (`docs/<country>.md`, and the table of
 `docs/format.md`): update them when they are meant to change.
 
 For the eAIP of Asia, the airspaces left out are not printed by the command
-(they are for the European states, `<country>, left out: ...`); to see them:
+(they are for the European and Middle East states, `<country>, left out: ...`); to see them:
 
 ```python
 from aiploader.formats import eaip

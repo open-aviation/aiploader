@@ -2,7 +2,7 @@
 aiploader <country> editions | aiploader <country> routes [--date YYYY-MM-DD]
 (eAIP: korea, kazakhstan, thailand, malaysia, singapore; albania, bosnia,
 czechia, estonia, finland, hungary, iceland, kosovo, latvia, norway, poland,
-serbia, slovakia, sweden)
+serbia, slovakia, sweden; bahrain, emirates, oman)
 aiploader <country> routes [--date YYYY-MM-DD] (PDF: austria, denmark,
 north-macedonia, romania)
 aiploader <country> routes (PDF: uzbekistan, turkmenistan)
@@ -36,6 +36,7 @@ from .countries.asia import (
 from .countries.asia.china import edition as china
 from .countries.asia.japan import swim
 from .countries.europe import eaips, france, opendata, pdfs
+from .countries.mid import eaips as mid
 from .dataset import country_folder
 from .formats import aixm, eaip
 
@@ -88,6 +89,7 @@ EAIP = {
     "malaysia": malaysia,
     "singapore": singapore,
     **eaips.STATES,
+    **mid.STATES,
     **pdfs.STATES,
 }
 

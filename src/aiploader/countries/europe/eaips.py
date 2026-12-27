@@ -212,6 +212,15 @@ class State:
 
     country: str
     catalogue: Callable[[], list[Info]]
+    #: the reader of a page of ENR 2.1 or ENR 5.1 (from its content, the
+    #: points of the edition, and whether it is ENR 5.1), if not the one of
+    #: ``eaiprows``
+    airspaces: (
+        None
+        | Callable[[bytes, list[dict[str, Any]], bool], tuple[list, list[str]]]
+    ) = None
+    #: the names of the points read in ENR 4.4
+    names: str = r"[A-Z]{2,5}"
 
     def editions(self) -> list[Info]:
         """The editions on the site by effective date, one per date: the
@@ -236,7 +245,7 @@ class State:
         return found[-1]
 
     def routes(self, edition: Info) -> dict[str, Any]:
-        return read(self.country, edition)
+        return read(self, edition)
 
 
 def pages(menu: str, section: str) -> list[str]:
@@ -258,9 +267,10 @@ def pages(menu: str, section: str) -> list[str]:
     ]
 
 
-def read(country: str, edition: Info) -> dict[str, Any]:
+def read(state: State, edition: Info) -> dict[str, Any]:
     """The routes (ENR 3), navaids (ENR 4.1), points (ENR 4.4) and
     airspaces (ENR 2.1, ENR 5.1) of an edition."""
+    country = state.country
     sections = ("ENR 3", "ENR 4.1", "ENR 4.4", "ENR 2.1", "ENR 5.1")
     urls = {section: pages(edition["menu"], section) for section in sections}
     if not urls["ENR 4.4"]:
@@ -301,13 +311,17 @@ def read(country: str, edition: Info) -> dict[str, Any]:
         )
     navaids = eaip.navaid_positions(points)
     for content in contents["ENR 4.4"]:
-        points += eaip.parse_points(content, False)
+        points += eaip.parse_points(content, False, state.names)
     airspaces = []
     for section in ("ENR 2.1", "ENR 5.1"):
         for content in contents[section]:
-            found, issues = eaiprows.airspaces(
-                eaiprows.table_rows(content), navaids, section == "ENR 5.1"
-            )
+            restricted = section == "ENR 5.1"
+            if state.airspaces is not None:
+                found, issues = state.airspaces(content, points, restricted)
+            else:
+                found, issues = eaiprows.airspaces(
+                    eaiprows.table_rows(content), navaids, restricted
+                )
             airspaces += found
             problems += issues
     for problem in dict.fromkeys(problems):

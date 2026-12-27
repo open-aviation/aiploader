@@ -2,8 +2,8 @@
 
 One archive per country and edition, named after its effective date:
 ``<root>/<region>/<country>/<YYYY-MM-DD>.tar.zst``, the region being
-``eurocontrol`` (its member states and their neighbours in Europe) or a
-continent (``asia``), see ``region``. The folder is read as it is: the
+``eurocontrol`` (its member states and their neighbours in Europe), ``mid``
+(the Middle East region of ICAO) or ``asia``, see ``region``. The folder is read as it is: the
 editions available are listed from the file names, without opening them.
 
 The archive holds one JSON file per type of data, each optional:
@@ -51,7 +51,8 @@ FORMAT = 1
 TABLES = ("points", "airports", "routes", "procedures", "airspaces")
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})\.tar\.zst$")
 
-#: the countries out of the area of EUROCONTROL, by continent
+#: the countries out of the area of EUROCONTROL: Asia, and the Middle East
+#: region of ICAO (MID)
 REGIONS = {
     "asia": (
         "china",
@@ -64,6 +65,7 @@ REGIONS = {
         "turkmenistan",
         "uzbekistan",
     ),
+    "mid": ("bahrain", "emirates", "oman"),
 }
 
 

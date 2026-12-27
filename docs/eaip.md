@@ -71,4 +71,5 @@ not understood (an arc without direction or centre, two circles, limits
 `By NOTAM`, a polygon crossing itself) is skipped, not guessed. See for
 each country: [kazakhstan.md](kazakhstan.md), [korea.md](korea.md),
 [thailand.md](thailand.md), [singapore.md](singapore.md),
-[malaysia.md](malaysia.md) (not read), [europe.md](europe.md).
+[malaysia.md](malaysia.md) (not read), [mid.md](mid.md),
+[europe.md](europe.md).

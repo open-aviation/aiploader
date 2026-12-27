@@ -26,6 +26,7 @@ and [docs/standards.md](docs/standards.md) for the standards involved.
 
 | Country                              | Source                            | Access                | Content                                           |
 | ------------------------------------ | --------------------------------- | --------------------- | ------------------------------------------------- |
+| [Bahrain, Oman, United Arab Emirates](docs/mid.md) | eAIP                | automatic             | points, routes, airspaces                         |
 | [China](docs/china.md)               | eAIP (eaipchina.cn): JSON and PDF | account, by hand      | points, routes, aerodromes, procedures, airspaces |
 | [European states](docs/europe.md)    | eAIP (14 states), PDF (4 states)  | automatic             | points, routes, airspaces                         |
 | [Georgia, Germany, Spain, United Kingdom](docs/europe.md#open-data-sets-in-aixm) | AIXM 5.1 | automatic | the data set, sorted for thrust |
@@ -59,6 +60,7 @@ uv run aiploader korea routes --all      # every edition
 uv run aiploader kazakhstan routes
 uv run aiploader thailand editions       # the editions on the site
 uv run aiploader sweden routes           # and 13 other European states
+uv run aiploader oman routes             # also bahrain, emirates
 uv run aiploader romania routes          # PDF, and 3 other European states
 uv run aiploader germany download        # AIXM 5.1: also uk, spain, georgia
 uv run aiploader uzbekistan routes       # PDF: the edition online
@@ -72,7 +74,7 @@ The archives are written to the `aiploader` subfolder of the folder given by
 the `AIRAC_DATA` environment variable (the folder of all AIRAC data, one
 subfolder per source; there is no default), one per country and edition. The
 countries are sorted by region: `eurocontrol` for the states of its area,
-`asia` for the others:
+`mid` for the Middle East region of ICAO, `asia` for the others:
 
 ```text
 $AIRAC_DATA/aiploader/
@@ -82,6 +84,7 @@ $AIRAC_DATA/aiploader/
   asia/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
   asia/china/2026-12-23.tar.zst
   eurocontrol/france/2026-11-26.tar.zst
+  mid/oman/2026-11-26.tar.zst
   eurocontrol/sweden/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip

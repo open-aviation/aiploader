@@ -73,6 +73,20 @@ def degrees(d: str, m: str, s: str, hemisphere: str) -> float:
     return round(-value if hemisphere in "SW" else value, 7)
 
 
+def parse(html: bytes) -> Any:
+    """The tree of a page. A page without its encoding is in UTF-8 when it
+    may be (Oman), not in Latin-1."""
+    if b"charset" not in html[:4096].lower():
+        try:
+            html.decode("utf-8")
+        except UnicodeDecodeError:
+            pass
+        else:
+            parser = lxml.html.HTMLParser(encoding="utf-8")
+            return lxml.html.fromstring(html, parser=parser)
+    return lxml.html.fromstring(html)
+
+
 def text(element: Any) -> str:
     return " ".join(element.text_content().split())
 
@@ -180,7 +194,8 @@ def menu_pages(menu_url: str, section: str = "ENR-3") -> list[str]:
     pages = []
     for href in root.xpath("//a/@href"):
         url = urllib.parse.urljoin(menu_url, href.split("#")[0].split("?")[0])
-        if f"-{section}" in url and url not in pages:
+        # UK-ENR-3.1-en-GB.html, or without a prefix (Oman)
+        if re.search(rf"[-/]{re.escape(section)}", url) and url not in pages:
             pages.append(url)
     return pages
 
@@ -224,7 +239,13 @@ def declination(name: str) -> None | float:
     """The magnetic declination of a navaid published with its name, in
     degrees, east positive; None if not published (Thailand, Singapore:
     the column is empty)."""
-    found = list(VARIATION.finditer(name))
+    # without brackets, at the end: HAIMA DVOR/DME 1.0°E (Oman)
+    found = list(VARIATION.finditer(name)) or list(
+        re.finditer(
+            r"(?P<decl>)\b(?P<value>\d+(?:\.\d+)?)\s?[°º]\s?(?P<side>[EW])$",
+            name,
+        )
+    )
     if not found:
         return None
     # the declination of the VOR before the variation of the place
@@ -233,11 +254,14 @@ def declination(name: str) -> None | float:
     return -value if match["side"] == "W" else value
 
 
-def parse_points(html: bytes, navaids: bool) -> list[dict[str, Any]]:
+def parse_points(
+    html: bytes, navaids: bool, names: str = r"[A-Z]{2,5}"
+) -> list[dict[str, Any]]:
     """The navaids (ENR 4.1: name and type, identifier, frequency,
     coordinates) or significant points (ENR 4.4: name, coordinates) of a
-    page, from the rows having coordinates."""
-    root = without_parameters(lxml.html.fromstring(html))
+    page, from the rows having coordinates. ``names``: the names of the
+    points read."""
+    root = without_parameters(parse(html))
     result = []
     for row in root.xpath("//tbody/tr"):
         if deleted(row):
@@ -268,9 +292,7 @@ def parse_points(html: bytes, navaids: bool) -> list[dict[str, Any]]:
                 entry["declination"] = value
         else:
             name = cells[0].split()[0] if cells[0] else ""
-            if not re.fullmatch(r"[A-Z]{2,5}", name) or re.fullmatch(
-                KIND, name
-            ):
+            if not re.fullmatch(names, name) or re.fullmatch(KIND, name):
                 continue
             entry |= {"name": name, "kind": "waypoint"}
         result.append(entry)

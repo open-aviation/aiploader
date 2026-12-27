@@ -38,7 +38,7 @@ Download into a scratch folder (never into the repository):
 | Source                                                             | Start from                                                              |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
 | eAIP, history page linking `<date>[-AIRAC]/html/index-<lang>.html` | `countries/asia/thailand.py`, `malaysia.py` (`eaip.Site`)               |
-| eAIP listing its editions otherwise                                | `countries/asia/korea.py`, `kazakhstan.py`, `singapore.py`              |
+| eAIP listing its editions otherwise                                | `countries/asia/korea.py`, `kazakhstan.py`, `singapore.py`; `countries/mid/eaips.py` |
 | PDF with a text layer                                              | `countries/asia/uzbekistan.py`, `turkmenistan.py` (`pdfsource.edition`) |
 | PDF with tables whose columns are not aligned in the text | `countries/europe/pdfs.py` (`formats/pdftables.py`) |
 | AIXM 5.1 open to everyone | `countries/europe/opendata.py` (`formats/aixm.py`) |

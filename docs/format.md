@@ -10,6 +10,7 @@ $AIRAC_DATA/aiploader/
   asia/thailand/2024-06-13.tar.zst
   asia/thailand/2026-11-26.tar.zst
   eurocontrol/sweden/2026-11-26.tar.zst
+  mid/oman/2026-11-26.tar.zst
   …
 ```
 
@@ -43,6 +44,9 @@ Content in December 2026:
 | Malaysia | 2026-05-19, 2026-11-03 | 757 | | 131 | | not read |
 | China | 2026-12-23 (7 aerodromes) | 2569 | 7 | 648 | 983 (498 SID, 221 STAR, 162 APPROACH, 102 HOLDING) | 735 (792 volumes) |
 | Singapore | 2026-12-10, 2026-12-24 | 269 | | 66 | | 24 (28 volumes) |
+| Bahrain | 2026-11-26 | 115 | | 30 | | 14 (15 volumes) |
+| Oman | 2026-11-26 | 272 | | 71 | | 93 (108 volumes) |
+| United Arab Emirates | 2026-11-26 | 746 | | 56 | | 78 (112 volumes) |
 | Albania | 2026-11-26 | 35 | | 17 | | 8 |
 | Bosnia and Herzegovina | 2026-11-26 | 112 | | 25 | | 40 |
 | Czechia | 2026-12-24 | 168 | | 33 | | 53 (81 volumes) |

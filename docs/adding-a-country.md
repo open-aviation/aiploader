@@ -59,6 +59,7 @@ functions, `editions()`, `in_effect(when)` and `routes(edition)`. Another
 layout lists its editions itself and calls `eaip.routes_of_menu`
 (`kazakhstan.py`, `singapore.py`). The European states are in one module,
 `europe/eaips.py`: a function listing the editions, and an entry in `STATES`.
+`mid/eaips.py` does the same, with its own reader of airspaces.
 
 An AIP in PDF has a function `edition()` calling `pdfsource.edition` with
 the URLs of the pages of ENR 3, the index, and a reader of the text of each

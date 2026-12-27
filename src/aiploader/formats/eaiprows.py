@@ -33,7 +33,7 @@ def table_rows(html: bytes) -> list[Row]:
     once: the editor of IDS AirNav nests tables in the cells. A row holding
     the tables of its cells (a line of text per nested row) is read as one
     row; a row holding a whole table is left for the rows of that table."""
-    root = eaip.without_parameters(lxml.html.fromstring(html))
+    root = eaip.without_parameters(eaip.parse(html))
     for element in root.xpath(
         '//*[contains(@class, "AmdtDeleted")] | //del | //script | //style'
     ):
@@ -74,6 +74,8 @@ ROUTE = re.compile(r"^([KUST]?[A-Z]\d{1,3}[A-Z]?)(?=$|\s|\()")
 SPECIFICATION = re.compile(r"\b(RNAV|RNP)\s*(\d+(?:\.\d+)?)\b")
 #: the symbols of the reporting points
 SYMBOLS = re.compile(r"[^\w\s()/.°º,:;*+-]")
+#: a note under the route, which may give the coordinates of a holding
+REMARKS = re.compile(r"^(?:Route|Point/Segment) Remarks\b", re.IGNORECASE)
 FIR_BOUNDARY = re.compile(
     r"\bFIR(?:/UIR)?\s+(?:BDRY|BOUNDARY)\b", re.IGNORECASE
 )
@@ -88,6 +90,11 @@ def _label(text: str) -> None | tuple[str, str]:
     if kind is not None:
         after = re.findall(r"\b[A-Z]{2,3}\b", text[kind.end() :])
         after = [w for w in after if not re.fullmatch(f"{eaip.KIND}|MKR", w)]
+        # or before it, alone: MCT DVOR/DME (Oman)
+        if not after and re.fullmatch(
+            r"[A-Z]{3}", before := text[: kind.start()].strip()
+        ):
+            after = [before]
         if len(set(after)) != 1:
             return None
         name = kind[0].replace("/", "")
@@ -126,7 +133,7 @@ def routes(rows: list[Row]) -> tuple[list[dict[str, Any]], list[str]]:
                     "".join(m) for m in SPECIFICATION.findall(line)
                 }
             continue
-        if current is None:
+        if current is None or REMARKS.match(line):
             continue
         before = SYMBOLS.sub("", line[: position.start()]).strip()
         label = _label(before or previous)
