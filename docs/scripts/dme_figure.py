@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from aiploader.countries.asia import singapore
+from aiploader.countries.apac import singapore
 from aiploader.formats import dme, freetext
 
 #: ENR 4.1 of Singapore: SINJON and PAPA UNIFORM DVOR/DME

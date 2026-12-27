@@ -29,9 +29,10 @@ France for AIXM 4.5, China or Japan for files downloaded by hand.
 
 ## Write the reader
 
-The code of a country goes in `src/aiploader/countries/<continent>/<country>.py`,
-or in a package `src/aiploader/countries/<continent>/<country>/` when it is
-large (`asia/japan/`, `asia/china/`). Its docstring says who publishes the
+The code of a country goes in `src/aiploader/countries/<region>/<country>.py`,
+or in a package `src/aiploader/countries/<region>/<country>/` when it is
+large (`apac/japan/`, `apac/china/`). The region is `europe` for the states of
+the area of EUROCONTROL, else the one of ICAO (`apac`, `eur`, `mid`). Its docstring says who publishes the
 AIP, where, with or without registration, and what is read.
 
 Reuse the readers of `src/aiploader/formats/`:
@@ -52,7 +53,7 @@ Reuse the readers of `src/aiploader/formats/`:
 
 An eAIP whose history page links each edition as
 `<date>[-AIRAC]/html/index-<language>.html` is a `Site` (see
-`countries/asia/thailand.py`, `malaysia.py`): the country, the history
+`countries/apac/thailand.py`, `malaysia.py`): the country, the history
 page, the base URL, the menu, the language, the sections of the airspaces
 read and, if needed, a reader of their rows. The module has three
 functions, `editions()`, `in_effect(when)` and `routes(edition)`. Another
@@ -68,7 +69,7 @@ in PDF are in `europe/pdfs.py`, with an entry in `STATES`, as for the eAIP.
 A data set in AIXM 5.1 is an entry in `DATASETS` of `europe/opendata.py`.
 
 Other sources build an `Edition` of `src/aiploader/dataset.py` themselves
-(`europe/france.py`, `asia/japan/swim.py`, `asia/china/edition.py`):
+(`europe/france.py`, `apac/japan/swim.py`, `apac/china/edition.py`):
 
 - `Edition(country, effective, airac, edition, sources, extraction)`, the
   effective date as `YYYY-MM-DD`, the sources with their SHA-256 (`sha256`);

@@ -18,7 +18,7 @@ as published (6 NM).
 
 ## ENR 2.1: FIR, sectors of Singapore ACC, TMA Tanjungpinang
 
-Read by `aiploader.countries.asia.singapore.enr21` (the name of each
+Read by `aiploader.countries.apac.singapore.enr21` (the name of each
 airspace is in a row alone, its limits on the lines of the lateral
 limits):
 

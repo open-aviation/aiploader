@@ -20,8 +20,8 @@ thrust is given the folder of the archives, by convention
 latest edition effective at or before that date, else the earliest one
 (as `aiploader.dataset.at`, see [format.md](format.md#reading-a-folder)).
 
-The first level of folders is the region (`asia/`, `eurocontrol/`,
-`mid/`): thrust and traffic ignore its name, and read a country right under the root too. This
+The first level of folders is the region (`apac/`, `eur/`,
+`eurocontrol/`, `mid/`): thrust and traffic ignore its name, and read a country right under the root too. This
 needs a version of thrust after 0.4.0, which only finds a country right under
 the root, and a version of traffic after 2.6.4, which does not read these
 archives.

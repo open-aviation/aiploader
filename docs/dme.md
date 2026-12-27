@@ -63,7 +63,7 @@ the FIR boundary.
 
 Drawn by [scripts/dme_figure.py](scripts/dme_figure.py) (`uv run python
 docs/scripts/dme_figure.py`) from the text above, read by
-`aiploader.countries.asia.singapore.enr21` as in the archive, each panel
+`aiploader.countries.apac.singapore.enr21` as in the archive, each panel
 in the projection of its station (north up). The arc of 50 DME SJ goes
 from 280° to 310° (true) of SJ, clockwise; the three areas of Sector 1
 share its outline exactly (their areas add up to the sector's within

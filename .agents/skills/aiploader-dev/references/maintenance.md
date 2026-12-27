@@ -16,8 +16,8 @@ the cycle is in its manifest.
 | Austria, Denmark, North Macedonia, Romania | the site (PDF), see `countries/europe/pdfs.py`; Denmark: the edition online only | `aiploader <country> editions` |
 | Georgia, Germany, Spain, United Kingdom | the site (AIXM), see `countries/europe/opendata.py`; `aiploader <country> download` writes to `$AIRAC_DATA/open_aixm/` | `aiploader <country> editions` |
 | Uzbekistan, Turkmenistan                         | the site: the edition online only, its effective date the latest date printed on the pages  | none: `routes` takes what is online |
-| Japan                                            | folders downloaded by hand, `$AIRAC_DATA/aiploader/asia/japan/swim/<YYYYMMDD>/`                  | `ls` the folder                     |
-| China                                            | folders saved by `aiploader china script`, `$AIRAC_DATA/aiploader/asia/china/eaip/<YYYY-MM-DD>/` | `aiploader china editions`          |
+| Japan                                            | folders downloaded by hand, `$AIRAC_DATA/aiploader/apac/japan/swim/<YYYYMMDD>/`                  | `ls` the folder                     |
+| China                                            | folders saved by `aiploader china script`, `$AIRAC_DATA/aiploader/apac/china/eaip/<YYYY-MM-DD>/` | `aiploader china editions`          |
 | France                                           | exports of the SIA, `$AIRAC_DATA/sia_france/<YYYYMMDD>/`                                    | `aiploader france editions`         |
 
 The archives built so far: `ls $AIRAC_DATA/aiploader/*/*/` (only the
@@ -99,7 +99,7 @@ broken by a change of the source. The page of each country gives the
 counts of a reference edition (`docs/<country>.md`, and the table of
 `docs/format.md`): update them when they are meant to change.
 
-For the eAIP of Asia, the airspaces left out are not printed by the command
+For the eAIP of `apac` and Kazakhstan, the airspaces left out are not printed by the command
 (they are for the European and Middle East states, `<country>, left out: ...`); to see them:
 
 ```python

@@ -3,8 +3,8 @@ from pathlib import Path
 
 from pitot.airac import airac_cycle
 
-from aiploader.countries.asia.japan.parse import constraint, designator, parse
-from aiploader.countries.asia.japan.swim import coded
+from aiploader.countries.apac.japan.parse import constraint, designator, parse
+from aiploader.countries.apac.japan.swim import coded
 
 PAGES = json.loads(
     (Path(__file__).parent / "data" / "rjtt-pages.json").read_text()

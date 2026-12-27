@@ -80,7 +80,7 @@ def airspaces(
     archive: zipfile.ZipFile, layer: Any
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """The airspaces of the shapefiles of an archive (``layer`` reads a
-    layer, ``aiploader.countries.asia.japan.swim.layer``), and the number
+    layer, ``aiploader.countries.apac.japan.swim.layer``), and the number
     of records skipped, by reason."""
     found: dict[tuple[str, str], dict[str, Any]] = {}
     skipped: dict[str, int] = {}

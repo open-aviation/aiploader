@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from aiploader.countries.asia.china import edition as china
+from aiploader.countries.apac.china import edition as china
 from aiploader.countries.europe import france
 
 AIRAC_DATA = Path(os.environ.get("AIRAC_DATA") or "/nonexistent").expanduser()

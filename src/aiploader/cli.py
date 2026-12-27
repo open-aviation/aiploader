@@ -24,17 +24,10 @@ from pathlib import Path
 
 from pitot.airac import airac_cycle
 
-from .countries.asia import (
-    kazakhstan,
-    korea,
-    malaysia,
-    singapore,
-    thailand,
-    turkmenistan,
-    uzbekistan,
-)
-from .countries.asia.china import edition as china
-from .countries.asia.japan import swim
+from .countries.apac import korea, malaysia, singapore, thailand
+from .countries.apac.china import edition as china
+from .countries.apac.japan import swim
+from .countries.eur import kazakhstan, turkmenistan, uzbekistan
 from .countries.europe import eaips, france, opendata, pdfs
 from .countries.mid import eaips as mid
 from .dataset import country_folder
@@ -53,7 +46,7 @@ def xdg(variable: str, default: str) -> Path:
 AIRAC_DATA = os.environ.get("AIRAC_DATA")
 ROOT = Path(AIRAC_DATA or ".").expanduser() / "aiploader"
 #: the files downloaded by hand from the SWIM portal of Japan, one folder per
-#: edition (<root>/asia/japan/swim/20261126/), next to the archives they give
+#: edition (<root>/apac/japan/swim/20261126/), next to the archives they give
 JAPAN_SOURCES = country_folder(ROOT, "japan") / "swim"
 #: the words of the PDF of Japan, extracted once (pdfplumber takes about a
 #: minute per 300 pages): $XDG_CACHE_HOME/aiploader/japan
@@ -64,7 +57,7 @@ _log = logging.getLogger("aiploader")
 
 def build_japan(editions: list[str]) -> None:
     """The AIP of Japan downloaded from the SWIM portal, as
-    <root>/asia/japan/<date>.tar.zst: each edition folder of JAPAN_SOURCES (all
+    <root>/apac/japan/<date>.tar.zst: each edition folder of JAPAN_SOURCES (all
     by default)."""
     folders = sorted(p for p in JAPAN_SOURCES.glob("[0-9]" * 8) if p.is_dir())
     for folder in folders:
@@ -209,13 +202,13 @@ def build_france(dates: list[str]) -> None:
 
 
 #: the files of the eAIP of China, saved by hand from a logged-in browser,
-#: one folder per edition: <root>/asia/china/eaip/2026-12-23/ZBTJ/index.json
+#: one folder per edition: <root>/apac/china/eaip/2026-12-23/ZBTJ/index.json
 CHINA_SOURCES = ROOT
 
 
 def build_china(dates: list[str]) -> None:
     """The aerodromes, points, procedures and airspaces of the eAIP of
-    China downloaded, as <root>/asia/china/<date>.tar.zst: the edition in effect
+    China downloaded, as <root>/apac/china/<date>.tar.zst: the edition in effect
     today, or at each date."""
     available = china.editions(CHINA_SOURCES)
     if not available:

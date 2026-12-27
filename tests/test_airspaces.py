@@ -3,8 +3,8 @@ import zipfile
 
 import shapefile
 
-from aiploader.countries.asia.japan import swim
-from aiploader.countries.asia.japan.airspaces import airspaces as japan
+from aiploader.countries.apac.japan import swim
+from aiploader.countries.apac.japan.airspaces import airspaces as japan
 from aiploader.formats import airspace, eaip, freetext, pdfairspaces
 
 

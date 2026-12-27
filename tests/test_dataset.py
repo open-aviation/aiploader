@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from aiploader.countries.asia.japan.swim import chains
+from aiploader.countries.apac.japan.swim import chains
 from aiploader.dataset import Edition, at, editions, read
 
 
@@ -64,18 +64,22 @@ def test_regions(tmp_path: Path) -> None:
         e.point("AAA", "waypoint", 1.0, 1.0)
         return e.write(tmp_path)
 
-    asia = write("korea")
+    apac = write("korea")
     europe = write("sweden")
-    assert asia == tmp_path / "asia" / "korea" / "2026-11-26.tar.zst"
+    assert write("kazakhstan").parent.parent == tmp_path / "eur"
+    assert write("oman").parent.parent == tmp_path / "mid"
+    assert apac == tmp_path / "apac" / "korea" / "2026-11-26.tar.zst"
     assert europe.parent == tmp_path / "eurocontrol" / "sweden"
     # a link at the place of the former layout is not a second edition
-    (tmp_path / "korea").symlink_to("asia/korea")
+    (tmp_path / "korea").symlink_to("apac/korea")
     # a country still in the former layout is read
     (tmp_path / "test").mkdir()
-    (tmp_path / "test" / "2026-11-26.tar.zst").write_bytes(asia.read_bytes())
+    (tmp_path / "test" / "2026-11-26.tar.zst").write_bytes(apac.read_bytes())
     found = editions(tmp_path)
     assert {k: len(v) for k, v in found.items()} == {
+        "kazakhstan": 1,
         "korea": 1,
+        "oman": 1,
         "sweden": 1,
         "test": 1,
     }

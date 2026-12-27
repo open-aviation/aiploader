@@ -3,10 +3,10 @@
 The site needs an account (see docs/china.md): the files of an edition are
 saved from a logged-in browser into a folder per effective date::
 
-    <root>/asia/china/eaip/2026-12-23/index.json  the entries of the tree
-    <root>/asia/china/eaip/2026-12-23/<ICAO>/pdf/<hash>.pdf  AD 2, charts
-    <root>/asia/china/eaip/2026-12-23/<ICAO>/aoi.js  AD 2 as JSON
-    <root>/asia/china/eaip/2026-12-23/national/<hash>.js  national tables
+    <root>/apac/china/eaip/2026-12-23/index.json  the entries of the tree
+    <root>/apac/china/eaip/2026-12-23/<ICAO>/pdf/<hash>.pdf  AD 2, charts
+    <root>/apac/china/eaip/2026-12-23/<ICAO>/aoi.js  AD 2 as JSON
+    <root>/apac/china/eaip/2026-12-23/national/<hash>.js  national tables
 
 ``index.json`` has the cycle (``airac``), the package (``package``,
 ``EAIP2026-13.V3.1``), the entries of each aerodrome (``airports``:
@@ -18,12 +18,12 @@ tables in ``<ICAO>/data/``, the AD 2 JSON in
 ``<ICAO>/eaipchina_<ICAO>_AOI.js``).
 
 Read: the aerodrome, its runways, navaids and ATS airspaces (the AD 2 JSON,
-``aiploader.countries.asia.china.aoi``; else the AD 2 text,
-``aiploader.countries.asia.china.aerodrome``), its waypoints and procedures
+``aiploader.countries.apac.china.aoi``; else the AD 2 text,
+``aiploader.countries.apac.china.aerodrome``), its waypoints and procedures
 (waypoint list and database coding tables,
-``aiploader.countries.asia.china.coding``), the navaids, significant
+``aiploader.countries.apac.china.coding``), the navaids, significant
 points, ATS routes, airspaces and prohibited, restricted and danger areas
-of the national tables (``aiploader.countries.asia.china.national``).
+of the national tables (``aiploader.countries.apac.china.national``).
 """
 
 from __future__ import annotations
@@ -129,7 +129,7 @@ def layout(folder: Path) -> Layout:
 
 
 def edition(folder: Path) -> Edition:
-    """The edition of a folder ``<root>/asia/china/eaip/<YYYY-MM-DD>``."""
+    """The edition of a folder ``<root>/apac/china/eaip/<YYYY-MM-DD>``."""
     files = layout(folder)
     if not files.aerodromes and not files.national:
         raise FileNotFoundError(f"{folder}: no index.json")

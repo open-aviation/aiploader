@@ -74,18 +74,20 @@ The archives are written to the `aiploader` subfolder of the folder given by
 the `AIRAC_DATA` environment variable (the folder of all AIRAC data, one
 subfolder per source; there is no default), one per country and edition. The
 countries are sorted by region: `eurocontrol` for the states of its area,
-`mid` for the Middle East region of ICAO, `asia` for the others:
+else the region of ICAO: `apac` (Asia and Pacific), `eur` (Europe, with Central
+Asia: Kazakhstan, Turkmenistan and Uzbekistan) or `mid` (Middle East):
 
 ```text
 $AIRAC_DATA/aiploader/
-  asia/japan/2026-11-26.tar.zst
-  asia/japan/swim/20261126/...     files of the SWIM portal, by hand
-  asia/korea/2026-12-10.tar.zst
-  asia/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
-  asia/china/2026-12-23.tar.zst
+  apac/japan/2026-11-26.tar.zst
+  apac/japan/swim/20261126/...     files of the SWIM portal, by hand
+  apac/korea/2026-12-10.tar.zst
+  apac/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
+  apac/china/2026-12-23.tar.zst
+  eur/kazakhstan/2026-11-26.tar.zst
   eurocontrol/france/2026-11-26.tar.zst
-  mid/oman/2026-11-26.tar.zst
   eurocontrol/sweden/2026-11-26.tar.zst
+  mid/oman/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
 $AIRAC_DATA/open_aixm/germany/AIRAC_2613/   AIXM 5.1, a zip per feature

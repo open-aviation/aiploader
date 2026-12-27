@@ -4,7 +4,7 @@ import pytest
 import shapely
 from pyproj import Geod
 
-from aiploader.countries.asia import singapore
+from aiploader.countries.apac import singapore
 from aiploader.formats import dme, eaip, freetext
 from aiploader.formats.airspace import point, polygon, simple
 
