@@ -750,6 +750,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../mid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Middle East states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../singapore/" class="md-nav__link">
         
   
@@ -1203,7 +1230,8 @@ read and, if needed, a reader of their rows. The module has three
 functions, <code>editions()</code>, <code>in_effect(when)</code> and <code>routes(edition)</code>. Another
 layout lists its editions itself and calls <code>eaip.routes_of_menu</code>
 (<code>kazakhstan.py</code>, <code>singapore.py</code>). The European states are in one module,
-<code>europe/eaips.py</code>: a function listing the editions, and an entry in <code>STATES</code>.</p>
+<code>europe/eaips.py</code>: a function listing the editions, and an entry in <code>STATES</code>.
+<code>mid/eaips.py</code> does the same, with its own reader of airspaces.</p>
 <p>An AIP in PDF has a function <code>edition()</code> calling <code>pdfsource.edition</code> with
 the URLs of the pages of ENR 3, the index, and a reader of the text of each
 page of airspaces (<code>uzbekistan.py</code>, <code>turkmenistan.py</code>). The European states

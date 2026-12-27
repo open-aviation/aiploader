@@ -852,6 +852,33 @@
   
   
     <li class="md-nav__item">
+      <a href="./mid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Middle East states
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./singapore/" class="md-nav__link">
         
   
@@ -1141,6 +1168,12 @@ and <a href="standards/">docs/standards.md</a> for the standards involved.</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="mid/">Bahrain, Oman, United Arab Emirates</a></td>
+<td>eAIP</td>
+<td>automatic</td>
+<td>points, routes, airspaces</td>
+</tr>
+<tr>
 <td><a href="china/">China</a></td>
 <td>eAIP (eaipchina.cn): JSON and PDF</td>
 <td>account, by hand</td>
@@ -1230,6 +1263,7 @@ uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> <
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>kazakhstan<span class="w"> </span>routes
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>thailand<span class="w"> </span>editions<span class="w">       </span><span class="c1"># the editions on the site</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>sweden<span class="w"> </span>routes<span class="w">           </span><span class="c1"># and 13 other European states</span>
+uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>oman<span class="w"> </span>routes<span class="w">             </span><span class="c1"># also bahrain, emirates</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>romania<span class="w"> </span>routes<span class="w">          </span><span class="c1"># PDF, and 3 other European states</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>germany<span class="w"> </span>download<span class="w">        </span><span class="c1"># AIXM 5.1: also uk, spain, georgia</span>
 uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> </span>uzbekistan<span class="w"> </span>routes<span class="w">       </span><span class="c1"># PDF: the edition online</span>
@@ -1241,7 +1275,7 @@ uv<span class="w"> </span>run<span class="w"> </span>aiploader<span class="w"> <
 the <code>AIRAC_DATA</code> environment variable (the folder of all AIRAC data, one
 subfolder per source; there is no default), one per country and edition. The
 countries are sorted by region: <code>eurocontrol</code> for the states of its area,
-<code>asia</code> for the others:</p>
+<code>mid</code> for the Middle East region of ICAO, <code>asia</code> for the others:</p>
 <div class="highlight"><pre><span></span><code>$AIRAC_DATA/aiploader/
   asia/japan/2026-11-26.tar.zst
   asia/japan/swim/20261126/...     files of the SWIM portal, by hand
@@ -1249,6 +1283,7 @@ countries are sorted by region: <code>eurocontrol</code> for the states of its a
   asia/china/eaip/2026-12-23/...   files of the eAIP of China, by hand
   asia/china/2026-12-23.tar.zst
   eurocontrol/france/2026-11-26.tar.zst
+  mid/oman/2026-11-26.tar.zst
   eurocontrol/sweden/2026-11-26.tar.zst
   ...
 $AIRAC_DATA/sia_france/20261126/export_xml_bd_sia_2026-11-26-v03.zip
