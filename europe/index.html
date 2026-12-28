@@ -1380,6 +1380,12 @@ routes</code> reads the one in effect (see <a href="../eaip/">eaip.md</a>).</p>
 <td>IDS AirNav</td>
 </tr>
 <tr>
+<td><a href="https://www.airnav.ie/air-traffic-management/aeronautical-information-management">Ireland</a></td>
+<td><code>ireland</code></td>
+<td>9, from May 2026 to January 2027</td>
+<td>EUROCONTROL</td>
+</tr>
+<tr>
 <td><a href="https://kans-ks.org/eAIP/default.html">Kosovo</a></td>
 <td><code>kosovo</code></td>
 <td>31, since October 2023</td>
@@ -1509,6 +1515,15 @@ routes</code> reads the one in effect (see <a href="../eaip/">eaip.md</a>).</p>
 <td>0</td>
 </tr>
 <tr>
+<td>Ireland</td>
+<td>2026-11-26</td>
+<td>184</td>
+<td>10</td>
+<td>19</td>
+<td>58</td>
+<td>0</td>
+</tr>
+<tr>
 <td>Kosovo</td>
 <td>2026-12-24</td>
 <td>6</td>
@@ -1576,6 +1591,17 @@ routes</code> reads the one in effect (see <a href="../eaip/">eaip.md</a>).</p>
 <p>The eAIP of Hungary and Kosovo give no ATS route in ENR 3. An <code>approximate</code>
 volume follows a state border published by its name only, drawn as a straight
 line.</p>
+<p>Ireland gives most arcs with a radius and a centre, but without a
+direction (<code>arc 10NM radius centre 532621N 0061508W</code>).
+<code>aiploader.formats.arcs</code> finds it:</p>
+<ul>
+<li>a published direction is always kept;</li>
+<li>else the arc is the shorter one;</li>
+<li>the longer one is taken only if the shorter one gives a polygon crossing
+  itself or out of the FIR. There are two: a part of the <code>DUBLIN
+  CTA</code> (from 2500 ft) and the <code>SHANNON CTA (DONEGAL)</code>;</li>
+<li>an arc whose ends are not at its radius is left out with its volume.</li>
+</ul>
 <h3 id="what-is-left-out">What is left out<a class="headerlink" href="#what-is-left-out" title="Permanent link">&para;</a></h3>
 <p>What is not understood is left out, and the command prints it. On the
 editions above:</p>
@@ -1595,6 +1621,9 @@ editions above:</p>
   their CTR. No airspace of ENR 2.1 is read.</li>
 <li>Czechia, 6, and Latvia, 6: airspaces excluding another one (the TMA of
   RIGA), or without a name or limits.</li>
+<li>Ireland, 2: two volumes of the <code>SHANNON CTA (SHANNON)</code>, from 2500 ft and
+  from 3500 ft. The first one has a whole circle between two points, the
+  second one an arc and its end in the wrong order.</li>
 <li>Slovakia, 4: arcs around an aerodrome reference point (<code>BRATISLAVA TMA 1</code>,
   <code>PIEŠŤANY TMA 1</code>), an area excluding another one, one crossing itself.</li>
 <li>Hungary, 2, Finland, 2, Estonia, 1, Kosovo, 1: polygons crossing
@@ -1608,6 +1637,15 @@ editions above:</p>
 consecutive there too. The differences looked at in the pages
 (Norway, Serbia) are in the publication itself: a point of the data set is not
 in the eAIP, or the reverse. The airspaces were not compared one by one.</p>
+<p>Ireland was compared with the cycle 2613:</p>
+<ul>
+<li>all the points are in the data set (184), and all the segments
+  are consecutive there too (31);</li>
+<li>one position differs, the NDB <code>GMN</code> (0.3 NM);</li>
+<li>the danger areas are the same, within 4 % for <code>EID1</code>. So are the
+  FIR and 8 volumes of the <code>SHANNON CTA</code>, within 1 %. No two volumes of the
+  CTA overlap. The data set does not have the prohibited and restricted areas.</li>
+</ul>
 <h2 id="open-aip-in-pdf-read-by-aiploader">Open AIP in PDF, read by aiploader<a class="headerlink" href="#open-aip-in-pdf-read-by-aiploader" title="Permanent link">&para;</a></h2>
 <p>The commands are the same as for the eAIP. The tables are read from the
 position of the words in the PDF, see <a href="../pdf/#tables-read-by-position">pdf.md</a>.</p>
@@ -1713,16 +1751,12 @@ left out: one of the two pages has a misprint.</p>
 </thead>
 <tbody>
 <tr>
-<td>Ireland</td>
-<td><a href="https://www.airnav.ie/air-traffic-management/aeronautical-information-management/aip-package">open page</a>; no AIP readable by a program was found</td>
-</tr>
-<tr>
 <td>Moldova</td>
 <td><a href="https://aim.moldatsa.md/">application</a>: the eAIP needs a login; the page of the data catalogue only has spreadsheets of requirements</td>
 </tr>
 <tr>
 <td>Armenia</td>
-<td><a href="https://armats.am/">armats.am</a>; its eAIP page gives an error</td>
+<td><a href="https://armats.am/en/category/eaip/">open eAIP</a> in the EUROCONTROL format; the site stopped answering, to be tried again</td>
 </tr>
 <tr>
 <td>Croatia</td>
