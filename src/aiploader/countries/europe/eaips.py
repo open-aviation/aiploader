@@ -29,6 +29,8 @@ from typing import Any
 
 from aiploader.formats import airspace, eaip, eaiprows
 
+from . import ireland
+
 _log = logging.getLogger("aiploader")
 
 Info = dict[str, Any]
@@ -357,6 +359,11 @@ STATES = {
     "finland": State("Finland", lambda: ids("https://www.ais.fi/eaip/")),
     "hungary": State("Hungary", _hungary),
     "iceland": State("Iceland", lambda: ids("https://eaip.isavia.is/")),
+    "ireland": State(
+        "Ireland",
+        lambda: ireland.editions(_links(ireland.INDEX)),
+        ireland.airspaces,
+    ),
     "kosovo": State(
         "Kosovo", lambda: ids("https://kans-ks.org/eAIP/default.html")
     ),

@@ -75,6 +75,7 @@ routes` reads the one in effect (see [eaip.md](eaip.md)).
 | [Finland](https://www.ais.fi/eaip/) | `finland` | 26, since December 2022 | IDS AirNav |
 | [Hungary](https://ais.hungarocontrol.hu/aip/) | `hungary` | previous, in effect, next | EUROCONTROL |
 | [Iceland](https://eaip.isavia.is/) | `iceland` | in effect, next | IDS AirNav |
+| [Ireland](https://www.airnav.ie/air-traffic-management/aeronautical-information-management) | `ireland` | 9, from May 2026 to January 2027 | EUROCONTROL |
 | [Kosovo](https://kans-ks.org/eAIP/default.html) | `kosovo` | 31, since October 2023 | IDS AirNav |
 | [Latvia](https://ais.lgs.lv/aiseaip) | `latvia` | in effect, next | EUROCONTROL |
 | [Norway](https://aim-prod.avinor.no/no/AIP/) | `norway` | in effect only | EUROCONTROL |
@@ -101,6 +102,7 @@ Content of the editions in effect on 26 December 2026:
 | Finland | 2026-12-24 | 325 | 28 | 305 | 306 | 6 |
 | Hungary | 2026-11-26 | 132 | 0 | 49 | 64 | 4 |
 | Iceland | 2026-11-26 | 316 | 31 | 2 | 2 | 0 |
+| Ireland | 2026-11-26 | 184 | 10 | 19 | 58 | 0 |
 | Kosovo | 2026-12-24 | 6 | 0 | 23 | 27 | 1 |
 | Latvia | 2026-11-26 | 94 | 53 | 140 | 140 | 40 |
 | Norway | 2026-11-26 | 2373 | 150 | 164 | 164 | 8 |
@@ -112,6 +114,17 @@ Content of the editions in effect on 26 December 2026:
 The eAIP of Hungary and Kosovo give no ATS route in ENR 3. An `approximate`
 volume follows a state border published by its name only, drawn as a straight
 line.
+
+Ireland gives most arcs with a radius and a centre, but without a
+direction (`arc 10NM radius centre 532621N 0061508W`).
+`aiploader.formats.arcs` finds it:
+
+- a published direction is always kept;
+- else the arc is the shorter one;
+- the longer one is taken only if the shorter one gives a polygon crossing
+  itself or out of the FIR. There are two: a part of the `DUBLIN
+  CTA` (from 2500 ft) and the `SHANNON CTA (DONEGAL)`;
+- an arc whose ends are not at its radius is left out with its volume.
 
 ### What is left out
 
@@ -133,6 +146,9 @@ editions above:
   their CTR. No airspace of ENR 2.1 is read.
 - Czechia, 6, and Latvia, 6: airspaces excluding another one (the TMA of
   RIGA), or without a name or limits.
+- Ireland, 2: two volumes of the `SHANNON CTA (SHANNON)`, from 2500 ft and
+  from 3500 ft. The first one has a whole circle between two points, the
+  second one an arc and its end in the wrong order.
 - Slovakia, 4: arcs around an aerodrome reference point (`BRATISLAVA TMA 1`,
   `PIEŠŤANY TMA 1`), an area excluding another one, one crossing itself.
 - Hungary, 2, Finland, 2, Estonia, 1, Kosovo, 1: polygons crossing
@@ -148,6 +164,15 @@ The points and routes were compared with the AIRAC data set of EUROCONTROL
 consecutive there too. The differences looked at in the pages
 (Norway, Serbia) are in the publication itself: a point of the data set is not
 in the eAIP, or the reverse. The airspaces were not compared one by one.
+
+Ireland was compared with the cycle 2613:
+
+- all the points are in the data set (184), and all the segments
+  are consecutive there too (31);
+- one position differs, the NDB `GMN` (0.3 NM);
+- the danger areas are the same, within 4 % for `EID1`. So are the
+  FIR and 8 volumes of the `SHANNON CTA`, within 1 %. No two volumes of the
+  CTA overlap. The data set does not have the prohibited and restricted areas.
 
 ## Open AIP in PDF, read by aiploader
 
@@ -196,9 +221,8 @@ Checks against the data set of EUROCONTROL (cycle 2612):
 
 | State | What was found |
 | --- | --- |
-| Ireland | [open page](https://www.airnav.ie/air-traffic-management/aeronautical-information-management/aip-package); no AIP readable by a program was found |
 | Moldova | [application](https://aim.moldatsa.md/): the eAIP needs a login; the page of the data catalogue only has spreadsheets of requirements |
-| Armenia | [armats.am](https://armats.am/); its eAIP page gives an error |
+| Armenia | [open eAIP](https://armats.am/en/category/eaip/) in the EUROCONTROL format; the site stopped answering, to be tried again |
 | Croatia | the AIP is behind a [login](https://ib.crocontrol.hr/aes/login.jsp) |
 | Türkiye | the page of the AIP leads to a login |
 | Ukraine | login |

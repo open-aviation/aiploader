@@ -1,9 +1,10 @@
 """The eAIP of European states, on invented pages."""
 
 import pytest
+from shapely import Polygon
 
-from aiploader.countries.europe import eaips
-from aiploader.formats import eaip, eaiprows
+from aiploader.countries.europe import eaips, ireland
+from aiploader.formats import arcs, eaip, eaiprows, freetext
 
 SQUARE = (
     "500000N 0100000E - 500000N 0110000E - 510000N 0110000E - 500000N 0100000E"
@@ -227,3 +228,112 @@ def test_pages(monkeypatch: pytest.MonkeyPatch) -> None:
         "https://example.org/a/eAIP/XX-ENR 4.1-en-GB.html",
         "https://example.org/a/eAIP/ENR 4.1.2-en-GB.html",
     ]
+
+
+CENTRE = "500000N 0100000E"
+NORTH, EAST = "501000N 0100000E", "500000N 0101534E"
+SOUTH, WEST = "495000N 0100000E", "500000N 0094426E"
+
+
+@pytest.mark.parametrize(
+    ("text", "ways"),
+    [
+        # without direction: the shorter one
+        (f"{NORTH}, arc 10NM radius centre {CENTRE}, {EAST}", ["clockwise"]),
+        (
+            f"{EAST}, - arc 10NM radius of {CENTRE}, - {NORTH}",
+            ["counterclockwise"],
+        ),
+        # the direction published, before or after "arc", even if longer
+        (
+            f"{NORTH}, arc anti-clockwise 10NM radius centre {CENTRE}, {EAST}",
+            ["counterclockwise"],
+        ),
+        (
+            (
+                f"{NORTH} then a counter-clockwise arc 010NM radius centred on "
+                f"{CENTRE} - {EAST}"
+            ),
+            ["counterclockwise"],
+        ),
+    ],
+)
+def test_arc_direction(text: str, ways: list[str]) -> None:
+    start = text[:16]
+    result, problem = arcs.directed(f"{text}, {CENTRE}, {start}", None)
+    assert problem is None and result is not None
+    boundary, problems = freetext.lateral(result)
+    assert problems == []
+    found = [e["direction"] for e in boundary if e["kind"] == "arc"]
+    assert found == ways
+
+
+def test_longer_arc_inside_the_fir() -> None:
+    # three quarters of a circle, cut by the corner of the FIR: the shorter
+    # arc would be in the quarter out of it
+    fir = Polygon([(9, 49), (11, 49), (11, 50), (10, 50), (10, 51), (9, 51)])
+    text = f"{NORTH}, arc 10NM radius centre {CENTRE}, {EAST}, {CENTRE}"
+    result, _ = arcs.directed(text, fir)
+    assert result is not None and " counterclockwise arc" in result
+
+
+@pytest.mark.parametrize(
+    ("text", "problem"),
+    [
+        (f"{NORTH}, arc 5NM radius centre {CENTRE}, {EAST}", "not on the 5"),
+        (f"{NORTH}, circle 10NM radius centre {CENTRE}, {EAST}", "a circle"),
+        (f"arc 10NM radius centre {CENTRE}, {EAST}", "without its two ends"),
+    ],
+)
+def test_arc_not_understood(text: str, problem: str) -> None:
+    result, found = arcs.directed(text, None)
+    assert result is None and found is not None and problem in found
+
+
+def test_ireland() -> None:
+    links = [
+        "https://example.org/AIRAC/26-07-09-AIRAC/html/index.html",
+        "https://example.org/AIRAC/2026-11-26-AIRAC/html/index.html",
+        "https://example.org/aip.html",
+    ]
+    old, new = ireland.editions(links)
+    assert old["effective_date"] == "2026-07-09"
+    assert new["edition"] == "2026-11-26-AIRAC"
+    assert new["menu"].endswith("AIRAC/html/eAIP/EI-menu-en-IE.html")
+
+    service = ("ATS", "Control", "120.000", "Class G at night")
+    page = "".join(
+        (
+            row("Alfa UIR/UTA", *service),
+            row(SQUARE.replace(" - ", ", ")),
+            row("FL245/ FL 660 - Class C"),
+            row("FL660/ UNL - Class G"),
+            row("Alfa CTA (Bravo)", *service),
+            row("Circle10NM radius centre 500000N 0100000E."),
+            row("5000ft/FL075 – Class C"),
+        )
+    )
+    found, problems = ireland.airspaces(
+        f"<table>{page}</table>".encode(), [], False
+    )
+    assert problems == []
+    cta, uir = sorted(found, key=lambda x: x["type"])
+    assert (uir["type"], [v["class"] for v in uir["volumes"]]) == (
+        "UIR",
+        ["C", "G"],
+    )
+    (volume,) = cta["volumes"]
+    assert (cta["name"], volume["part"]) == ("ALFA", "(BRAVO)")
+    assert volume["remarks"] == "Class G at night"
+
+    part = "EIR99 - Designated for charting reference as"
+    page = row(
+        f"{part} B.<br>Area contained by {SQUARE}", "FL240 / 1000ft", "By day"
+    ) + row(f"{part} C.<br>Area contained by {SQUARE}", "FL240 / 2000ft")
+    (area,), problems = ireland.airspaces(
+        f"<table>{page}</table>".encode(), [], True
+    )
+    assert (area["designator"], problems) == ("EIR99", [])
+    assert [v["part"] for v in area["volumes"]] == ["B", "C"]
+    # the remarks of the first part are those of the whole area
+    assert all("By day" in v["remarks"] for v in area["volumes"])

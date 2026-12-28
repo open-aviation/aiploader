@@ -19,7 +19,7 @@ writes their URL and SHA-256 in the manifest of the archive.
 | Malaysia     | [aip.caam.gov.my](https://aip.caam.gov.my/aip/eAIP/history-en-MS.html)      | eAIP   | the editions since May 2026, AIRAC and between cycles       | `aiploader malaysia routes`     |
 | Singapore    | [aim-sg.caas.gov.sg](https://aim-sg.caas.gov.sg/aip/)                       | eAIP   | the edition in effect only                                  | `aiploader singapore routes`    |
 | Bahrain, Oman, United Arab Emirates | see [mid.md](mid.md), with their terms of use | eAIP | depends on the state | `aiploader <country> routes` |
-| 14 European states | see [europe.md](europe.md) | eAIP | depends on the state | `aiploader <country> routes` |
+| 15 European states | see [europe.md](europe.md) | eAIP | depends on the state | `aiploader <country> routes` |
 | Austria, Denmark, North Macedonia, Romania | see [europe.md](europe.md#open-aip-in-pdf-read-by-aiploader) | PDF | depends on the state | `aiploader <country> routes` |
 | Uzbekistan   | [uzaeronavigation.com](https://uzaeronavigation.com/ais/)                   | PDF    | the edition online only                                     | `aiploader uzbekistan routes`   |
 | Turkmenistan | [caica.ru](http://www.caica.ru/aiptkm/validaip/)                            | PDF    | the edition online only                                     | `aiploader turkmenistan routes` |

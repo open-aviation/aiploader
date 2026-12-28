@@ -67,8 +67,8 @@ areas) where they are precise enough (`aiploader.formats.eaip.airspaces`,
 the text read by `aiploader.formats.freetext`): a row per airspace, its
 name, its lateral limits (coordinates, arcs, circles, borders: straight
 lines, the volume `approximate`), its vertical limits and class. What is
-not understood (an arc without direction or centre, two circles, limits
-`By NOTAM`, a polygon crossing itself) is skipped, not guessed. See for
+not understood (an arc without centre, or without direction except in
+Singapore and Ireland, two circles, limits `By NOTAM`, a polygon crossing itself) is skipped, not guessed. See for
 each country: [kazakhstan.md](kazakhstan.md), [korea.md](korea.md),
 [thailand.md](thailand.md), [singapore.md](singapore.md),
 [malaysia.md](malaysia.md) (not read), [mid.md](mid.md),

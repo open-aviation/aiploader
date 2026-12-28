@@ -1,8 +1,8 @@
 """aiploader japan build [YYYYMMDD ...]
 aiploader <country> editions | aiploader <country> routes [--date YYYY-MM-DD]
-(eAIP: korea, kazakhstan, thailand, malaysia, singapore; albania, bosnia,
-czechia, estonia, finland, hungary, iceland, kosovo, latvia, norway, poland,
-serbia, slovakia, sweden; bahrain, emirates, oman)
+(eAIP: korea, kazakhstan, thailand, malaysia, singapore; albania,
+bosnia, czechia, estonia, finland, hungary, iceland, ireland, kosovo, latvia,
+norway, poland, serbia, slovakia, sweden; bahrain, emirates, oman)
 aiploader <country> routes [--date YYYY-MM-DD] (PDF: austria, denmark,
 north-macedonia, romania)
 aiploader <country> routes (PDF: uzbekistan, turkmenistan)

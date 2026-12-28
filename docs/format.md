@@ -55,6 +55,7 @@ Content in December 2026:
 | Finland | 2026-12-24 | 325 | | 28 | | 305 (306 volumes) |
 | Hungary | 2026-11-26 | 132 | | – | | 49 (64 volumes) |
 | Iceland | 2026-11-26 | 316 | | 31 | | 2 |
+| Ireland | 2026-11-26 | 184 | | 10 | | 19 (58 volumes) |
 | Kosovo | 2026-12-24 | 6 | | – | | 23 (27 volumes) |
 | Latvia | 2026-11-26 | 94 | | 53 | | 140 |
 | Norway | 2026-11-26 | 2373 | | 150 | | 164 |

@@ -28,7 +28,7 @@ and [docs/standards.md](docs/standards.md) for the standards involved.
 | ------------------------------------ | --------------------------------- | --------------------- | ------------------------------------------------- |
 | [Bahrain, Oman, United Arab Emirates](docs/mid.md) | eAIP                | automatic             | points, routes, airspaces                         |
 | [China](docs/china.md)               | eAIP (eaipchina.cn): JSON and PDF | account, by hand      | points, routes, aerodromes, procedures, airspaces |
-| [European states](docs/europe.md)    | eAIP (14 states), PDF (4 states)  | automatic             | points, routes, airspaces                         |
+| [European states](docs/europe.md)    | eAIP (15 states), PDF (4 states)  | automatic             | points, routes, airspaces                         |
 | [Georgia, Germany, Spain, United Kingdom](docs/europe.md#open-data-sets-in-aixm) | AIXM 5.1 | automatic | the data set, sorted for thrust |
 | [France](docs/france.md)             | export of the SIA (AIXM 4.5)      | free account, by hand | points, routes, aerodromes, airspaces             |
 | [Japan](docs/japan.md)               | SWIM portal: shapefiles and PDF   | account, by hand      | points, routes, aerodromes, procedures, airspaces |
@@ -59,7 +59,7 @@ uv run aiploader korea routes --date 2024-08-20 --date 2025-12-16
 uv run aiploader korea routes --all      # every edition
 uv run aiploader kazakhstan routes
 uv run aiploader thailand editions       # the editions on the site
-uv run aiploader sweden routes           # and 13 other European states
+uv run aiploader sweden routes           # and 14 other European states
 uv run aiploader oman routes             # also bahrain, emirates
 uv run aiploader romania routes          # PDF, and 3 other European states
 uv run aiploader germany download        # AIXM 5.1: also uk, spain, georgia
